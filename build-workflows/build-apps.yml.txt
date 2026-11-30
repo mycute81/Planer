@@ -41,14 +41,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0
+          gh release view v1.0 *> $null
           if ($LASTEXITCODE -ne 0) {
             gh release create v1.0 --title "나의플래너 v1.0" --notes "PC(.exe) · Android(.apk) 플래너"
           }
           gh release upload v1.0 "dist/나의플래너.exe" --clobber
 
   apk:
-    needs: exe
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -91,5 +90,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0 || gh release create v1.0 --title "나의플래너 v1.0" --notes "PC(.exe) · Android(.apk) 플래너"
+          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --title "나의플래너 v1.0" --notes "PC(.exe) · Android(.apk) 플래너" || true
           gh release upload v1.0 "나의플래너.apk" --clobber
