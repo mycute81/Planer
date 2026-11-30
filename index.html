@@ -4985,7 +4985,7 @@ function applyGoalRatio(idx){
   setFormNum(f, 'protein', Math.round(kcal * r.protein / 100 / 4));
   setFormNum(f, 'fat', Math.round(kcal * r.fat / 100 / 9));
   updateGoalNote();
-  showToast(r.name + ' 비율로 찼어요 · 목표 저장을 눌러 주세요');
+  showToast(r.name + ' 비율로 채웠어요 · 목표 저장을 눌러 주세요');
 }
 function resetGoalForm(){
   var f = goalFormEl();
@@ -4993,7 +4993,7 @@ function resetGoalForm(){
   var g = defaultGoals();
   each(NUTRIENTS, function(nu){ setFormNum(f, nu.key, g[nu.key]); });
   updateGoalNote();
-  showToast('기본 목표를 찼어요 · 목표 저장을 눌러 주세요');
+  showToast('기본 목표를 채웠어요 · 목표 저장을 눌러 주세요');
 }
 function deleteMeal(id){
   var m = findMeal(id);
