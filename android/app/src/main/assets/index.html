@@ -4574,6 +4574,7 @@ function deleteMeal(id){
 var LIVE_CACHE_KEY = 'hyg_planner_live_v1';
 var weather = { cur:null, min:null, max:null, pop:null, sunrise:'', sunset:'', hours:[], days:[], at:0, source:'', loading:false, err:'' };
 var market = { quotes:{}, loading:false, err:'', errKind:'', at:0, source:'', note:'' };
+var yahooDirectOK = null; /* null: 모름, true: 브라우저 직접 호출 가능, false: CORS로 막힘 */
 
 function httpJson(url, ms){
   return new Promise(function(resolve, reject){
@@ -4921,11 +4922,16 @@ function fetchMarket(force){
   renderLive();
   var syms = [];
   each(list, function(x){ syms.push(x.symbol); });
-  var primary = hasGoogle() ? googleQuotes(syms.join(',')) : yahooQuotes(syms.join(','));
+  var primary;
+  if(hasGoogle()) primary = googleQuotes(syms.join(','));
+  else if(yahooDirectOK === false) primary = Promise.reject(syncErr('cors'));
+  else primary = yahooQuotes(syms.join(','));
   primary.then(function(qs){
     applyQuotes(qs, hasGoogle() ? 'apps' : 'yahoo');
+    if(!hasGoogle() && qs.length) yahooDirectOK = true;
     if(!qs.length) throw syncErr('empty');
   }).catch(function(e){
+    if(!hasGoogle()) yahooDirectOK = false;
     market.errKind = (e && e.kind) ? e.kind : 'http';
     var miss = [];
     each(list, function(x){ if(!market.quotes[x.symbol]) miss.push(x); });
@@ -5305,6 +5311,8 @@ window.__planner = {
   ensureLiveData: ensureLiveData,
   weatherState: function(){ return weather; },
   marketState: function(){ return market; },
+  resetMarketSource: function(){ yahooDirectOK = null; },
+  marketSourceFlags: function(){ return { yahoo: yahooDirectOK }; },
   renderGlance: renderGlance,
   weekStartKey: weekStartKey,
   weekDayKeys: weekDayKeys,
