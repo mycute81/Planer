@@ -1,0 +1,52 @@
+name: build-exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "desktop_app.py"
+      - "index.html"
+      - ".github/workflows/build-exe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pywebview pyinstaller
+
+      - name: Build exe (PyInstaller)
+        run: >
+          pyinstaller --noconfirm --onefile --windowed
+          --name "나의플래너"
+          --add-data "index.html;."
+          --collect-all webview
+          --hidden-import clr
+          desktop_app.py
+
+      - name: Verify exe
+        run: |
+          if (-not (Test-Path "dist/나의플래너.exe")) { throw "dist/나의플래너.exe not found" }
+          Get-Item "dist/나의플래너.exe" | Select-Object Name, Length
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0
+          if ($LASTEXITCODE -ne 0) {
+            gh release create v1.0 --title "나의플래너 v1.0" --notes "PC(.exe) · Android(.apk) 플래너"
+          }
+          gh release upload v1.0 "dist/나의플래너.exe" --clobber
