@@ -50,7 +50,8 @@ svg{display:block}
 .app{display:flex;min-height:100vh}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 30px 64px}
 #view-root{width:100%;max-width:1160px;margin:0 auto}
-.topbar{width:100%;max-width:1160px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:4px 0 22px}
+.topbar{width:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:4px 0 18px}
+.top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%}
 .top-text h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.025em}
 .top-text p{margin:3px 0 0;font-size:13px;color:var(--muted)}
 .top-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
@@ -339,6 +340,41 @@ select.input{cursor:pointer}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 
+/* ============ 검색 ============ */
+.top-search{position:relative;display:flex;align-items:center;width:100%;max-width:560px}
+.ts-input{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 36px 9px 12px;font-size:13.5px;font-weight:650;color:var(--ink);outline:none;min-height:38px;transition:border-color .15s,box-shadow .15s}
+.ts-input::placeholder{color:#b6ada2;font-weight:600}
+.ts-input:focus{border-color:#f3b495;box-shadow:0 0 0 4px rgba(239,107,59,.1)}
+.ts-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:25px;height:25px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f2ece5;color:var(--ink-2);font-size:11.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .15s,background .15s}
+.top-search.has-q .ts-clear{opacity:1;pointer-events:auto}
+.ts-clear:hover{background:#e8dfd4;color:var(--ink)}
+mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
+.search-card{padding:14px 15px 16px;margin-bottom:14px}
+.search-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 3px 10px;border-bottom:1px solid var(--line-2);margin-bottom:4px}
+.search-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.search-head .count{background:var(--accent-soft);color:var(--accent-deep)}
+.search-head .hint{margin-left:auto}
+.sg-head{display:flex;align-items:center;gap:7px;padding:12px 3px 5px;font-size:12px;font-weight:800;color:var(--ink-2)}
+.sg-count{font-size:10.5px;font-weight:800;background:#f2ece5;color:var(--ink-2);border-radius:99px;padding:1px 7px}
+.sr{display:flex;align-items:flex-start;gap:10px;padding:10px 9px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.sr:hover{background:#fcfaf7;border-color:var(--line)}
+.sr:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #f3b495}
+.sr.done{background:#fbfaf8}
+.sr.done .sr-title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(87,80,74,.45)}
+.sr-main{flex:1;min-width:0}
+.sr-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sr-title{font-size:14px;font-weight:700;letter-spacing:-.01em;word-break:keep-all;line-height:1.45}
+.sr-memo{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+.sr-date{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#b2603a;background:#fff3ea;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.sr-date.later{color:#2f5c9e;background:#eef3fb}
+.sr-date.note{color:#8a6720;background:#fdf4dd}
+.sr-go{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:3px;align-self:center;opacity:0;transition:opacity .15s;white-space:nowrap}
+.sr:hover .sr-go,.sr:focus-visible .sr-go{opacity:1}
+.sr-note-ico{flex:0 0 auto;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+@keyframes flashPulse{0%{box-shadow:0 0 0 0 rgba(239,107,59,.45)}100%{box-shadow:0 0 0 14px rgba(239,107,59,0)}}
+.memo-card.flash{animation:flashPulse .9s ease-out 2}
+
 /* ============ 반응형 ============ */
 @media (max-width:1100px){
   :root{--sidebar-w:226px}
@@ -348,7 +384,12 @@ select.input{cursor:pointer}
 @media (max-width:880px){
   .sidebar{display:none}
   .main{padding:14px 14px 92px}
-  .topbar{padding:2px 0 16px;align-items:center}
+  .topbar{padding:2px 0 14px;gap:9px}
+  .top-row{align-items:center}
+  .top-search{max-width:none}
+  .sr-go{display:none}
+  .sr-title{font-size:13.5px}
+  .search-card{padding:11px 9px 13px}
   .top-text h1{font-size:17px}
   .top-text p{display:none}
   .top-actions .btn .lbl{display:none}
@@ -427,15 +468,21 @@ select.input{cursor:pointer}
 
   <main class="main">
     <header class="topbar">
-      <div class="top-text">
-        <h1 id="top-title">월별 캘린더</h1>
-        <p id="top-sub"></p>
+      <div class="top-row">
+        <div class="top-text">
+          <h1 id="top-title">월별 캘린더</h1>
+          <p id="top-sub"></p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn ghost" data-act="sync" title="PC·폰 연동"><span class="sync-dot" id="sync-dot"></span><span data-icon="cloud"></span><span class="lbl">PC·폰 연동</span></button>
+          <button type="button" class="btn ghost" data-act="backup"><span data-icon="download"></span><span class="lbl">백업 저장</span></button>
+          <button type="button" class="btn ghost" data-act="import"><span data-icon="upload"></span><span class="lbl">불러오기</span></button>
+          <button type="button" class="btn primary" data-act="today">오늘</button>
+        </div>
       </div>
-      <div class="top-actions">
-        <button type="button" class="btn ghost" data-act="sync" title="PC·폰 연동"><span class="sync-dot" id="sync-dot"></span><span data-icon="cloud"></span><span class="lbl">PC·폰 연동</span></button>
-        <button type="button" class="btn ghost" data-act="backup"><span data-icon="download"></span><span class="lbl">백업 저장</span></button>
-        <button type="button" class="btn ghost" data-act="import"><span data-icon="upload"></span><span class="lbl">불러오기</span></button>
-        <button type="button" class="btn primary" data-act="today">오늘</button>
+      <div class="top-search" id="search-wrap">
+        <input type="text" class="ts-input" id="search-input" placeholder="🔍 할 일·메모 검색" aria-label="할 일·메모 검색" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="ts-clear" id="search-clear" data-act="search-clear" aria-label="검색어 지우기" title="검색어 지우기">✕</button>
       </div>
     </header>
     <div id="view-root"></div>
@@ -675,6 +722,10 @@ function findLater(id){
   for(var i=0;i<state.later.length;i++){ if(state.later[i].id === id) return state.later[i]; }
   return null;
 }
+function findNote(id){
+  for(var i=0;i<state.notes.length;i++){ if(state.notes[i].id === id) return state.notes[i]; }
+  return null;
+}
 function laterMonths(){
   var set = {};
   var now = new Date();
@@ -707,6 +758,247 @@ function monthOptions(selected){
 }
 
 /* =====================================================================
+   4.5 검색 — 모든 날짜 할 일 · 월말/다음 달 · 참고 메모
+   ===================================================================== */
+var search = { q: '' };
+
+function normSearch(s){
+  return String(s === null || s === undefined ? '' : s).toLowerCase().replace(/[\s\u00a0]+/g, '');
+}
+function searchTokens(q){
+  var parts = String(q === null || q === undefined ? '' : q).toLowerCase().split(/[\s\u00a0]+/);
+  var out = [];
+  for(var i=0;i<parts.length;i++){
+    var t = normSearch(parts[i]);
+    if(t){ out.push(t); }
+  }
+  return out;
+}
+function matchesSearch(haystack, tokens){
+  if(!tokens.length) return false;
+  var h = normSearch(haystack);
+  for(var i=0;i<tokens.length;i++){
+    if(h.indexOf(tokens[i]) < 0) return false;
+  }
+  return true;
+}
+function searchActive(){ return searchTokens(search.q).length > 0; }
+
+function searchAll(q){
+  var tokens = searchTokens(q);
+  var out = { tasks: [], later: [], notes: [], total: 0 };
+  if(!tokens.length) return out;
+
+  each(state.tasks, function(t){
+    if(matchesSearch(t.title + ' ' + (t.memo || '') + ' ' + t.category, tokens)) out.tasks.push(t);
+  });
+  out.tasks.sort(function(a, b){
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return byCreated(a, b);
+  });
+
+  each(state.later, function(x){
+    if(matchesSearch(x.title + ' ' + (x.memo || '') + ' ' + x.category, tokens)) out.later.push(x);
+  });
+  out.later.sort(function(a, b){
+    if(a.month !== b.month) return a.month < b.month ? -1 : 1;
+    return byCreated(a, b);
+  });
+
+  each(state.notes, function(n){
+    if(matchesSearch(n.title + ' ' + (n.body || ''), tokens)) out.notes.push(n);
+  });
+
+  out.total = out.tasks.length + out.later.length + out.notes.length;
+  return out;
+}
+
+function reEscape(t){
+  var special = '\\^$.|?*+()[]{}';
+  var out = '';
+  for(var i=0;i<t.length;i++){
+    var ch = t.charAt(i);
+    out += special.indexOf(ch) >= 0 ? '\\' + ch : ch;
+  }
+  return out;
+}
+function markText(text, q){
+  var raw = String(text === null || text === undefined ? '' : text);
+  var parts = String(q === null || q === undefined ? '' : q).toLowerCase().split(/[\s\u00a0]+/);
+  var toks = [];
+  for(var i=0;i<parts.length;i++){ if(parts[i]) toks.push(parts[i]); }
+  if(!toks.length) return esc(raw);
+  toks.sort(function(a, b){ return b.length - a.length; });
+  var pats = [];
+  for(var j=0;j<toks.length;j++){ pats.push(reEscape(toks[j])); }
+  var re = null;
+  try { re = new RegExp('(' + pats.join('|') + ')', 'gi'); } catch(e){ return esc(raw); }
+  var out = '', last = 0, m;
+  while((m = re.exec(raw)) !== null){
+    if(m.index > last) out += esc(raw.slice(last, m.index));
+    out += '<mark>' + esc(m[0]) + '</mark>';
+    last = m.index + m[0].length;
+    if(m[0].length === 0) re.lastIndex += 1;
+  }
+  out += esc(raw.slice(last));
+  return out;
+}
+function searchDateLabel(key){
+  var d = fromKey(key);
+  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+}
+
+function searchRowHTML(kind, item, q){
+  var isNote = kind === 'note';
+  var done = !!item.done;
+  var dateLabel, dateCls = '', left, title, memoLine = '';
+
+  if(kind === 'task'){
+    dateLabel = searchDateLabel(item.date);
+    left = '<button type="button" class="check' + (done ? ' on' : '') + '" data-search-act="toggle" data-kind="task" data-id="' + esc(item.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + (done ? '완료 취소' : '완료 표시') + '">' + icon('check') + '</button>';
+  } else if(kind === 'later'){
+    dateLabel = '다음 달 · ' + monthLabel(item.month);
+    dateCls = 'later';
+    left = '<button type="button" class="check' + (done ? ' on' : '') + '" data-search-act="toggle" data-kind="later" data-id="' + esc(item.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + (done ? '완료 취소' : '완료 표시') + '">' + icon('check') + '</button>';
+  } else {
+    dateLabel = '참고 메모 · ' + monthLabel(item.month);
+    dateCls = 'note';
+    left = '<span class="sr-note-ico" aria-hidden="true">📌</span>';
+  }
+
+  title = isNote ? (item.title || '메모') : item.title;
+  if(isNote){
+    var first = String(item.body || '').split('\n')[0];
+    if(first) memoLine = '<p class="sr-memo">' + markText(first, q) + '</p>';
+  } else if(item.memo){
+    memoLine = '<p class="sr-memo">' + markText(item.memo, q) + '</p>';
+  }
+
+  var badge = isNote
+    ? '<span class="cat-badge" data-cat="개인" style="background:#fdf4dd;color:#8a6720">📌 메모</span>'
+    : catBadge(item.category);
+
+  return '<div class="sr' + (done ? ' done' : '') + '" data-search-kind="' + kind + '" data-search-id="' + esc(item.id) + '" role="button" tabindex="0">' +
+    left +
+    '<div class="sr-main">' +
+      '<div class="sr-top"><span class="sr-title">' + markText(title, q) + '</span>' + badge + '</div>' +
+      memoLine +
+      '<div class="sr-meta"><span class="sr-date ' + dateCls + '">' + esc(dateLabel) + '</span></div>' +
+    '</div>' +
+    '<span class="sr-go">이동 →</span>' +
+  '</div>';
+}
+
+function viewSearch(){
+  var res = searchAll(search.q);
+  var q = String(search.q || '').trim();
+  var head = '<div class="view-head">' +
+      '<div>' +
+        '<h1 class="view-title">검색 결과<span class="vw">‘' + esc(q) + '’</span></h1>' +
+        '<p class="cal-sub">할 일 ' + res.tasks.length + ' · 다음 달 ' + res.later.length + ' · 메모 ' + res.notes.length + ' · 모두 ' + res.total + '건</p>' +
+      '</div>' +
+      '<div class="day-tools"><button type="button" class="btn ghost sm" data-act="search-clear">✕ 검색 지우기</button></div>' +
+    '</div>';
+
+  if(!res.total){
+    return head +
+      '<section class="card search-card"><div class="empty"><div class="e-ico">🔍</div>' +
+        '<p><strong>‘' + esc(q) + '’에 해당하는 항목이 없어요</strong><br>다른 낱말로 찾아보거나 띄어쓰기를 바꿔 보세요.<br>완료한 일과 지난 날짜, 참고 메모까지 모두 뒤졌어요.</p>' +
+      '</div></section>';
+  }
+
+  var html = head + '<section class="card search-card">' +
+    '<div class="search-head"><h2>‘' + esc(q) + '’ 검색 결과</h2><span class="count">' + res.total + '건</span>' +
+      '<span class="hint">항목을 누르면 해당 날짜로 이동해요 · 체크는 여기서 바로</span></div>';
+
+  if(res.tasks.length){
+    html += '<div class="sg-head"><span>✅ 할 일</span><span class="sg-count">' + res.tasks.length + '</span></div>' +
+      res.tasks.map(function(t){ return searchRowHTML('task', t, q); }).join('');
+  }
+  if(res.later.length){
+    html += '<div class="sg-head"><span>🗂️ 월말 · 다음 달</span><span class="sg-count">' + res.later.length + '</span></div>' +
+      res.later.map(function(x){ return searchRowHTML('later', x, q); }).join('');
+  }
+  if(res.notes.length){
+    html += '<div class="sg-head"><span>📌 참고 메모</span><span class="sg-count">' + res.notes.length + '</span></div>' +
+      res.notes.map(function(n){ return searchRowHTML('note', n, q); }).join('');
+  }
+
+  return html + '</section>';
+}
+
+function syncSearchWrap(){
+  var wrap = document.getElementById('search-wrap');
+  var el = document.getElementById('search-input');
+  if(wrap) wrap.classList.toggle('has-q', !!(el && el.value));
+}
+
+function onSearchInput(){
+  var el = document.getElementById('search-input');
+  if(!el) return;
+  search.q = el.value || '';
+  syncSearchWrap();
+  renderTopbar();
+  renderView();
+}
+
+function clearSearch(){
+  search.q = '';
+  var el = document.getElementById('search-input');
+  if(el) el.value = '';
+  syncSearchWrap();
+}
+
+function toggleSearchItem(kind, id, btn){
+  var item = kind === 'later' ? findLater(id) : findTask(id);
+  if(!item) return;
+  item.done = !item.done;
+  saveData();
+  var row = btn ? closestOf(btn, '.sr') : null;
+  if(row){
+    row.classList.toggle('done', item.done);
+    btn.classList.toggle('on', item.done);
+    btn.setAttribute('aria-pressed', item.done ? 'true' : 'false');
+    btn.setAttribute('aria-label', item.done ? '완료 취소' : '완료 표시');
+  }
+  renderSidebar();
+  paintSaved();
+}
+
+function openSearchResult(kind, id){
+  if(kind === 'note'){
+    var n = findNote(id);
+    if(!n) return;
+    clearSearch();
+    var p = n.month.split('-');
+    state.ui.view = 'calendar';
+    state.ui.cal = { year:Number(p[0]), month:Number(p[1]) - 1 };
+    writeStore();
+    render();
+    var card = document.querySelector('.memo-card');
+    if(card){
+      try { card.scrollIntoView({ behavior:'smooth', block:'center' }); }
+      catch(e){ try { card.scrollIntoView(); } catch(e2){} }
+      card.classList.add('flash');
+      if(window.setTimeout) window.setTimeout(function(){ card.classList.remove('flash'); }, 1900);
+    }
+    return;
+  }
+
+  var item = kind === 'later' ? findLater(id) : findTask(id);
+  if(!item) return;
+  clearSearch();
+  if(kind === 'later'){
+    state.ui.laterMonth = item.month;
+    setView('later');
+    showToast(monthLabel(item.month) + ' 목록으로 이동했어요');
+  } else {
+    openDaily(item.date);
+    showToast(fullLabelWD(item.date) + ' 체크리스트로 이동했어요');
+  }
+}
+
+/* =====================================================================
    5. 화면 그리기
    ===================================================================== */
 function render(){
@@ -725,6 +1017,14 @@ function renderTopbar(){
   var t = document.getElementById('top-title');
   var s = document.getElementById('top-sub');
   if(!t || !s) return;
+  if(searchActive()){
+    var r = searchAll(search.q);
+    t.textContent = '검색 결과';
+    s.textContent = r.total
+      ? ('할 일 ' + r.tasks.length + ' · 다음 달 ' + r.later.length + ' · 메모 ' + r.notes.length + ' · 모두 ' + r.total + '건')
+      : '찾은 항목이 없어요 · 다른 낱말로 찾아보세요';
+    return;
+  }
   if(state.ui.view === 'calendar'){
     t.textContent = '월별 캘린더';
     s.textContent = '한 달을 한눈에 보고, 날짜를 눌러 체크리스트로 이동하세요';
@@ -790,7 +1090,8 @@ function renderView(){
   var root = document.getElementById('view-root');
   if(!root) return;
   var html = bannerHTML();
-  if(state.ui.view === 'daily') html += viewDaily();
+  if(searchActive()) html += viewSearch();
+  else if(state.ui.view === 'daily') html += viewDaily();
   else if(state.ui.view === 'later') html += viewLater();
   else html += viewCalendar();
   root.innerHTML = html;
@@ -1378,6 +1679,7 @@ function saveNotesEdit(){
    ===================================================================== */
 function setView(v){
   if(['calendar','daily','later'].indexOf(v) < 0) return;
+  if(searchActive()) clearSearch();
   state.ui.view = v;
   writeStore();
   render();
@@ -1386,6 +1688,7 @@ function setView(v){
 
 function openDaily(key){
   if(!isDateKey(key)) return;
+  if(searchActive()) clearSearch();
   state.ui.selectedDate = key;
   state.ui.view = 'daily';
   var d = fromKey(key);
@@ -2400,6 +2703,27 @@ document.addEventListener('click', function(e){
   if(!el || el.nodeType !== 1) el = el && el.parentNode;
   if(!el) return;
 
+  var searchToggle = closestOf(el, '[data-search-act="toggle"]');
+  if(searchToggle){
+    e.stopPropagation();
+    toggleSearchItem(searchToggle.getAttribute('data-kind'), searchToggle.getAttribute('data-id'), searchToggle);
+    return;
+  }
+  if(closestOf(el, '[data-act="search-clear"]')){
+    clearSearch();
+    render();
+    return;
+  }
+  var searchRow = closestOf(el, '.sr[data-search-kind]');
+  if(searchRow){
+    openSearchResult(searchRow.getAttribute('data-search-kind'), searchRow.getAttribute('data-search-id'));
+    return;
+  }
+  /* 검색 중 다른 곳을 누르면 검색을 닫고 해당 동작을 그대로 실행한다 */
+  if(searchActive() && !closestOf(el, '#search-wrap') && !closestOf(el, '.search-card')){
+    clearSearch();
+  }
+
   var navBtn = closestOf(el, '[data-nav]');
   if(navBtn){ setView(navBtn.getAttribute('data-nav')); return; }
 
@@ -2524,6 +2848,10 @@ document.addEventListener('submit', function(e){
   else if(form.id === 'add-later-form'){ e.preventDefault(); submitAddLater(form); }
 });
 
+document.addEventListener('input', function(e){
+  if(e.target && e.target.id === 'search-input') onSearchInput();
+});
+
 document.addEventListener('change', function(e){
   if(e.target && e.target.id === 'date-jump'){
     if(isDateKey(e.target.value)) openDaily(e.target.value);
@@ -2531,7 +2859,20 @@ document.addEventListener('change', function(e){
 });
 
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape'){ closeModal(); return; }
+  if(e.key === 'Escape'){
+    if(e.target && e.target.id === 'search-input' && searchActive()){
+      clearSearch();
+      render();
+      return;
+    }
+    closeModal();
+    return;
+  }
+  if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('sr')){
+    e.preventDefault();
+    openSearchResult(e.target.getAttribute('data-search-kind'), e.target.getAttribute('data-search-id'));
+    return;
+  }
   if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('day-cell')){
     e.preventDefault();
     openDaily(e.target.getAttribute('data-date'));
@@ -2617,7 +2958,13 @@ window.__planner = {
   googleGet: googleGet,
   googlePost: googlePost,
   openSyncModal: openSyncModal,
-  applyRemote: applyRemote
+  applyRemote: applyRemote,
+  searchAll: searchAll,
+  searchState: function(){ return search; },
+  viewSearch: viewSearch,
+  openSearchResult: openSearchResult,
+  setSearchQuery: function(q){ search.q = String(q || ''); var el = document.getElementById('search-input'); if(el) el.value = search.q; syncSearchWrap(); render(); },
+  clearSearch: clearSearch
 };
 })();
 </script>
