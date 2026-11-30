@@ -657,6 +657,84 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .mr-item i{font-style:normal;margin-right:2px}
 .mr-none{font-size:12px;color:#bdb2a6;font-weight:650}
 
+/* 영양 요약 · 목표 */
+.nut-card{padding:0;overflow:hidden;margin-bottom:14px}
+.nut-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:13px 16px 11px;border-bottom:1px solid var(--line-2)}
+.nut-head h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.nut-head .hint{font-size:10.5px;color:var(--muted);font-weight:700}
+.nut-rows{padding:4px 14px 6px}
+.nut-row{padding:9px 2px}
+.nut-row + .nut-row{border-top:1px solid var(--line-2)}
+.nut-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.nut-name{font-size:12px;font-weight:800;color:var(--ink-2)}
+.nut-val{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.nut-val small{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.nut-bar{height:7px;border-radius:99px;background:#f2ece5;overflow:hidden}
+.nut-bar i{display:block;height:100%;border-radius:99px;background:#8fb8a5;transition:width .3s}
+.nut-bar.low i{background:#e2b55c}
+.nut-bar.over i{background:#d9755f}
+.nut-bar.none i{background:#ded5ca}
+.nut-foot{padding:2px 16px 12px;font-size:10.5px;line-height:1.65;color:var(--muted);font-weight:650}
+.nb{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 7px;border:1px solid transparent;white-space:nowrap}
+.nb.ok{background:#e7f4ee;color:#2f7c60;border-color:#c9e6d8}
+.nb.low{background:#fdf3e2;color:#96671a;border-color:#f2ddb6}
+.nb.over{background:#fdecea;color:#b8433a;border-color:#f6cdc8}
+.nb.none{background:#f6f2ec;color:#a2978a;border-color:#ece4d9}
+.goal-box{border-top:1px solid var(--line-2);background:#fdfbf8}
+.goal-box>summary{list-style:none;cursor:pointer;padding:10px 16px;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.goal-box>summary::-webkit-details-marker{display:none}
+.goal-box>summary .gs{font-size:10.5px;font-weight:700;color:var(--muted)}
+.goal-box>summary::after{content:'▾';margin-left:auto;font-size:10px;color:var(--muted)}
+.goal-box[open]>summary{background:#fff8f3;color:var(--accent-deep)}
+.goal-box[open]>summary::after{content:'▴'}
+.goal-body{padding:0 16px 14px;display:flex;flex-direction:column;gap:9px}
+.goal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.goal-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.goal-f span{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.goal-f .input{min-height:33px;font-size:12.5px;text-align:right;padding:4px 7px}
+.goal-ratios{display:flex;gap:5px;flex-wrap:wrap}
+.goal-ratio{border:1px solid var(--line);background:#fff;border-radius:99px;font-size:10.5px;font-weight:800;color:var(--ink-2);padding:4px 9px;white-space:nowrap}
+.goal-ratio:hover{border-color:#f3c6ae;background:#fff8f3;color:var(--accent-deep)}
+.goal-note{font-size:10.5px;line-height:1.6;color:var(--muted);font-weight:650}
+.goal-foot{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.meal-nut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.nutf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nutf span{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.nutf input{width:100%;min-height:30px;padding:4px 6px;font-size:12px;font-weight:750;text-align:right;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);-moz-appearance:textfield}
+.nutf input::-webkit-outer-spin-button,.nutf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.nutf input:focus{outline:none;border-color:#f3c6ae;box-shadow:0 0 0 3px rgba(239,107,59,.12)}
+.nutf input::placeholder{color:#c9bfb3;font-weight:700}
+.meal-quick{display:flex;gap:4px;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}
+.meal-quick::-webkit-scrollbar{display:none}
+.mq-chip{flex:0 0 auto;font-size:10.5px;font-weight:800;border:1px solid var(--line);border-radius:99px;padding:3px 8px;background:#fdfbf8;color:var(--ink-2);white-space:nowrap}
+.mq-chip:hover{border-color:#f3c6ae;background:#fff8f3;color:var(--accent-deep)}
+.mq-chip.clr{color:var(--muted);background:#fff}
+.nt-card{padding:0;overflow:hidden;margin-bottom:14px}
+.nt-wrap{overflow-x:auto;padding:6px 10px 8px}
+.nt-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.nt-table th{font-size:10px;font-weight:800;color:var(--muted);text-align:right;padding:6px 5px;white-space:nowrap;border-bottom:1px solid var(--line-2)}
+.nt-table th:first-child{text-align:left}
+.nt-table td{padding:7px 5px;text-align:right;font-weight:750;color:var(--ink-2);white-space:nowrap;border-bottom:1px solid #f4efe9}
+.nt-table td:first-child{text-align:left}
+.nt-table tr.today td{background:#fff8f3}
+.nt-table tr.sel td{background:#fff3ea}
+.nt-table tfoot td{font-weight:800;color:var(--ink);border-top:1px solid var(--line);border-bottom:0}
+.nt-date{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--ink);display:inline-flex;gap:3px;align-items:baseline;cursor:pointer}
+.nt-date i{font-style:normal;font-size:10px;color:var(--muted);font-weight:700}
+.nt-date:hover{color:var(--accent-deep);text-decoration:underline}
+.nt-na{color:#c2b7ab;font-weight:700}
+.nt-sub{padding:0 16px 10px;font-size:10.5px;color:var(--muted);font-weight:650;line-height:1.6}
+.nt-subhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px 8px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.nt-subhead h2{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.nt-subhead .hint{font-size:10.5px;color:var(--muted);font-weight:700}
+.det-card{padding:0;overflow:hidden;margin-bottom:14px}
+.det-card>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.det-card>summary::-webkit-details-marker{display:none}
+.det-card>summary .sm{font-size:10.5px;font-weight:700;color:var(--muted)}
+.det-card>summary::after{content:'▾';margin-left:auto;font-size:10px;color:var(--muted)}
+.det-card[open]>summary{border-bottom:1px solid var(--line-2);background:#fffdfa}
+.det-card[open]>summary::after{content:'▴'}
+
 /* 날씨 */
 .wx-card{padding:0;overflow:hidden;margin-bottom:14px}
 .wx-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:12px 16px 8px}
@@ -746,6 +824,8 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
   .rt-add .input{flex:1 1 100%;order:2}
   .rt-add .btn{order:3;flex:0 0 auto}
   .meal-grid{grid-template-columns:1fr}
+  .nut-head{padding:12px 14px 10px}
+  .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wx-now{gap:12px;padding:6px 14px 12px}
   .wx-now-ico{font-size:44px}
   .wx-temp{font-size:38px}
@@ -862,6 +942,32 @@ var WD = ['일','월','화','수','목','금','토'];
 var MEAL_SLOTS = ['아침','점심','저녁','간식'];
 var MEAL_EMOJI = {'아침':'🌅','점심':'🍚','저녁':'🌙','간식':'🍪'};
 var MOOD_TAGS = ['가벼움','든든함','과식','속 불편'];
+/* 하루 영양 목표 (기본값: 1,800kcal · 탄225 · 단65 · 지50) */
+var DEFAULT_GOALS = { kcal:1800, carb:225, protein:65, fat:50 };
+var NUTRIENTS = [
+  { key:'kcal', label:'칼로리', unit:'kcal', digits:0 },
+  { key:'carb', label:'탄수화물', unit:'g', digits:1 },
+  { key:'protein', label:'단백질', unit:'g', digits:1 },
+  { key:'fat', label:'지방', unit:'g', digits:1 }
+];
+var NUT_LABEL = { low:'부족', ok:'적정', over:'과다', none:'기록 없음' };
+/* 자주 먹는 음식 빠른 채우기 (1인분 기준 대략치) */
+var MEAL_PRESETS = [
+  { menu:'현미밥 1공기', kcal:310, carb:65, protein:6, fat:1.5 },
+  { menu:'계란 1개', kcal:80, carb:0.6, protein:7, fat:5.5 },
+  { menu:'닭가슴살 100g', kcal:110, carb:0, protein:23, fat:1.5 },
+  { menu:'두부 100g', kcal:90, carb:2, protein:9, fat:5 },
+  { menu:'우유 200ml', kcal:125, carb:10, protein:6.5, fat:6.8 },
+  { menu:'사과 1개', kcal:95, carb:25, protein:0.5, fat:0.3 },
+  { menu:'김밥 1줄', kcal:480, carb:75, protein:12, fat:13 },
+  { menu:'라면 1봉', kcal:500, carb:70, protein:10, fat:18 }
+];
+/* 칼로리 대비 탄단지 열량 비율(%) */
+var GOAL_RATIOS = [
+  { name:'균형 50·20·30', carb:50, protein:20, fat:30 },
+  { name:'고단백 40·30·30', carb:40, protein:30, fat:30 },
+  { name:'저탄수 25·35·40', carb:25, protein:35, fat:40 }
+];
 var ROUTINE_EMOJI = ['✅','📕','✏️','🏋️','🧘','💧','🥗','🚶','📝','🌙','☀️','🦷','💊','🎧'];
 var WEATHER_PRESETS = [
   { name:'부산 해운대', lat:35.1587, lon:129.1604 },
@@ -945,6 +1051,22 @@ function esc(s){
   });
 }
 function uid(){ return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function numOr0(v){
+  if(typeof v === 'number') return (isFinite(v) && v > 0) ? v : 0;
+  var s = String(v === null || v === undefined ? '' : v).trim();
+  if(!s || s.charAt(0) === '-') return 0;
+  var n = Number(s.replace(/,/g, '').replace(/[^0-9.]/g, ''));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function round1(n){ return Math.round((Number(n) || 0) * 10) / 10; }
+function fmtQty(v, digits){
+  var n = Math.abs(Number(v) || 0);
+  if(digits === 0) return String(Math.round(n));
+  return (Math.round(n * 10) % 10 === 0) ? String(Math.round(n)) : n.toFixed(1);
+}
+function fmtKcal(v){
+  return fmtQty(v, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
 
 /* =====================================================================
    2. 데이터 저장 · 기본 데이터
@@ -975,6 +1097,7 @@ function writeStore(){
       routines: state.routines,
       routineLogs: state.routineLogs,
       meals: state.meals,
+      goals: state.goals,
       prefs: state.prefs,
       ui: state.ui
     }));
@@ -1073,8 +1196,27 @@ function normMeal(m){
     menu: menu.slice(0, 120),
     memo: memo,
     mood: MOOD_TAGS.indexOf(m.mood) >= 0 ? m.mood : '',
+    kcal: Math.min(numOr0(m.kcal), 20000),
+    carb: Math.min(numOr0(m.carb), 3000),
+    protein: Math.min(numOr0(m.protein), 3000),
+    fat: Math.min(numOr0(m.fat), 3000),
     createdAt: Number(m.createdAt) || 0
   };
+}
+
+function defaultGoals(){
+  return { kcal:DEFAULT_GOALS.kcal, carb:DEFAULT_GOALS.carb, protein:DEFAULT_GOALS.protein, fat:DEFAULT_GOALS.fat };
+}
+
+function normGoals(g){
+  var out = defaultGoals();
+  if(!g || typeof g !== 'object') return out;
+  each(NUTRIENTS, function(n){
+    var v = Number(g[n.key]);
+    var cap = n.key === 'kcal' ? 9000 : 1500;
+    if(isFinite(v) && v >= 0 && v <= cap) out[n.key] = round1(v);
+  });
+  return out;
 }
 
 function normPrefs(p){
@@ -1129,6 +1271,7 @@ var state = {
   routines: [],
   routineLogs: {},
   meals: [],
+  goals: defaultGoals(),
   prefs: defaultPrefs(),
   savedAt: null,
   ui: {
@@ -1164,6 +1307,7 @@ function hydrate(data){
   state.routines = (Array.isArray(data.routines) ? data.routines : []).map(normRoutine).filter(Boolean);
   state.routineLogs = normRoutineLogs(data.routineLogs);
   state.meals = (Array.isArray(data.meals) ? data.meals : []).map(normMeal).filter(Boolean);
+  state.goals = normGoals(data.goals);
   state.prefs = normPrefs(data.prefs);
 
   /* 개인용 빌드: 예전 저장 내용(루틴 없음)에는 기본 루틴을 한 번 채워 준다 */
@@ -1562,7 +1706,7 @@ function renderTopbar(){
     s.textContent = '매일의 습관을 원터치로 체크하고, 월별 달성률로 이어가는지 확인하세요';
   } else if(state.ui.view === 'meals'){
     t.textContent = '식단 기록';
-    s.textContent = '아침 · 점심 · 저녁 · 간식과 컨디션을 날짜별로 남겨 두세요';
+    s.textContent = '끼니별 메뉴와 칼로리·탄단지를 적고, 하루 목표와 비교해 보세요';
   } else if(state.ui.view === 'weather'){
     t.textContent = '날씨 · 주식';
     s.textContent = '실시간 날씨와 관심 종목 시세를 한 화면에서 확인하세요';
@@ -2559,6 +2703,7 @@ function exportBackup(){
     routines: state.routines,
     routineLogs: state.routineLogs,
     meals: state.meals,
+    goals: state.goals,
     prefs: state.prefs
   };
   var name = '플래너_백업_' + todayKey() + '.json';
@@ -2596,6 +2741,7 @@ function normalizeBackup(obj){
     routines: Array.isArray(obj.routines) ? obj.routines.map(normRoutine).filter(Boolean) : null,
     routineLogs: (obj.routineLogs && typeof obj.routineLogs === 'object') ? normRoutineLogs(obj.routineLogs) : null,
     meals: Array.isArray(obj.meals) ? obj.meals.map(normMeal).filter(Boolean) : null,
+    goals: (obj.goals && typeof obj.goals === 'object') ? normGoals(obj.goals) : null,
     prefs: (obj.prefs && typeof obj.prefs === 'object') ? normPrefs(obj.prefs) : null
   };
 }
@@ -2628,6 +2774,7 @@ function importFromFile(file){
       if(data.routines) state.routines = data.routines;
       if(data.routineLogs) state.routineLogs = data.routineLogs;
       if(data.meals) state.meals = data.meals;
+      if(data.goals) state.goals = data.goals;
       if(data.prefs) state.prefs = data.prefs;
       state.ui = defaultUI();
       saveData();
@@ -3020,7 +3167,7 @@ function syncPayload(){
     savedAt: state.savedAt || new Date().toISOString(),
     tasks: state.tasks, later: state.later, notes: state.notes,
     routines: state.routines, routineLogs: state.routineLogs,
-    meals: state.meals, prefs: state.prefs
+    meals: state.meals, goals: state.goals, prefs: state.prefs
   };
 }
 
@@ -3033,6 +3180,7 @@ function applyRemote(data, sha){
   if(n.routines) state.routines = n.routines;
   if(n.routineLogs) state.routineLogs = n.routineLogs;
   if(n.meals) state.meals = n.meals;
+  if(n.goals) state.goals = n.goals;
   if(n.prefs) state.prefs = n.prefs;
   state.savedAt = typeof data.savedAt === 'string' ? data.savedAt : new Date().toISOString();
   if(sync.cfg){
@@ -3986,6 +4134,36 @@ document.addEventListener('click', function(e){
     deleteMeal(mealDel.getAttribute('data-meal-del'));
     return;
   }
+  var mealGo = closestOf(el, '[data-meal-goto]');
+  if(mealGo){
+    var goKey = mealGo.getAttribute('data-meal-goto');
+    if(isDateKey(goKey)){
+      state.ui.mealDate = goKey;
+      writeStore();
+      render();
+    }
+    return;
+  }
+  var mealPreset = closestOf(el, '[data-meal-preset]');
+  if(mealPreset){
+    var presetForm = closestOf(mealPreset, 'form[data-meal-slot]');
+    if(presetForm) applyMealPreset(presetForm, Number(mealPreset.getAttribute('data-meal-preset')) || 0);
+    return;
+  }
+  if(closestOf(el, '[data-meal-clear]')){
+    var clearForm = closestOf(el, 'form[data-meal-slot]');
+    if(clearForm) clearMealNut(clearForm);
+    return;
+  }
+  var goalRatio = closestOf(el, '[data-goal-ratio]');
+  if(goalRatio){
+    applyGoalRatio(Number(goalRatio.getAttribute('data-goal-ratio')) || 0);
+    return;
+  }
+  if(closestOf(el, '[data-goal-reset]')){
+    resetGoalForm();
+    return;
+  }
 
   /* 날씨 · 주식 */
   var wxPlace = closestOf(el, '[data-wx-place]');
@@ -4122,11 +4300,14 @@ document.addEventListener('submit', function(e){
   else if(form.id === 'add-later-form'){ e.preventDefault(); submitAddLater(form); }
   else if(form.id === 'add-routine-form'){ e.preventDefault(); submitAddRoutine(form); }
   else if(form.id === 'routine-form'){ e.preventDefault(); submitRoutineForm(form); }
+  else if(form.id === 'goal-form'){ e.preventDefault(); submitGoalForm(form); }
   else if(form.id === 'market-add-form'){ e.preventDefault(); submitMarketForm(form); }
 });
 
 document.addEventListener('input', function(e){
   if(e.target && e.target.id === 'search-input') onSearchInput();
+  var gf = e.target && e.target.form;
+  if(gf && gf.id === 'goal-form') updateGoalNote();
 });
 
 document.addEventListener('change', function(e){
@@ -4460,16 +4641,64 @@ function findMeal(id){
   for(var i=0;i<state.meals.length;i++){ if(state.meals[i].id === id) return state.meals[i]; }
   return null;
 }
+function mealNut(m){
+  return { kcal:numOr0(m && m.kcal), carb:numOr0(m && m.carb), protein:numOr0(m && m.protein), fat:numOr0(m && m.fat) };
+}
+function dayNut(date){
+  var tot = { kcal:0, carb:0, protein:0, fat:0 };
+  var list = mealsOn(date);
+  for(var i=0;i<list.length;i++){
+    var n = mealNut(list[i]);
+    for(var k in tot){ if(tot.hasOwnProperty(k)) tot[k] += n[k]; }
+  }
+  return { total:tot, count:list.length };
+}
+/* 목표 대비 적정 여부: 80~115% 적정 · 80% 미만 부족 · 115% 초과 과다 */
+function nutStatus(value, goal){
+  if(!goal || goal <= 0) return 'none';
+  var pct = value / goal * 100;
+  if(pct < 80) return 'low';
+  if(pct > 115) return 'over';
+  return 'ok';
+}
+function hasNutData(t){
+  return !!(t && (numOr0(t.kcal) + numOr0(t.carb) + numOr0(t.protein) + numOr0(t.fat)) > 0);
+}
+function nutBadge(st){
+  if(st === 'none') return '<span class="nb none">—</span>';
+  return '<span class="nb ' + st + '">' + NUT_LABEL[st] + '</span>';
+}
+function nutField(name, label, value, digits, unit){
+  return '<label class="nutf"><span>' + label + '</span>' +
+    '<input type="number" name="' + name + '" min="0" step="any" inputmode="decimal" placeholder="' + unit + '" value="' + (value > 0 ? esc(fmtQty(value, digits)) : '') + '"></label>';
+}
+function goalNoteText(macroKcal, kcal){
+  return '탄단지 열량 합계 ' + fmtKcal(macroKcal) + ' kcal' +
+    (kcal > 0 ? ' · 칼로리 목표의 ' + Math.round(macroKcal / kcal * 100) + '%' : '');
+}
 function mealSlotHTML(slot, date){
   var m = mealOf(date, slot);
+  var n = mealNut(m);
   var moods = MOOD_TAGS.map(function(tag){
     return '<label class="mood-opt"><input type="radio" name="mood" value="' + tag + '"' + (m && m.mood === tag ? ' checked' : '') + '><span>' + tag + '</span></label>';
+  }).join('');
+  var chips = MEAL_PRESETS.map(function(p, i){
+    var tip = fmtKcal(p.kcal) + 'kcal · 탄' + fmtQty(p.carb,1) + ' 단' + fmtQty(p.protein,1) + ' 지' + fmtQty(p.fat,1);
+    return '<button type="button" class="mq-chip" data-meal-preset="' + i + '" title="' + esc(tip) + '">' + esc(p.menu) + '</button>';
   }).join('');
   return '<form class="card meal-card' + (m ? ' has' : '') + '" data-meal-slot="' + slot + '" autocomplete="off">' +
     '<div class="meal-head"><span class="meal-emoji" aria-hidden="true">' + MEAL_EMOJI[slot] + '</span><b>' + slot + '</b>' +
       (m ? '<span class="meal-saved">기록됨</span>' : '') + '</div>' +
     '<input class="input" name="menu" maxlength="120" placeholder="' + slot + ' 메뉴 (예: 현미밥 · 된장국)" value="' + esc(m ? m.menu : '') + '">' +
-    '<input class="input meal-memo" name="memo" maxlength="200" placeholder="메모 (물 2잔 · 520kcal, 선택)" value="' + esc(m ? m.memo : '') + '">' +
+    '<div class="meal-nut">' +
+      nutField('kcal', '칼로리', n.kcal, 0, 'kcal') +
+      nutField('carb', '탄수화물', n.carb, 1, 'g') +
+      nutField('protein', '단백질', n.protein, 1, 'g') +
+      nutField('fat', '지방', n.fat, 1, 'g') +
+    '</div>' +
+    '<div class="meal-quick" aria-label="자주 먹는 음식 빠른 채우기">' + chips +
+      '<button type="button" class="mq-chip clr" data-meal-clear="1">숫자 비우기</button></div>' +
+    '<input class="input meal-memo" name="memo" maxlength="200" placeholder="메모 (물 2잔, 선택)" value="' + esc(m ? m.memo : '') + '">' +
     '<div class="meal-moods">' + moods + '</div>' +
     '<div class="meal-actions">' +
       '<button type="submit" class="btn primary sm">' + (m ? '수정 저장' : '기록') + '</button>' +
@@ -4477,12 +4706,35 @@ function mealSlotHTML(slot, date){
     '</div>' +
   '</form>';
 }
-function viewMeals(){
-  var date = state.ui.mealDate;
-  var d = fromKey(date);
-  var list = mealsOn(date);
-  var slots = '';
-  for(var i=0;i<MEAL_SLOTS.length;i++) slots += mealSlotHTML(MEAL_SLOTS[i], date);
+function goalBoxHTML(){
+  var g = state.goals;
+  var macroKcal = Math.round(g.carb * 4 + g.protein * 4 + g.fat * 9);
+  return '<details class="goal-box">' +
+    '<summary>🎯 하루 목표 바꾸기 <span class="gs">' + fmtKcal(g.kcal) + ' kcal · 탄 ' + fmtQty(g.carb,1) + 'g · 단 ' + fmtQty(g.protein,1) + 'g · 지 ' + fmtQty(g.fat,1) + 'g</span></summary>' +
+    '<form class="goal-body" id="goal-form" autocomplete="off">' +
+      '<div class="goal-grid">' +
+        '<label class="goal-f"><span>칼로리(kcal)</span><input class="input" type="number" name="kcal" min="0" max="9000" step="10" inputmode="numeric" value="' + fmtQty(g.kcal,0) + '"></label>' +
+        '<label class="goal-f"><span>탄수화물(g)</span><input class="input" type="number" name="carb" min="0" max="1500" step="1" inputmode="decimal" value="' + fmtQty(g.carb,1) + '"></label>' +
+        '<label class="goal-f"><span>단백질(g)</span><input class="input" type="number" name="protein" min="0" max="1500" step="1" inputmode="decimal" value="' + fmtQty(g.protein,1) + '"></label>' +
+        '<label class="goal-f"><span>지방(g)</span><input class="input" type="number" name="fat" min="0" max="1500" step="1" inputmode="decimal" value="' + fmtQty(g.fat,1) + '"></label>' +
+      '</div>' +
+      '<div class="goal-ratios">' + GOAL_RATIOS.map(function(r, i){
+        return '<button type="button" class="goal-ratio" data-goal-ratio="' + i + '">' + r.name + '</button>';
+      }).join('') + '</div>' +
+      '<div class="goal-note" id="goal-note">' + goalNoteText(macroKcal, g.kcal) + '</div>' +
+      '<div class="goal-foot"><button type="submit" class="btn primary sm">목표 저장</button>' +
+        '<button type="button" class="btn ghost sm" data-goal-reset="1">기본값 채우기</button></div>' +
+    '</form>' +
+  '</details>';
+}
+function nutSummaryHTML(date, count){
+  var day = dayNut(date);
+  var t = day.total;
+  var any = count > 0;
+  var hasNut = hasNutData(t);
+  var g = state.goals;
+  var overall = hasNut ? nutStatus(t.kcal, g.kcal) : 'none';
+  var overallTxt = hasNut ? '종합 ' + NUT_LABEL[overall] : (any ? '숫자 없음' : '기록 없음');
 
   var mk = monthOf(date);
   var daysSet = {};
@@ -4493,9 +4745,60 @@ function viewMeals(){
   var daysCount = 0;
   for(var k in daysSet){ if(daysSet.hasOwnProperty(k)) daysCount++; }
 
-  var week = [];
-  for(var j=0;j<7;j++) week.push(shiftKey(date, -j));
-  var rows = week.map(function(dk){
+  var rows = NUTRIENTS.map(function(nu){
+    var goal = numOr0(g[nu.key]);
+    var val = t[nu.key];
+    var st = (hasNut && goal > 0) ? nutStatus(val, goal) : 'none';
+    var pct = goal > 0 ? Math.round(val / goal * 100) : 0;
+    var w = (goal > 0 && hasNut) ? Math.min(100, Math.max(0, pct)) : 0;
+    var badge = (hasNut && goal > 0)
+      ? '<span class="nb ' + st + '">' + pct + '% · ' + NUT_LABEL[st] + '</span>'
+      : '<span class="nb none">' + (goal > 0 ? (any ? '숫자 없음' : '기록 없음') : '목표 미설정') + '</span>';
+    return '<div class="nut-row">' +
+      '<div class="nut-line">' +
+        '<span class="nut-name">' + nu.label + '</span>' +
+        '<span class="nut-val">' + (hasNut ? fmtQty(val, nu.digits) + nu.unit : '—') +
+          ' <small>' + (goal > 0 ? '/ ' + fmtQty(goal, nu.digits) + nu.unit : '') + '</small> ' + badge +
+        '</span>' +
+      '</div>' +
+      '<div class="nut-bar ' + (st === 'ok' ? 'ok' : st === 'over' ? 'over' : st === 'low' ? 'low' : 'none') + '"><i style="width:' + w + '%"></i></div>' +
+    '</div>';
+  }).join('');
+
+  return '<section class="card nut-card">' +
+    '<div class="nut-head">' +
+      '<h2>🥗 영양 요약 <span class="nb ' + overall + '">' + overallTxt + '</span></h2>' +
+      '<span class="hint">이 날 ' + count + '/4끼 · 이번 달 ' + daysCount + '일 · ' + monthMeals + '건</span>' +
+    '</div>' +
+    '<div class="nut-rows">' + rows + '</div>' +
+    '<div class="nut-foot">목표의 80~115%면 <b>적정</b>, 80% 미만은 <b>부족</b>, 115% 초과는 <b>과다</b>로 표시해요. 종합 판정은 칼로리 기준이고, 숫자를 비워 둔 기록은 합계에서 0으로 처리해요.</div>' +
+    goalBoxHTML() +
+  '</section>';
+}
+function nutTableHTML(dates, foot){
+  var head = '<thead><tr><th>날짜</th><th>칼로리</th><th>탄수화물</th><th>단백질</th><th>지방</th><th>판정</th></tr></thead>';
+  var rows = dates.map(function(dk){
+    var dd = fromKey(dk);
+    var day = dayNut(dk);
+    var hasNut = hasNutData(day.total);
+    var st = hasNut ? nutStatus(day.total.kcal, state.goals.kcal) : 'none';
+    var cls = (dk === todayKey() ? 'today' : '') + (dk === state.ui.mealDate ? ' sel' : '');
+    return '<tr' + (cls ? ' class="' + cls.replace(/^\s+/, '') + '"' : '') + '>' +
+      '<td><button type="button" class="nt-date" data-meal-goto="' + dk + '">' + (dd.getMonth()+1) + '/' + dd.getDate() + '<i>' + WD[dd.getDay()] + '</i></button></td>' +
+      '<td>' + (hasNut ? '<b>' + fmtKcal(day.total.kcal) + '</b>' : '<span class="nt-na">—</span>') + '</td>' +
+      '<td>' + (hasNut ? fmtQty(day.total.carb, 1) + 'g' : '<span class="nt-na">—</span>') + '</td>' +
+      '<td>' + (hasNut ? fmtQty(day.total.protein, 1) + 'g' : '<span class="nt-na">—</span>') + '</td>' +
+      '<td>' + (hasNut ? fmtQty(day.total.fat, 1) + 'g' : '<span class="nt-na">—</span>') + '</td>' +
+      '<td>' + nutBadge(st) + '</td>' +
+    '</tr>';
+  }).join('');
+  return '<div class="nt-wrap"><table class="nt-table">' + head + '<tbody>' + rows + '</tbody>' +
+    (foot ? '<tfoot>' + foot + '</tfoot>' : '') + '</table></div>';
+}
+function weekNutHTML(date){
+  var dates = [];
+  for(var j=0;j<7;j++) dates.push(shiftKey(date, -j));
+  var menuRows = dates.map(function(dk){
     var items = mealsOn(dk);
     var dd = fromKey(dk);
     var line = items.length
@@ -4506,6 +4809,61 @@ function viewMeals(){
       '<div class="mr-body">' + line + '</div>' +
     '</div>';
   }).join('');
+  return '<section class="card nt-card">' +
+    '<div class="nt-subhead"><h2>최근 7일 영양 요약</h2><span class="hint">' + fullLabel(dates[6]) + ' ~ ' + fullLabel(dates[0]) + '</span></div>' +
+    nutTableHTML(dates) +
+    '<div class="nt-sub">날짜를 누르면 그 날 식단으로 이동해요 · 단위 kcal · g · 판정은 칼로리 기준</div>' +
+    '<div class="nt-subhead"><h2>최근 7일 메뉴</h2></div>' +
+    '<div class="mr-list">' + menuRows + '</div>' +
+  '</section>';
+}
+function monthNutHTML(date){
+  var mk = monthOf(date);
+  var seen = {};
+  var list = [];
+  each(state.meals, function(m){
+    if(monthOf(m.date) !== mk || seen[m.date]) return;
+    seen[m.date] = 1;
+    list.push(m.date);
+  });
+  list.sort();
+  list.reverse();
+
+  var sum = { kcal:0, carb:0, protein:0, fat:0 };
+  var nutDays = 0;
+  each(list, function(dk){
+    var t = dayNut(dk).total;
+    if(!hasNutData(t)) return;
+    nutDays++;
+    for(var k in sum){ if(sum.hasOwnProperty(k)) sum[k] += t[k]; }
+  });
+  var n = list.length;
+  var avg = {
+    kcal: nutDays ? Math.round(sum.kcal / nutDays) : 0,
+    carb: nutDays ? round1(sum.carb / nutDays) : 0,
+    protein: nutDays ? round1(sum.protein / nutDays) : 0,
+    fat: nutDays ? round1(sum.fat / nutDays) : 0
+  };
+  var summary = monthLabel(mk) + ' · ' + (!n
+    ? '기록 없음'
+    : ('기록 ' + n + '일' + (nutDays
+        ? ' · 영양 ' + nutDays + '일 · 하루 평균 ' + fmtKcal(avg.kcal) + ' kcal · ' + NUT_LABEL[nutStatus(avg.kcal, state.goals.kcal)]
+        : ' · 영양 숫자 없음')));
+  var foot = nutDays
+    ? '<tr><td>평균</td><td>' + fmtKcal(avg.kcal) + '</td><td>' + fmtQty(avg.carb, 1) + 'g</td><td>' + fmtQty(avg.protein, 1) + 'g</td><td>' + fmtQty(avg.fat, 1) + 'g</td><td>' + nutBadge(nutStatus(avg.kcal, state.goals.kcal)) + '</td></tr>'
+    : '';
+  return '<details class="card det-card">' +
+    '<summary>📅 이번 달 일별 요약 <span class="sm">' + summary + '</span></summary>' +
+    (n ? nutTableHTML(list, foot) + '<div class="nt-sub">' + monthLabel(mk) + ' 기록한 날 중 영양 숫자가 있는 ' + (nutDays || 0) + '일의 평균이에요 · 단위 kcal · g</div>'
+       : '<div class="rd-empty">' + monthLabel(mk) + '에는 아직 식단 기록이 없어요.</div>') +
+  '</details>';
+}
+function viewMeals(){
+  var date = state.ui.mealDate;
+  var d = fromKey(date);
+  var list = mealsOn(date);
+  var slots = '';
+  for(var i=0;i<MEAL_SLOTS.length;i++) slots += mealSlotHTML(MEAL_SLOTS[i], date);
 
   return '' +
     '<div class="view-head">' +
@@ -4519,16 +4877,43 @@ function viewMeals(){
         '<button type="button" class="btn ghost sm" data-meal-today>오늘</button>' +
       '</div>' +
     '</div>' +
-    '<section class="stats">' +
-      '<div class="stat"><div class="stat-label">이 날 기록</div><div class="stat-value">' + list.length + '<small>/ 4끼</small></div></div>' +
-      '<div class="stat"><div class="stat-label">이번 달 기록한 날</div><div class="stat-value">' + daysCount + '<small>일</small></div></div>' +
-      '<div class="stat"><div class="stat-label">이번 달 식사 기록</div><div class="stat-value">' + monthMeals + '<small>건</small></div></div>' +
-    '</section>' +
+    nutSummaryHTML(date, list.length) +
     '<div class="meal-grid">' + slots + '</div>' +
-    '<section class="card meal-recent">' +
-      '<div class="mr-head"><h2>최근 7일 식단</h2><span class="hint">' + fullLabel(week[6]) + ' ~ ' + fullLabel(week[0]) + '</span></div>' +
-      '<div class="mr-list">' + rows + '</div>' +
-    '</section>';
+    weekNutHTML(date) +
+    monthNutHTML(date);
+}
+function readNutField(form, key, cap){
+  if(!form || !form.elements) return 0;
+  var el = form.elements.namedItem(key);
+  if(!el) return 0;
+  return round1(Math.min(numOr0(el.value), cap || 20000));
+}
+function setFormNum(form, key, val){
+  if(!form || !form.elements) return;
+  var el = form.elements.namedItem(key);
+  if(el) el.value = String(round1(val));
+}
+function applyMealPreset(form, idx){
+  var p = MEAL_PRESETS[idx];
+  if(!p || !form || !form.elements) return;
+  each(NUTRIENTS, function(nu){
+    var el = form.elements.namedItem(nu.key);
+    setFormNum(form, nu.key, numOr0(el ? el.value : '') + (p[nu.key] || 0));
+  });
+  var menuEl = form.elements.namedItem('menu');
+  if(menuEl){
+    var cur = String(menuEl.value || '').trim();
+    if(cur.indexOf(p.menu) < 0) menuEl.value = (cur ? cur + ' · ' + p.menu : p.menu).slice(0, 120);
+  }
+  showToast(p.menu + ' ' + fmtKcal(p.kcal) + 'kcal를 더했어요 · 저장을 눌러 주세요');
+}
+function clearMealNut(form){
+  if(!form || !form.elements) return;
+  each(NUTRIENTS, function(nu){
+    var el = form.elements.namedItem(nu.key);
+    if(el) el.value = '';
+  });
+  showToast('영양 숫자를 비웠어요 · 저장을 눌러야 적용돼요');
 }
 function submitMealForm(form){
   var slot = form.getAttribute('data-meal-slot');
@@ -4538,20 +4923,77 @@ function submitMealForm(form){
   var memo = String(form.elements.namedItem('memo').value || '').trim();
   var moodEl = form.querySelector('input[name="mood"]:checked');
   var mood = moodEl ? moodEl.value : '';
+  var nut = {
+    kcal: readNutField(form, 'kcal', 20000),
+    carb: readNutField(form, 'carb', 3000),
+    protein: readNutField(form, 'protein', 3000),
+    fat: readNutField(form, 'fat', 3000)
+  };
   var m = mealOf(date, slot);
   if(!menu && !memo){
     if(m){ deleteMeal(m.id); return; }
-    showToast('메뉴나 메모를 적어 주세요');
+    showToast('메뉴를 적거나 빠른 채우기를 눌러 주세요');
     return;
   }
   if(m){
     m.menu = menu.slice(0, 120); m.memo = memo.slice(0, 300); m.mood = mood;
+    m.kcal = nut.kcal; m.carb = nut.carb; m.protein = nut.protein; m.fat = nut.fat;
   } else {
-    state.meals.push({ id:uid(), date:date, slot:slot, menu:menu.slice(0, 120), memo:memo.slice(0, 300), mood:mood, createdAt:Date.now() });
+    state.meals.push({
+      id:uid(), date:date, slot:slot, menu:menu.slice(0, 120), memo:memo.slice(0, 300), mood:mood,
+      kcal:nut.kcal, carb:nut.carb, protein:nut.protein, fat:nut.fat, createdAt:Date.now()
+    });
   }
   saveData();
   render();
-  showToast(slot + ' 식단을 ' + (m ? '수정했어요' : '기록했어요') + ' · ' + fullLabel(date));
+  showToast(slot + ' 식단을 ' + (m ? '수정했어요' : '기록했어요') + (nut.kcal > 0 ? ' · ' + fmtKcal(nut.kcal) + 'kcal' : ''));
+}
+function submitGoalForm(form){
+  var g = {};
+  each(NUTRIENTS, function(nu){ g[nu.key] = readNutField(form, nu.key, nu.key === 'kcal' ? 9000 : 1500); });
+  if(g.kcal < 300){
+    showToast('칼로리 목표는 300kcal 이상으로 넣어 주세요');
+    return;
+  }
+  state.goals = normGoals(g);
+  saveData();
+  render();
+  showToast('하루 목표를 저장했어요 · ' + fmtKcal(state.goals.kcal) + ' kcal');
+}
+function goalFormEl(){
+  var f = document.getElementById('goal-form');
+  return (f && f.elements) ? f : null;
+}
+function updateGoalNote(){
+  var f = goalFormEl();
+  var note = document.getElementById('goal-note');
+  if(!f || !note) return;
+  var kcal = numOr0(f.elements.namedItem('kcal').value);
+  var macro = Math.round(numOr0(f.elements.namedItem('carb').value) * 4 +
+    numOr0(f.elements.namedItem('protein').value) * 4 +
+    numOr0(f.elements.namedItem('fat').value) * 9);
+  note.textContent = goalNoteText(macro, kcal);
+}
+function applyGoalRatio(idx){
+  var r = GOAL_RATIOS[idx];
+  var f = goalFormEl();
+  if(!r || !f) return;
+  var kEl = f.elements.namedItem('kcal');
+  var kcal = numOr0(kEl ? kEl.value : 0) || state.goals.kcal || DEFAULT_GOALS.kcal;
+  if(kEl) kEl.value = String(Math.round(kcal));
+  setFormNum(f, 'carb', Math.round(kcal * r.carb / 100 / 4));
+  setFormNum(f, 'protein', Math.round(kcal * r.protein / 100 / 4));
+  setFormNum(f, 'fat', Math.round(kcal * r.fat / 100 / 9));
+  updateGoalNote();
+  showToast(r.name + ' 비율로 찼어요 · 목표 저장을 눌러 주세요');
+}
+function resetGoalForm(){
+  var f = goalFormEl();
+  if(!f) return;
+  var g = defaultGoals();
+  each(NUTRIENTS, function(nu){ setFormNum(f, nu.key, g[nu.key]); });
+  updateGoalNote();
+  showToast('기본 목표를 찼어요 · 목표 저장을 눌러 주세요');
 }
 function deleteMeal(id){
   var m = findMeal(id);
