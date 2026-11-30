@@ -909,8 +909,7 @@ function viewSearch(){
   var head = '<div class="search-head">' +
       '<h2>‘' + esc(q) + '’ 검색 결과</h2><span class="count">' + res.total + '건</span>' +
       '<button type="button" class="btn ghost sm sh-clear" data-act="search-clear">✕ 검색 지우기</button>' +
-    '</div>' +
-    '<p class="search-tip">항목을 누르면 해당 날짜로 이동해요 · 체크는 여기서 바로</p>';
+    '</div>';
 
   if(!res.total){
     return '<section class="card search-card">' + head +
@@ -919,7 +918,8 @@ function viewSearch(){
       '</div></section>';
   }
 
-  var html = '<section class="card search-card">' + head;
+  var html = '<section class="card search-card">' + head +
+    '<p class="search-tip">항목을 누르면 해당 날짜로 이동해요 · 체크는 여기서 바로</p>';
 
   if(res.tasks.length){
     html += '<div class="sg-head"><span>✅ 할 일</span><span class="sg-count">' + res.tasks.length + '</span></div>' +
@@ -940,7 +940,13 @@ function viewSearch(){
 function syncSearchWrap(){
   var wrap = document.getElementById('search-wrap');
   var el = document.getElementById('search-input');
-  if(wrap) wrap.classList.toggle('has-q', !!(el && el.value));
+  var has = !!(el && el.value);
+  if(wrap) wrap.classList.toggle('has-q', has);
+  var btn = document.getElementById('search-clear');
+  if(btn){
+    if(has) btn.removeAttribute('tabindex');
+    else btn.setAttribute('tabindex', '-1');
+  }
 }
 
 function onSearchInput(){
@@ -2904,6 +2910,7 @@ function init(){
     var name = node.getAttribute('data-icon');
     if(name && ICONS[name]) node.innerHTML = ICONS[name];
   });
+  syncSearchWrap();
 
   var fileInput = document.getElementById('import-file');
   if(fileInput) fileInput.addEventListener('change', function(){
