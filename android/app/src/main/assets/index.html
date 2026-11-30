@@ -565,6 +565,207 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
+/* ============ 루틴 · 식단 · 날씨/주식 ============ */
+.nav-emo{width:18px;flex:0 0 18px;text-align:center;font-size:14px;line-height:1}
+.glance{display:flex;gap:7px;flex-wrap:wrap;width:100%}
+.glance-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow-sm);min-width:0;transition:border-color .15s,background .15s}
+.glance-btn:hover{border-color:#e3d8cb;background:#fffdfb}
+.gv-ico{font-size:15px;line-height:1}
+.gv-temp{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.gv-txt{font-weight:750;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.gv-sub{color:var(--muted);font-weight:600;font-size:11.5px;white-space:nowrap}
+.gv-quote{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.gv-quote b{font-size:11.5px;font-weight:800;color:var(--ink)}
+.gv-quote i{font-style:normal;font-size:11.5px;font-weight:800}
+.glance-btn .gv-quote + .gv-quote{margin-left:8px;padding-left:8px;border-left:1px solid var(--line)}
+.up{color:#c94a3c}
+.down{color:#2f6cbd}
+.flat{color:var(--muted)}
+
+.view-sub{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* 루틴 */
+.rt-card{padding:0;overflow:hidden;margin-bottom:14px}
+.rt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px 11px;border-bottom:1px solid var(--line-2)}
+.rt-head h2{font-size:15px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.rt-list{display:flex;flex-direction:column;gap:8px;padding:12px 14px 4px}
+.rt-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#fff;transition:border-color .15s,background .15s,box-shadow .15s}
+.rt-item:hover{border-color:#e6dbd0}
+.rt-item.sel{border-color:#f6c3a6;background:#fff8f3;box-shadow:0 0 0 2px rgba(239,107,59,.1)}
+.rt-main{display:flex;align-items:center;gap:9px;flex:1 1 210px;min-width:0;text-align:left}
+.rt-emoji{font-size:21px;line-height:1;flex:0 0 auto}
+.rt-text{min-width:0;display:flex;flex-direction:column}
+.rt-title{font-size:14.5px;font-weight:750;letter-spacing:-.01em;word-break:keep-all;line-height:1.4;color:var(--ink)}
+.rt-sub{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+.rt-toggle{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.rt-pill{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:9px;font-size:12px;font-weight:800;border:1px solid var(--line);background:#fdfbf8;color:#b6ada2;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.rt-pill:hover{border-color:#ddd2c6}
+.rt-pill.done.on{background:#e7f4ee;border-color:#bfe3d3;color:#2f7c60;box-shadow:0 4px 10px rgba(63,150,120,.14)}
+.rt-pill.todo.on{background:#fdeeea;border-color:#f6c9c2;color:#c0392b;box-shadow:0 4px 10px rgba(220,90,77,.12)}
+.rt-actions{display:flex;align-items:center;gap:1px;flex:0 0 auto;opacity:.55;transition:opacity .15s}
+.rt-item:hover .rt-actions,.rt-item:focus-within .rt-actions{opacity:1}
+.rt-add{display:flex;gap:7px;align-items:center;padding:11px 14px 14px}
+.rt-add .input{flex:1;min-height:38px}
+.rt-emoji-sel{flex:0 0 74px !important;width:74px;text-align:center;font-size:16px}
+.rt-detail{padding:0;overflow:hidden;margin-bottom:14px}
+.rd-empty{padding:16px 18px;font-size:12.5px;color:var(--muted);text-align:center}
+.rd-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:13px 18px 11px;border-bottom:1px solid var(--line-2)}
+.rd-title{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.rd-nav{display:flex;align-items:center;gap:4px}
+.rd-month{font-size:12.5px;font-weight:800;color:var(--accent-deep);padding:0 4px;white-space:nowrap}
+.rd-body{padding:14px 18px 16px}
+.rd-months{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+.rd-months::-webkit-scrollbar{display:none}
+.rd-months .mchip{font-size:11.5px;padding:5px 10px}
+.hm-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:360px}
+.hm-dow{font-size:10.5px;font-weight:800;color:var(--muted);text-align:center;padding:1px 0 3px}
+.hm-cell{aspect-ratio:1/1;min-height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:750;background:#f7f3ee;color:#c4b9ad;letter-spacing:-.02em}
+.hm-cell.done{background:#e8745c;color:#fff;box-shadow:0 2px 6px rgba(232,116,92,.25)}
+.hm-cell.done.today{outline:2px solid #b8441c;outline-offset:1px}
+.hm-cell.today{outline:2px solid var(--accent);outline-offset:1px}
+.hm-cell.future{opacity:.5}
+.hm-cell.empty{background:transparent}
+
+/* 식단 */
+.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:14px}
+.meal-card{padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+.meal-card.has{border-color:#e6dbd0;background:linear-gradient(180deg,#fffdfa,#fff)}
+.meal-head{display:flex;align-items:center;gap:6px}
+.meal-head b{font-size:13.5px;font-weight:800}
+.meal-emoji{font-size:15px;line-height:1}
+.meal-saved{margin-left:auto;font-size:10.5px;font-weight:800;color:#2f7c60;background:#e7f4ee;border-radius:99px;padding:1px 7px}
+.meal-memo{font-size:12.5px;background:#fffdfa}
+.meal-moods{display:flex;gap:4px;flex-wrap:wrap}
+.mood-opt{position:relative;cursor:pointer}
+.mood-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.mood-opt span{display:inline-block;font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;transition:.15s}
+.mood-opt input:checked + span{background:var(--accent-soft);border-color:#f6c3a6;color:var(--accent-deep)}
+.mood-opt input:focus-visible + span{box-shadow:0 0 0 3px rgba(239,107,59,.18)}
+.meal-actions{display:flex;gap:6px;align-items:center;margin-top:1px}
+.meal-recent{padding:0;overflow:hidden}
+.mr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px 10px;border-bottom:1px solid var(--line-2)}
+.mr-head h2{font-size:13.5px;font-weight:800}
+.mr-list{padding:4px 8px 8px}
+.mr-row{display:flex;gap:10px;padding:9px 8px;border-radius:10px;align-items:flex-start}
+.mr-row + .mr-row{border-top:1px solid var(--line-2)}
+.mr-row.today{background:#fff8f3}
+.mr-date{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.mr-date b{font-size:12.5px;font-weight:800}
+.mr-date span{font-size:10.5px;font-weight:700;color:var(--muted)}
+.mr-body{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;min-width:0}
+.mr-item{font-size:12px;color:var(--ink-2);font-weight:650;word-break:keep-all}
+.mr-item i{font-style:normal;margin-right:2px}
+.mr-none{font-size:12px;color:#bdb2a6;font-weight:650}
+
+/* 날씨 */
+.wx-card{padding:0;overflow:hidden;margin-bottom:14px}
+.wx-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:12px 16px 8px}
+.wx-chips{padding:0;flex:1 1 320px}
+.wx-adv{flex:0 0 auto;position:relative}
+.wx-adv summary{display:inline-block;font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;padding:5px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;list-style:none;white-space:nowrap}
+.wx-adv summary::-webkit-details-marker{display:none}
+.wx-adv[open] summary{background:var(--accent-soft);border-color:#f6c3a6;color:var(--accent-deep)}
+.wx-adv-body{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:360px;max-width:calc(100vw - 40px);background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow-md);padding:12px}
+.wx-search{display:flex;gap:6px;margin-bottom:7px}
+.wx-search .input{flex:1}
+.wx-coord{display:flex;gap:6px;margin-top:6px}
+.wx-coord .input{flex:1;min-width:0}
+.wx-results{display:flex;flex-direction:column;gap:4px}
+.wx-hit{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff}
+.wx-hit:hover{border-color:#f3c6ae;background:#fff8f3}
+.wx-hit span{font-size:10.5px;font-weight:600;color:var(--muted)}
+.wx-now{display:flex;align-items:center;gap:16px;padding:8px 18px 14px;flex-wrap:wrap}
+.wx-now-ico{font-size:52px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 6px 12px rgba(239,107,59,.18))}
+.wx-now-main{flex:1 1 240px;min-width:0}
+.wx-temp{display:flex;align-items:baseline;gap:10px;font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.wx-temp span{font-size:15px;font-weight:750;letter-spacing:0;color:var(--ink-2)}
+.wx-meta{font-size:12.5px;color:var(--ink-2);font-weight:650;margin-top:5px;line-height:1.6}
+.wx-meta.sub{color:var(--muted);font-weight:600;font-size:11.5px}
+.wx-hours-wrap{border-top:1px solid var(--line-2);padding:10px 16px 12px}
+.wx-hours-h{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:7px}
+.wx-hours{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.wx-hr{flex:0 0 auto;width:58px;display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);border-radius:11px;padding:7px 4px;background:#fff}
+.wx-hr.wet{background:#f2f7fd;border-color:#d8e6f7}
+.wx-hr-t{font-size:10px;font-weight:700;color:var(--muted)}
+.wx-hr-i{font-size:16px;line-height:1.1}
+.wx-hr-temp{font-size:12.5px;font-weight:800}
+.wx-hr-pop{font-size:10px;font-weight:700;color:#2f6cbd;min-height:12px}
+.wx-days{display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+.wx-day{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:12.5px}
+.wx-day + .wx-day{border-top:1px solid var(--line-2)}
+.wx-day.today{background:#fffaf6}
+.wx-d-name{flex:0 0 88px;font-weight:800;display:flex;align-items:baseline;gap:5px}
+.wx-d-name small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.wx-d-ico{font-size:16px}
+.wx-d-desc{flex:1;color:var(--ink-2);font-weight:650;min-width:0}
+.wx-d-pop{font-size:11px;color:#2f6cbd;font-weight:700;flex:0 0 auto}
+.wx-d-temp{flex:0 0 88px;text-align:right;color:var(--muted);font-weight:700}
+.wx-d-temp b{color:var(--ink);font-weight:800}
+.wx-foot{padding:9px 18px 11px;border-top:1px solid var(--line-2);font-size:11px;color:var(--muted);background:#fdfbf8}
+.wx-wait{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px 18px 28px;color:var(--muted)}
+.wx-wait p{font-size:12.5px;line-height:1.6}
+.wx-wait b{color:var(--ink-2)}
+.wx-spin{font-size:26px;display:inline-block}
+
+/* 주식 */
+.mk-card{padding:0;overflow:hidden;margin-bottom:14px}
+.mk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px 10px;border-bottom:1px solid var(--line-2)}
+.mk-head h2{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.mk-src{font-size:11px;font-weight:700;color:var(--muted)}
+.mk-warn{margin:10px 14px 0;padding:10px 12px;border-radius:11px;background:#fff6ec;border:1px solid #f6dcc0;font-size:11.5px;line-height:1.6;color:#8a5a2a;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mk-warn b{color:#7a4a18}
+.mk-warn.soft{background:#f7f9fc;border-color:#dde6f2;color:#3f5c80}
+.mk-warn .btn{margin-left:auto}
+.mk-list{display:flex;flex-direction:column;padding:4px 6px}
+.mk-row{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:11px}
+.mk-row:hover{background:#fcfaf7}
+.mk-row + .mk-row{border-top:1px solid var(--line-2)}
+.mk-name{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mk-name b{font-size:13.5px;font-weight:750;word-break:keep-all;line-height:1.35}
+.mk-name span{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+.mk-price{flex:0 0 auto;font-size:14px;font-weight:800;letter-spacing:-.02em;text-align:right;min-width:86px}
+.mk-chg{flex:0 0 68px;text-align:right;font-size:12px;font-weight:800}
+.mk-na{color:#bdb2a6;font-weight:700;font-size:11.5px}
+.mk-add{display:flex;gap:6px;align-items:center;padding:10px 14px 6px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.mk-add .input{flex:1 1 150px;min-height:36px;font-size:13px}
+.mk-add .btn{flex:0 0 auto}
+.mk-hint{padding:2px 16px 12px;line-height:1.6}
+
+@media (max-width:880px){
+  .bottom-nav button{font-size:10px;padding:5px 0}
+  .bottom-nav button .ico svg{width:18px;height:18px}
+  .glance-btn{padding:5px 8px;font-size:11.5px}
+  .gv-txt{max-width:96px}
+  .gv-sub{display:none}
+  .rt-item{padding:10px}
+  .rt-main{flex:1 1 150px}
+  .rt-toggle{order:3;flex:1 1 100%;justify-content:flex-start}
+  .rt-pill{flex:1;justify-content:center}
+  .rt-add{flex-wrap:wrap}
+  .rt-emoji-sel{flex:0 0 64px !important;width:64px}
+  .rt-add .input{flex:1 1 100%;order:2}
+  .rt-add .btn{order:3;flex:0 0 auto}
+  .meal-grid{grid-template-columns:1fr}
+  .wx-now{gap:12px;padding:6px 14px 12px}
+  .wx-now-ico{font-size:44px}
+  .wx-temp{font-size:38px}
+  .wx-day{padding:9px 14px;gap:7px}
+  .wx-d-name{flex:0 0 70px}
+  .wx-d-desc{display:none}
+  .wx-d-temp{flex:0 0 74px;font-size:12px}
+  .mk-price{min-width:74px;font-size:13px}
+  .mk-chg{flex:0 0 60px;font-size:11.5px}
+  .mk-name span{font-size:10px}
+  .mk-warn .btn{margin-left:0}
+}
+@media (max-width:430px){
+  .hm-grid{gap:3px}
+  .hm-cell{font-size:10.5px;border-radius:6px}
+  .rt-title{font-size:13.5px}
+  .rt-pill{font-size:11.5px;padding:5px 6px}
+  .wx-chips{flex:1 1 100%}
+}
+
 </style>
 </head>
 <body>
@@ -574,7 +775,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
       <div class="brand-mark" data-icon="checkBold"></div>
       <div class="brand-text">
         <strong>나의 플래너</strong>
-        <span>월간 · 주간 · 일간 · 다음 달</span>
+        <span>월간 · 주간 · 일간 · 루틴 · 식단</span>
       </div>
     </div>
     <nav class="nav" aria-label="주요 화면">
@@ -582,6 +783,9 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
       <button type="button" class="nav-item" data-nav="weekly"><span class="ico" data-icon="calendarWeek"></span><span>주간 플래너</span><span class="nav-count" id="nav-count-weekly">0</span></button>
       <button type="button" class="nav-item" data-nav="daily"><span class="ico" data-icon="listCheck"></span><span>일간 체크리스트</span><span class="nav-count" id="nav-count-daily">0</span></button>
       <button type="button" class="nav-item" data-nav="later"><span class="ico" data-icon="layers"></span><span>월말 · 다음 달</span><span class="nav-count" id="nav-count-later">0</span></button>
+      <button type="button" class="nav-item" data-nav="routines"><span class="nav-emo" aria-hidden="true">✅</span><span>하루 루틴</span><span class="nav-count" id="nav-count-routines">0</span></button>
+      <button type="button" class="nav-item" data-nav="meals"><span class="nav-emo" aria-hidden="true">🍽️</span><span>식단 기록</span></button>
+      <button type="button" class="nav-item" data-nav="weather"><span class="nav-emo" aria-hidden="true">🌤️</span><span>날씨 · 주식</span></button>
     </nav>
     <div class="side-spacer"></div>
     <div class="side-card" id="side-today" role="button" tabindex="0"></div>
@@ -614,6 +818,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
           <span class="sb-ico">🔔</span><span class="lbl">알림</span><span class="nb-count" id="noti-count" hidden>0</span>
         </button>
       </div>
+      <div class="glance" id="glance" aria-label="날씨와 주식 요약"></div>
       <div class="top-search" id="search-wrap">
         <input type="text" class="ts-input" id="search-input" placeholder="🔍 할 일·메모 검색" aria-label="할 일·메모 검색" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="ts-clear" id="search-clear" data-act="search-clear" aria-label="검색어 지우기" title="검색어 지우기">✕</button>
@@ -627,6 +832,9 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
     <button type="button" data-nav="weekly"><span class="ico" data-icon="calendarWeek"></span><span>주간</span></button>
     <button type="button" data-nav="daily"><span class="ico" data-icon="listCheck"></span><span>일간</span></button>
     <button type="button" data-nav="later"><span class="ico" data-icon="layers"></span><span>다음 달</span></button>
+    <button type="button" data-nav="routines"><span class="ico" aria-hidden="true">✅</span><span>루틴</span></button>
+    <button type="button" data-nav="meals"><span class="ico" aria-hidden="true">🍽️</span><span>식단</span></button>
+    <button type="button" data-nav="weather"><span class="ico" aria-hidden="true">🌤️</span><span>날씨</span></button>
   </nav>
 
   <div id="noti-banner-root"></div>
@@ -644,9 +852,55 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
    ===================================================================== */
 var STORAGE_KEY = 'hyg_planner_v2';
 var SEED_ON_FIRST_RUN = false; // BUILD_FLAG_SEED
+var ROUTINE_SEED_ON_EMPTY = false; // BUILD_FLAG_ROUTINES
+var DEFAULT_PLACE_NAME = '서울'; // BUILD_FLAG_PLACE
 var CATS = ['업무','개인','여행','집안일'];
 var CAT_ICON = {'업무':'💼','개인':'🌿','여행':'✈️','집안일':'🏠'};
 var WD = ['일','월','화','수','목','금','토'];
+
+/* 루틴 · 식단 · 날씨/주식 기본값 (개인정보 없음) */
+var MEAL_SLOTS = ['아침','점심','저녁','간식'];
+var MEAL_EMOJI = {'아침':'🌅','점심':'🍚','저녁':'🌙','간식':'🍪'};
+var MOOD_TAGS = ['가벼움','든든함','과식','속 불편'];
+var ROUTINE_EMOJI = ['✅','📕','✏️','🏋️','🧘','💧','🥗','🚶','📝','🌙','☀️','🦷','💊','🎧'];
+var WEATHER_PRESETS = [
+  { name:'부산 해운대', lat:35.1587, lon:129.1604 },
+  { name:'제주 서귀포', lat:33.2541, lon:126.5601 },
+  { name:'서울', lat:37.5665, lon:126.9780 },
+  { name:'대전', lat:36.3504, lon:127.3845 },
+  { name:'대구', lat:35.8714, lon:128.6014 },
+  { name:'광주', lat:35.1595, lon:126.8526 }
+];
+var DEFAULT_WATCH = [
+  { symbol:'005930.KS', name:'삼성전자' },
+  { symbol:'000660.KS', name:'SK하이닉스' },
+  { symbol:'^KS11', name:'KOSPI' },
+  { symbol:'AAPL', name:'애플' },
+  { symbol:'NVDA', name:'엔비디아' },
+  { symbol:'KRW=X', name:'USD/KRW' }
+];
+var STOCK_PRESETS = [
+  { symbol:'005930.KS', name:'삼성전자' },
+  { symbol:'000660.KS', name:'SK하이닉스' },
+  { symbol:'373220.KS', name:'LG에너지솔루션' },
+  { symbol:'005380.KS', name:'현대차' },
+  { symbol:'000270.KS', name:'기아' },
+  { symbol:'035420.KS', name:'NAVER' },
+  { symbol:'035720.KS', name:'카카오' },
+  { symbol:'^KS11', name:'KOSPI' },
+  { symbol:'^KQ11', name:'KOSDAQ' },
+  { symbol:'^GSPC', name:'S&P500' },
+  { symbol:'^IXIC', name:'NASDAQ' },
+  { symbol:'AAPL', name:'애플' },
+  { symbol:'NVDA', name:'엔비디아' },
+  { symbol:'TSLA', name:'테슬라' },
+  { symbol:'MSFT', name:'마이크로소프트' },
+  { symbol:'GOOGL', name:'구글' },
+  { symbol:'AMZN', name:'아마존' },
+  { symbol:'META', name:'메타' },
+  { symbol:'KRW=X', name:'USD/KRW' },
+  { symbol:'BTC-USD', name:'비트코인' }
+];
 
 var ICONS = {
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 6"/></svg>',
@@ -713,11 +967,15 @@ function writeStore(){
   if(!storageOK) return false;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      version: 2,
+      version: 3,
       savedAt: state.savedAt || new Date().toISOString(),
       tasks: state.tasks,
       later: state.later,
       notes: state.notes,
+      routines: state.routines,
+      routineLogs: state.routineLogs,
+      meals: state.meals,
+      prefs: state.prefs,
       ui: state.ui
     }));
     return true;
@@ -775,22 +1033,111 @@ function normNote(n){
   return { id:(typeof n.id === 'string' && n.id) ? n.id : uid(), month:month, title:title || '메모', body:body };
 }
 
+function normRoutine(r){
+  if(!r || typeof r !== 'object') return null;
+  var title = typeof r.title === 'string' ? r.title.trim() : '';
+  if(!title) return null;
+  var emoji = (typeof r.emoji === 'string' && r.emoji.trim()) ? r.emoji.trim().slice(0, 4) : '✅';
+  return {
+    id: (typeof r.id === 'string' && r.id) ? r.id : uid(),
+    emoji: emoji,
+    title: title.slice(0, 60),
+    createdAt: Number(r.createdAt) || 0
+  };
+}
+
+function normRoutineLogs(o){
+  var out = {};
+  if(!o || typeof o !== 'object') return out;
+  for(var k in o){
+    if(!o.hasOwnProperty(k)) continue;
+    var parts = String(k).split('|');
+    if(parts.length !== 2) continue;
+    if(!parts[0] || !isDateKey(parts[1])) continue;
+    if(o[k]) out[parts[0] + '|' + parts[1]] = 1;
+  }
+  return out;
+}
+
+function normMeal(m){
+  if(!m || typeof m !== 'object') return null;
+  var date = isDateKey(m.date) ? String(m.date) : null;
+  var slot = MEAL_SLOTS.indexOf(m.slot) >= 0 ? m.slot : null;
+  var menu = typeof m.menu === 'string' ? m.menu.trim() : '';
+  var memo = typeof m.memo === 'string' ? m.memo.slice(0, 300) : '';
+  if(!date || !slot || (!menu && !memo)) return null;
+  return {
+    id: (typeof m.id === 'string' && m.id) ? m.id : uid(),
+    date: date,
+    slot: slot,
+    menu: menu.slice(0, 120),
+    memo: memo,
+    mood: MOOD_TAGS.indexOf(m.mood) >= 0 ? m.mood : '',
+    createdAt: Number(m.createdAt) || 0
+  };
+}
+
+function normPrefs(p){
+  var out = defaultPrefs();
+  if(!p || typeof p !== 'object') return out;
+  var w = p.weather;
+  if(w && typeof w === 'object' && isFinite(Number(w.lat)) && isFinite(Number(w.lon))){
+    var lat = Number(w.lat), lon = Number(w.lon);
+    if(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180){
+      var nm = (typeof w.name === 'string' && w.name.trim()) ? w.name.trim().slice(0, 40)
+        : ('위도 ' + lat.toFixed(2) + ' · 경도 ' + lon.toFixed(2));
+      out.weather = { name:nm, lat:lat, lon:lon };
+    }
+  }
+  if(Array.isArray(p.watchlist)){
+    var list = [];
+    each(p.watchlist, function(x){
+      if(!x || typeof x !== 'object') return;
+      var sym = typeof x.symbol === 'string' ? x.symbol.trim().slice(0, 20) : '';
+      if(!sym) return;
+      if(list.length >= 20) return;
+      list.push({ symbol:sym, name:(typeof x.name === 'string' && x.name.trim()) ? x.name.trim().slice(0, 30) : sym });
+    });
+    out.watchlist = list;
+  }
+  return out;
+}
+
 function makeSeed(){
   /* 공개용 빌드: 기본 데이터 없음 (Google 드라이브/GitHub에서 불러옵니다) */
-  return { tasks: [], later: [], notes: [] };
+  return { tasks: [], later: [], notes: [], routines: [], routineLogs: {}, meals: [] };
 }
 
 /* =====================================================================
    3. 상태
    ===================================================================== */
+function defaultPrefs(){
+  var place = WEATHER_PRESETS[0];
+  for(var i=0;i<WEATHER_PRESETS.length;i++){
+    if(WEATHER_PRESETS[i].name === DEFAULT_PLACE_NAME) place = WEATHER_PRESETS[i];
+  }
+  return {
+    weather: { name:place.name, lat:place.lat, lon:place.lon },
+    watchlist: DEFAULT_WATCH.map(function(x){ return { symbol:x.symbol, name:x.name }; })
+  };
+}
+
 var state = {
   tasks: [],
   later: [],
   notes: [],
+  routines: [],
+  routineLogs: {},
+  meals: [],
+  prefs: defaultPrefs(),
   savedAt: null,
   ui: {
     view: 'calendar',
     selectedDate: todayKey(),
+    routineDate: todayKey(),
+    routineMonth: monthOf(todayKey()),
+    routineSel: '',
+    mealDate: todayKey(),
     cal: (function(){ var d = new Date(); return { year:d.getFullYear(), month:d.getMonth() }; })(),
     laterMonth: shiftMonth(monthOf(todayKey()), 1)
   }
@@ -801,6 +1148,10 @@ function defaultUI(){
   return {
     view: 'calendar',
     selectedDate: todayKey(),
+    routineDate: todayKey(),
+    routineMonth: monthOf(todayKey()),
+    routineSel: '',
+    mealDate: todayKey(),
     cal: { year:d.getFullYear(), month:d.getMonth() },
     laterMonth: shiftMonth(monthOf(todayKey()), 1)
   };
@@ -810,9 +1161,19 @@ function hydrate(data){
   state.tasks = (data.tasks || []).map(normTask).filter(Boolean);
   state.later = (data.later || []).map(normLater).filter(Boolean);
   state.notes = (data.notes || []).map(normNote).filter(Boolean);
+  state.routines = (Array.isArray(data.routines) ? data.routines : []).map(normRoutine).filter(Boolean);
+  state.routineLogs = normRoutineLogs(data.routineLogs);
+  state.meals = (Array.isArray(data.meals) ? data.meals : []).map(normMeal).filter(Boolean);
+  state.prefs = normPrefs(data.prefs);
+
+  /* 개인용 빌드: 예전 저장 내용(루틴 없음)에는 기본 루틴을 한 번 채워 준다 */
+  if(ROUTINE_SEED_ON_EMPTY && !Array.isArray(data.routines)){
+    var rs = makeSeed();
+    if(rs && Array.isArray(rs.routines)) state.routines = rs.routines.map(normRoutine).filter(Boolean);
+  }
 
   var ui = data.ui || {};
-  var view = ['calendar','weekly','daily','later'].indexOf(ui.view) >= 0 ? ui.view : 'calendar';
+  var view = ['calendar','weekly','daily','later','routines','meals','weather'].indexOf(ui.view) >= 0 ? ui.view : 'calendar';
   var sel = isDateKey(ui.selectedDate) ? String(ui.selectedDate) : todayKey();
   var cal = { year:Number(ui.cal && ui.cal.year), month:Number(ui.cal && ui.cal.month) };
   if(!isFinite(cal.year) || cal.year < 1970 || cal.year > 2199 || !isFinite(cal.month) || cal.month < 0 || cal.month > 11){
@@ -820,20 +1181,27 @@ function hydrate(data){
     cal = { year:d.getFullYear(), month:d.getMonth() };
   }
   var lm = isMonthKey(ui.laterMonth) ? String(ui.laterMonth) : shiftMonth(monthOf(todayKey()), 1);
+  var rDate = isDateKey(ui.routineDate) ? String(ui.routineDate) : todayKey();
+  var rMonth = isMonthKey(ui.routineMonth) ? String(ui.routineMonth) : monthOf(todayKey());
+  var mDate = isDateKey(ui.mealDate) ? String(ui.mealDate) : todayKey();
+  var rSel = typeof ui.routineSel === 'string' ? ui.routineSel : '';
 
   state.savedAt = typeof data.savedAt === 'string' ? data.savedAt : null;
-  state.ui = { view:view, selectedDate:sel, cal:cal, laterMonth:lm };
+  state.ui = { view:view, selectedDate:sel, cal:cal, laterMonth:lm, routineDate:rDate, routineMonth:rMonth, routineSel:rSel, mealDate:mDate };
 }
 
 var seededNow = false;
 var stored = readStore();
-if(stored && (Array.isArray(stored.tasks) || Array.isArray(stored.later) || Array.isArray(stored.notes))){
+if(stored && (Array.isArray(stored.tasks) || Array.isArray(stored.later) || Array.isArray(stored.notes) || Array.isArray(stored.routines) || Array.isArray(stored.meals))){
   hydrate(stored);
 } else if(SEED_ON_FIRST_RUN){
   var seed = makeSeed();
   state.tasks = seed.tasks;
   state.later = seed.later;
   state.notes = seed.notes;
+  state.routines = (seed.routines || []).map(normRoutine).filter(Boolean);
+  state.routineLogs = seed.routineLogs || {};
+  state.meals = (seed.meals || []).map(normMeal).filter(Boolean);
   state.ui = defaultUI();
   state.savedAt = new Date().toISOString();
   seededNow = true;
@@ -1189,6 +1557,15 @@ function renderTopbar(){
   } else if(state.ui.view === 'weekly'){
     t.textContent = '주간 플래너';
     s.textContent = '이번 주 할 일을 요일별로 모아 보고, 주 단위로 계획하세요';
+  } else if(state.ui.view === 'routines'){
+    t.textContent = '하루 루틴';
+    s.textContent = '매일의 습관을 원터치로 체크하고, 월별 달성률로 이어가는지 확인하세요';
+  } else if(state.ui.view === 'meals'){
+    t.textContent = '식단 기록';
+    s.textContent = '아침 · 점심 · 저녁 · 간식과 컨디션을 날짜별로 남겨 두세요';
+  } else if(state.ui.view === 'weather'){
+    t.textContent = '날씨 · 주식';
+    s.textContent = '실시간 날씨와 관심 종목 시세를 한 화면에서 확인하세요';
   } else {
     t.textContent = '월말 · 다음 달 할 일';
     s.textContent = '다음 달에 할 일을 미리 적어 두고, 날짜가 정해지면 배정하세요';
@@ -1218,6 +1595,15 @@ function renderSidebar(){
   if(cl) cl.textContent = String(state.later.filter(function(x){ return !x.done; }).length);
   var cw = document.getElementById('nav-count-weekly');
   if(cw) cw.textContent = String(weekStats(weekStartKey(todayKey())).left);
+  var cr = document.getElementById('nav-count-routines');
+  if(cr){
+    var leftR = 0;
+    each(state.routines, function(r){ if(!routineDone(r.id, tk)) leftR++; });
+    cr.textContent = String(leftR);
+    if(state.routines.length && !leftR) cr.classList.add('all'); else cr.classList.remove('all');
+  }
+
+  renderGlance();
 
   renderSidebarNotes();
 }
@@ -1254,6 +1640,9 @@ function renderView(){
   else if(state.ui.view === 'weekly') html += viewWeekly();
   else if(state.ui.view === 'daily') html += viewDaily();
   else if(state.ui.view === 'later') html += viewLater();
+  else if(state.ui.view === 'routines') html += viewRoutines();
+  else if(state.ui.view === 'meals') html += viewMeals();
+  else if(state.ui.view === 'weather') html += viewWeather();
   else html += viewCalendar();
   root.innerHTML = html;
   paintSaved();
@@ -1972,11 +2361,12 @@ function saveNotesEdit(){
    7. 동작
    ===================================================================== */
 function setView(v){
-  if(['calendar','weekly','daily','later'].indexOf(v) < 0) return;
+  if(['calendar','weekly','daily','later','routines','meals','weather'].indexOf(v) < 0) return;
   if(searchActive()) clearSearch();
   state.ui.view = v;
   writeStore();
   render();
+  if(v === 'weather') ensureLiveData();
   try { window.scrollTo(0, 0); } catch(e){}
 }
 
@@ -2161,11 +2551,15 @@ function submitAddLater(form){
 function exportBackup(){
   var payload = {
     app: 'hyegyeong-planner',
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     tasks: state.tasks,
     later: state.later,
-    notes: state.notes
+    notes: state.notes,
+    routines: state.routines,
+    routineLogs: state.routineLogs,
+    meals: state.meals,
+    prefs: state.prefs
   };
   var name = '플래너_백업_' + todayKey() + '.json';
   try {
@@ -2193,11 +2587,16 @@ function exportBackup(){
 
 function normalizeBackup(obj){
   if(!obj || typeof obj !== 'object') return null;
-  if(!Array.isArray(obj.tasks) && !Array.isArray(obj.later) && !Array.isArray(obj.notes)) return null;
+  var has = Array.isArray(obj.tasks) || Array.isArray(obj.later) || Array.isArray(obj.notes) || Array.isArray(obj.routines) || Array.isArray(obj.meals);
+  if(!has) return null;
   return {
     tasks: (Array.isArray(obj.tasks) ? obj.tasks : []).map(normTask).filter(Boolean),
     later: (Array.isArray(obj.later) ? obj.later : []).map(normLater).filter(Boolean),
-    notes: (Array.isArray(obj.notes) ? obj.notes : []).map(normNote).filter(Boolean)
+    notes: (Array.isArray(obj.notes) ? obj.notes : []).map(normNote).filter(Boolean),
+    routines: Array.isArray(obj.routines) ? obj.routines.map(normRoutine).filter(Boolean) : null,
+    routineLogs: (obj.routineLogs && typeof obj.routineLogs === 'object') ? normRoutineLogs(obj.routineLogs) : null,
+    meals: Array.isArray(obj.meals) ? obj.meals.map(normMeal).filter(Boolean) : null,
+    prefs: (obj.prefs && typeof obj.prefs === 'object') ? normPrefs(obj.prefs) : null
   };
 }
 
@@ -2226,6 +2625,10 @@ function importFromFile(file){
       state.tasks = data.tasks;
       state.later = data.later;
       state.notes = data.notes;
+      if(data.routines) state.routines = data.routines;
+      if(data.routineLogs) state.routineLogs = data.routineLogs;
+      if(data.meals) state.meals = data.meals;
+      if(data.prefs) state.prefs = data.prefs;
       state.ui = defaultUI();
       saveData();
       render();
@@ -2244,10 +2647,12 @@ var SYNC_DEFAULT = { owner:'mycute81', repo:'New', path:'data.json' };
 var sync = { cfg:null, status:'off', message:'', busy:false, timer:null, tab:'google', lastResult:'', lastDoneAt:'' };
 
 var APPS_SCRIPT_CODE = [
-  "/** 나의 플래너 — Google Drive 동기화 (Apps Script) */",
+  "/** 나의 플래너 — Google Drive 동기화 + 실시간 시세 (Apps Script) */",
   "var FILE_NAME = 'planner_data.json';",
   "",
   "function doGet(e) {",
+  "  var p = (e && e.parameter) ? e.parameter : {};",
+  "  if (p.action === 'stock') return stock_(p.symbols || '');",
   "  var file = findFile_();",
   "  if (!file) return json_({ ok: true, exists: false, data: null });",
   "  var text = file.getBlob().getDataAsString();",
@@ -2265,6 +2670,41 @@ var APPS_SCRIPT_CODE = [
   "  } catch (err) {",
   "    return json_({ ok: false, error: String(err) });",
   "  }",
+  "}",
+  "",
+  "/* 실시간 시세 — Yahoo Finance를 서버에서 받아 CORS 없이 전달합니다 */",
+  "function stock_(symbols) {",
+  "  var out = [];",
+  "  var list = String(symbols).split(',').slice(0, 24);",
+  "  for (var i = 0; i < list.length; i++) {",
+  "    var sym = list[i].trim();",
+  "    if (!sym) continue;",
+  "    try {",
+  "      var url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=5d';",
+  "      var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });",
+  "      var j = JSON.parse(res.getContentText());",
+  "      var r = j.chart && j.chart.result && j.chart.result[0];",
+  "      if (!r || !r.meta) { out.push({ symbol: sym, error: 'no data' }); continue; }",
+  "      var m = r.meta;",
+  "      var price = (m.regularMarketPrice !== undefined) ? m.regularMarketPrice : null;",
+  "      var prev = (m.chartPreviousClose !== undefined) ? m.chartPreviousClose : m.previousClose;",
+  "      var change = (price !== null && prev !== undefined && prev !== null) ? price - prev : null;",
+  "      out.push({",
+  "        symbol: sym,",
+  "        name: m.shortName || m.longName || '',",
+  "        price: price,",
+  "        prev: (prev === undefined ? null : prev),",
+  "        change: change,",
+  "        changePct: (change !== null && prev) ? (change / prev * 100) : null,",
+  "        currency: m.currency || '',",
+  "        exchange: m.fullExchangeName || m.exchangeName || '',",
+  "        time: m.regularMarketTime ? m.regularMarketTime * 1000 : null",
+  "      });",
+  "    } catch (err) {",
+  "      out.push({ symbol: sym, error: String(err) });",
+  "    }",
+  "  }",
+  "  return json_({ ok: true, quotes: out, at: new Date().toISOString() });",
   "}",
   "",
   "function findFile_() {",
@@ -2576,9 +3016,11 @@ function googlePushText(text, force){
 /* ---------------- 공통 동기화 ---------------- */
 function syncPayload(){
   return {
-    app:'hyegyeong-planner', version:2,
+    app:'hyegyeong-planner', version:3,
     savedAt: state.savedAt || new Date().toISOString(),
-    tasks: state.tasks, later: state.later, notes: state.notes
+    tasks: state.tasks, later: state.later, notes: state.notes,
+    routines: state.routines, routineLogs: state.routineLogs,
+    meals: state.meals, prefs: state.prefs
   };
 }
 
@@ -2588,6 +3030,10 @@ function applyRemote(data, sha){
   state.tasks = n.tasks;
   state.later = n.later;
   state.notes = n.notes;
+  if(n.routines) state.routines = n.routines;
+  if(n.routineLogs) state.routineLogs = n.routineLogs;
+  if(n.meals) state.meals = n.meals;
+  if(n.prefs) state.prefs = n.prefs;
   state.savedAt = typeof data.savedAt === 'string' ? data.savedAt : new Date().toISOString();
   if(sync.cfg){
     var p = activeProvider();
@@ -3471,6 +3917,120 @@ document.addEventListener('click', function(e){
     return;
   }
 
+  /* 루틴 */
+  var rtBtn = closestOf(el, '[data-rt-act]');
+  if(rtBtn){
+    var rtId = rtBtn.getAttribute('data-rt-id') || '';
+    var rtAct = rtBtn.getAttribute('data-rt-act');
+    if(rtAct === 'select'){
+      state.ui.routineSel = rtId;
+      state.ui.routineMonth = monthOf(state.ui.routineDate);
+      writeStore();
+      render();
+    } else if(rtAct === 'done'){
+      toggleRoutine(rtId, state.ui.routineDate, true);
+    } else if(rtAct === 'todo'){
+      toggleRoutine(rtId, state.ui.routineDate, false);
+    } else if(rtAct === 'edit'){
+      openRoutineModal(findRoutine(rtId));
+    } else if(rtAct === 'delete'){
+      deleteRoutine(rtId);
+    }
+    return;
+  }
+  var rtShift = closestOf(el, '[data-rt-shift]');
+  if(rtShift){
+    state.ui.routineDate = shiftKey(state.ui.routineDate, Number(rtShift.getAttribute('data-rt-shift')) || 0);
+    writeStore();
+    render();
+    return;
+  }
+  if(closestOf(el, '[data-rt-today]')){
+    state.ui.routineDate = todayKey();
+    state.ui.routineMonth = monthOf(todayKey());
+    writeStore();
+    render();
+    return;
+  }
+  var rtMonthBtn = closestOf(el, '[data-rt-month]');
+  if(rtMonthBtn){
+    state.ui.routineMonth = shiftMonth(state.ui.routineMonth, Number(rtMonthBtn.getAttribute('data-rt-month')) || 0);
+    writeStore();
+    render();
+    return;
+  }
+  var rtGo = closestOf(el, '[data-rt-gomonth]');
+  if(rtGo){
+    state.ui.routineMonth = rtGo.getAttribute('data-rt-gomonth');
+    writeStore();
+    render();
+    return;
+  }
+
+  /* 식단 */
+  var mealShift = closestOf(el, '[data-meal-shift]');
+  if(mealShift){
+    state.ui.mealDate = shiftKey(state.ui.mealDate, Number(mealShift.getAttribute('data-meal-shift')) || 0);
+    writeStore();
+    render();
+    return;
+  }
+  if(closestOf(el, '[data-meal-today]')){
+    state.ui.mealDate = todayKey();
+    writeStore();
+    render();
+    return;
+  }
+  var mealDel = closestOf(el, '[data-meal-del]');
+  if(mealDel){
+    deleteMeal(mealDel.getAttribute('data-meal-del'));
+    return;
+  }
+
+  /* 날씨 · 주식 */
+  var wxPlace = closestOf(el, '[data-wx-place]');
+  if(wxPlace){
+    var wantPlace = wxPlace.getAttribute('data-wx-place');
+    for(var wi=0; wi<WEATHER_PRESETS.length; wi++){
+      if(WEATHER_PRESETS[wi].name === wantPlace){
+        setWeatherPlace(WEATHER_PRESETS[wi].name, WEATHER_PRESETS[wi].lat, WEATHER_PRESETS[wi].lon);
+        break;
+      }
+    }
+    return;
+  }
+  var wxPick = closestOf(el, '[data-wx-pick]');
+  if(wxPick){
+    setWeatherPlace(wxPick.getAttribute('data-wx-pick'), wxPick.getAttribute('data-lat'), wxPick.getAttribute('data-lon'));
+    return;
+  }
+  if(closestOf(el, '[data-wx-search]')){ searchPlace(); return; }
+  if(closestOf(el, '[data-wx-coords]')){
+    var laEl = document.getElementById('wx-lat');
+    var loEl = document.getElementById('wx-lon');
+    var lat = laEl ? Number(laEl.value) : NaN;
+    var lon = loEl ? Number(loEl.value) : NaN;
+    if(!isFinite(lat) || !isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180){
+      showToast('위도·경도를 바르게 넣어 주세요');
+      return;
+    }
+    setWeatherPlace('위도 ' + lat.toFixed(2) + ' · 경도 ' + lon.toFixed(2), lat, lon);
+    return;
+  }
+  var liveAct = closestOf(el, '[data-live-act]');
+  if(liveAct){
+    var liveKind = liveAct.getAttribute('data-live-act');
+    if(liveKind === 'weather') loadWeather(true);
+    else if(liveKind === 'market') fetchMarket(true);
+    else { loadWeather(true); fetchMarket(true); }
+    return;
+  }
+  var mkDel = closestOf(el, '[data-mk-del]');
+  if(mkDel){
+    removeWatch(mkDel.getAttribute('data-mk-del'));
+    return;
+  }
+
   var qa = closestOf(el, '[data-quick-add]');
   if(qa){
     e.stopPropagation();
@@ -3548,12 +4108,21 @@ document.addEventListener('click', function(e){
 
 document.addEventListener('submit', function(e){
   var form = e.target;
-  if(!form || !form.id) return;
+  if(!form) return;
+  if(form.getAttribute && form.getAttribute('data-meal-slot')){
+    e.preventDefault();
+    submitMealForm(form);
+    return;
+  }
+  if(!form.id) return;
   if(form.id === 'task-form'){ e.preventDefault(); submitTaskForm(form); }
   else if(form.id === 'later-form'){ e.preventDefault(); submitLaterForm(form); }
   else if(form.id === 'assign-form'){ e.preventDefault(); submitAssign(form); }
   else if(form.id === 'add-task-form'){ e.preventDefault(); submitAddTask(form); }
   else if(form.id === 'add-later-form'){ e.preventDefault(); submitAddLater(form); }
+  else if(form.id === 'add-routine-form'){ e.preventDefault(); submitAddRoutine(form); }
+  else if(form.id === 'routine-form'){ e.preventDefault(); submitRoutineForm(form); }
+  else if(form.id === 'market-add-form'){ e.preventDefault(); submitMarketForm(form); }
 });
 
 document.addEventListener('input', function(e){
@@ -3563,6 +4132,25 @@ document.addEventListener('input', function(e){
 document.addEventListener('change', function(e){
   if(e.target && e.target.id === 'date-jump'){
     if(isDateKey(e.target.value)) openDaily(e.target.value);
+  }
+  if(e.target && e.target.id === 'routine-date'){
+    if(isDateKey(e.target.value)){
+      state.ui.routineDate = e.target.value;
+      state.ui.routineMonth = monthOf(e.target.value);
+      writeStore();
+      render();
+    }
+  }
+  if(e.target && e.target.id === 'meal-date'){
+    if(isDateKey(e.target.value)){
+      state.ui.mealDate = e.target.value;
+      writeStore();
+      render();
+    }
+  }
+  if(e.target && e.target.id === 'market-preset'){
+    var symEl = document.getElementById('market-symbol');
+    if(symEl && e.target.value) symEl.value = e.target.value;
   }
 });
 
@@ -3600,6 +4188,1024 @@ window.addEventListener('storage', function(ev){
 });
 
 /* =====================================================================
+   8.5 하루 루틴 · 식단 기록 · 실시간 날씨/주식
+   ===================================================================== */
+
+/* ---------------- 루틴 ---------------- */
+function routinesSorted(){
+  return state.routines.slice().sort(byCreated);
+}
+function findRoutine(id){
+  for(var i=0;i<state.routines.length;i++){ if(state.routines[i].id === id) return state.routines[i]; }
+  return null;
+}
+function routineDone(id, date){
+  if(!state.routineLogs) return false;
+  return !!state.routineLogs[id + '|' + date];
+}
+function setRoutineDone(id, date, on){
+  if(!state.routineLogs) state.routineLogs = {};
+  if(on) state.routineLogs[id + '|' + date] = 1;
+  else delete state.routineLogs[id + '|' + date];
+}
+function daysInMonth(mk){
+  var p = String(mk).split('-');
+  return new Date(Number(p[0]), Number(p[1]), 0).getDate();
+}
+function routineMonthStats(id, mk){
+  var days = daysInMonth(mk);
+  var cur = monthOf(todayKey());
+  var limit = days;
+  if(mk === cur) limit = fromKey(todayKey()).getDate();
+  else if(mk > cur) limit = 0;
+  var done = 0;
+  for(var d=1; d<=limit; d++){
+    if(routineDone(id, mk + '-' + pad2(d))) done++;
+  }
+  var pct = limit ? Math.round(done / limit * 1000) / 10 : 0;
+  return { mk:mk, done:done, total:limit, days:days, pct:pct };
+}
+function pctText(st){
+  if(!st || !st.total) return '—';
+  return (st.pct % 1 === 0 ? String(st.pct) : st.pct.toFixed(1)) + '%';
+}
+function routineCardHTML(r, date){
+  var on = routineDone(r.id, date);
+  var st = routineMonthStats(r.id, monthOf(date));
+  var sel = state.ui.routineSel === r.id;
+  return '<div class="rt-item' + (sel ? ' sel' : '') + '" data-routine-id="' + esc(r.id) + '">' +
+    '<button type="button" class="rt-main" data-rt-act="select" data-rt-id="' + esc(r.id) + '" title="월별 달성률 보기">' +
+      '<span class="rt-emoji" aria-hidden="true">' + esc(r.emoji) + '</span>' +
+      '<span class="rt-text"><span class="rt-title">' + esc(r.title) + '</span>' +
+        '<span class="rt-sub">' + (Number(st.mk.slice(5)) || 1) + '월 달성률 ' + pctText(st) + ' · ' + st.done + '/' + st.total + '일</span></span>' +
+    '</button>' +
+    '<div class="rt-toggle" role="group" aria-label="' + esc(r.title) + ' 완료 상태">' +
+      '<button type="button" class="rt-pill done' + (on ? ' on' : '') + '" data-rt-act="done" data-rt-id="' + esc(r.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">✅ Done</button>' +
+      '<button type="button" class="rt-pill todo' + (!on ? ' on' : '') + '" data-rt-act="todo" data-rt-id="' + esc(r.id) + '" aria-pressed="' + (!on ? 'true' : 'false') + '">❌ 완료해주세요</button>' +
+    '</div>' +
+    '<div class="rt-actions">' +
+      '<button type="button" class="icon-btn sm" data-rt-act="edit" data-rt-id="' + esc(r.id) + '" title="루틴 수정" aria-label="루틴 수정">' + icon('pencil') + '</button>' +
+      '<button type="button" class="icon-btn sm" data-rt-act="delete" data-rt-id="' + esc(r.id) + '" title="루틴 삭제" aria-label="루틴 삭제">' + icon('trash') + '</button>' +
+    '</div>' +
+  '</div>';
+}
+/* 월별 달력 히트맵 (월~일) */
+function routineHeatmapHTML(id, mk){
+  var p = String(mk).split('-');
+  var y = Number(p[0]), m = Number(p[1]);
+  var days = daysInMonth(mk);
+  var firstDow = (new Date(y, m-1, 1).getDay() + 6) % 7; /* 월=0 */
+  var today = todayKey();
+  var cur = monthOf(today);
+  var head = '';
+  var names = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+  for(var w=0; w<7; w++) head += '<span class="hm-dow">' + names[w] + '</span>';
+  var cells = '';
+  for(var i=0; i<firstDow; i++) cells += '<span class="hm-cell empty" aria-hidden="true"></span>';
+  for(var d=1; d<=days; d++){
+    var key = mk + '-' + pad2(d);
+    var cls = 'hm-cell';
+    if(routineDone(id, key)) cls += ' done';
+    if(key === today) cls += ' today';
+    if(key > today) cls += ' future';
+    cells += '<span class="' + cls + '" title="' + fullLabelWD(key) + (routineDone(id, key) ? ' · 완료' : '') + '">' + pad2(d) + '</span>';
+  }
+  var rest = (7 - ((firstDow + days) % 7)) % 7;
+  for(var k=0; k<rest; k++) cells += '<span class="hm-cell empty" aria-hidden="true"></span>';
+  return '<div class="hm-grid">' + head + cells + '</div>';
+}
+
+function routineDetailHTML(){
+  var r = findRoutine(state.ui.routineSel);
+  if(!r){
+    if(!state.routines.length) return '';
+    return '<section class="card rt-detail"><div class="rd-empty">루틴 이름을 누르면 <b>월별 달력 히트맵</b>과 <b>달성률</b>이 보여요.</div></section>';
+  }
+  var mk = state.ui.routineMonth;
+  var st = routineMonthStats(r.id, mk);
+  var months = [];
+  var base = monthOf(todayKey());
+  for(var i=-2; i<=0; i++){
+    var mm = shiftMonth(base, i);
+    var ss = routineMonthStats(r.id, mm);
+    months.push('<button type="button" class="mchip' + (mm === mk ? ' active' : '') + '" data-rt-gomonth="' + mm + '">' + Number(mm.slice(5)) + '월 ' + pctText(ss) + '</button>');
+  }
+  return '<section class="card rt-detail">' +
+    '<div class="rd-head">' +
+      '<div class="rd-title"><span aria-hidden="true">' + esc(r.emoji) + '</span>' + esc(r.title) + '</div>' +
+      '<div class="rd-nav">' +
+        '<button type="button" class="icon-btn sm" data-rt-month="-1" aria-label="이전 달">' + icon('chevronLeft') + '</button>' +
+        '<b class="rd-month">' + monthLabel(mk) + ' (' + pctText(st) + ')</b>' +
+        '<button type="button" class="icon-btn sm" data-rt-month="1" aria-label="다음 달">' + icon('chevronRight') + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rd-body">' + routineHeatmapHTML(r.id, mk) +
+      '<div class="rd-months">' + months.join('') + '</div>' +
+      '<p class="hint">색칠된 날 = 완료한 날 · 이번 달은 오늘까지의 날로 계산해요 · ' + st.done + '일 / ' + st.total + '일</p>' +
+    '</div>' +
+  '</section>';
+}
+
+function viewRoutines(){
+  var date = state.ui.routineDate;
+  var list = routinesSorted();
+  var total = list.length;
+  var doneN = 0;
+  each(list, function(r){ if(routineDone(r.id, date)) doneN++; });
+  var pct = total ? Math.round(doneN / total * 100) : 0;
+  var mk = monthOf(date);
+  var sum = 0, counted = 0;
+  each(list, function(r){ var st = routineMonthStats(r.id, mk); if(st.total){ sum += st.pct; counted++; } });
+  var avg = counted ? Math.round(sum / counted * 10) / 10 : 0;
+  var d = fromKey(date);
+
+  var cards = total
+    ? list.map(function(r){ return routineCardHTML(r, date); }).join('')
+    : '<div class="empty"><div class="e-ico">✅</div><p><strong>아직 등록된 루틴이 없어요</strong><br>아래에서 매일 할 습관을 추가해 보세요.<br>예: 물 마시기 · 스트레칭 · 영어공부 10분</p></div>';
+
+  var emojiOpts = ROUTINE_EMOJI.map(function(e){ return '<option value="' + e + '">' + e + '</option>'; }).join('');
+
+  return '' +
+    '<div class="view-head">' +
+      '<div><h1 class="view-title">하루 루틴 <span class="vw">습관 체크</span>' + (date === todayKey() ? '<span class="pill today">오늘</span>' : dateBadge(date)) + '</h1></div>' +
+      '<div class="day-tools">' +
+        '<div class="seg">' +
+          '<button type="button" class="icon-btn" data-rt-shift="-1" aria-label="이전 날">' + icon('chevronLeft') + '</button>' +
+          '<input type="date" class="date-input" id="routine-date" value="' + date + '" aria-label="루틴 날짜 선택">' +
+          '<button type="button" class="icon-btn" data-rt-shift="1" aria-label="다음 날">' + icon('chevronRight') + '</button>' +
+        '</div>' +
+        '<button type="button" class="btn ghost sm" data-rt-today>오늘</button>' +
+      '</div>' +
+    '</div>' +
+    '<section class="stats">' +
+      '<div class="stat"><div class="stat-label">오늘 달성</div><div class="stat-value">' + doneN + '<small>/ ' + total + '개</small></div></div>' +
+      '<div class="stat"><div class="stat-label">오늘 달성률</div><div class="stat-value">' + pct + '<small>%</small></div><div class="progress mini"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="stat"><div class="stat-label">' + (Number(mk.slice(5)) || 1) + '월 평균 달성률</div><div class="stat-value">' + (avg % 1 === 0 ? avg : avg.toFixed(1)) + '<small>%</small></div></div>' +
+    '</section>' +
+    '<section class="card rt-card">' +
+      '<div class="rt-head"><h2><span aria-hidden="true">✅</span> 습관 체크하기</h2>' +
+        '<span class="hint">' + fullLabelWD(date) + ' · Done / 완료해주세요를 눌러 바로 체크</span></div>' +
+      '<div class="rt-list">' + cards + '</div>' +
+      '<form class="rt-add" id="add-routine-form" autocomplete="off">' +
+        '<select class="input rt-emoji-sel" id="routine-emoji" name="emoji" aria-label="루틴 이모지">' + emojiOpts + '</select>' +
+        '<input class="input" id="routine-title" name="title" maxlength="60" placeholder="새 루틴 (예: 물 2L 마시기)" required>' +
+        '<button type="submit" class="btn primary">' + icon('plus') + ' 추가</button>' +
+      '</form>' +
+    '</section>' +
+    routineDetailHTML();
+}
+
+function addRoutine(title, emoji){
+  var t = String(title || '').trim();
+  if(!t) return false;
+  state.routines.push({ id:uid(), emoji:emoji || '✅', title:t.slice(0, 60), createdAt:Date.now() });
+  saveData();
+  render();
+  showToast('루틴을 추가했어요 · ' + (emoji || '✅') + ' ' + t);
+  return true;
+}
+function toggleRoutine(id, date, on){
+  var r = findRoutine(id);
+  if(!r) return;
+  setRoutineDone(id, date, on);
+  saveData();
+  render();
+  showToast(on ? (r.emoji + ' ' + r.title + ' 완료!') : (r.emoji + ' ' + r.title + ' · 아직이에요'));
+}
+function deleteRoutine(id){
+  var r = findRoutine(id);
+  if(!r) return;
+  confirmDialog({
+    title:'루틴을 삭제할까요?',
+    message:'<b>' + esc(r.emoji + ' ' + r.title) + '</b> 루틴과 지금까지의 체크 기록이 함께 삭제됩니다.',
+    confirmText:'삭제',
+    danger:true
+  }).then(function(ok){
+    if(!ok) return;
+    state.routines = state.routines.filter(function(x){ return x.id !== id; });
+    for(var k in state.routineLogs){
+      if(state.routineLogs.hasOwnProperty(k) && k.indexOf(id + '|') === 0) delete state.routineLogs[k];
+    }
+    if(state.ui.routineSel === id) state.ui.routineSel = '';
+    saveData();
+    render();
+    showToast('루틴을 삭제했어요');
+  });
+}
+function openRoutineModal(r){
+  var emojiOpts = ROUTINE_EMOJI.map(function(e){ return '<option value="' + e + '"' + (r && r.emoji === e ? ' selected' : '') + '>' + e + '</option>'; }).join('');
+  showModal({
+    title: r ? '루틴 수정' : '새 루틴',
+    subtitle: '매일 체크할 습관을 적어 주세요',
+    body:'<form id="routine-form" autocomplete="off">' +
+      '<input type="hidden" name="id" value="' + esc(r ? r.id : '') + '">' +
+      '<div class="field-row">' +
+        '<label class="field" style="flex:0 0 92px"><span>이모지</span><select class="input" name="emoji">' + emojiOpts + '</select></label>' +
+        '<label class="field"><span>루틴 이름</span><input class="input" name="title" maxlength="60" required value="' + esc(r ? r.title : '') + '" placeholder="예: 스쿼트 100개"></label>' +
+      '</div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" data-close>취소</button><button type="submit" class="btn primary">저장</button></div>' +
+    '</form>'
+  });
+}
+function submitRoutineForm(form){
+  var id = form.elements.namedItem('id') ? String(form.elements.namedItem('id').value || '') : '';
+  var title = String(form.elements.namedItem('title').value || '').trim();
+  var emoji = String(form.elements.namedItem('emoji').value || '✅');
+  if(!title){ showToast('루틴 이름을 적어 주세요'); return; }
+  var r = id ? findRoutine(id) : null;
+  if(r){ r.title = title.slice(0, 60); r.emoji = emoji; }
+  saveData();
+  closeModal();
+  render();
+  showToast(r ? '루틴을 수정했어요' : '루틴을 추가했어요');
+}
+function submitAddRoutine(form){
+  var titleEl = document.getElementById('routine-title');
+  var emojiEl = document.getElementById('routine-emoji');
+  var title = titleEl ? String(titleEl.value || '').trim() : '';
+  var emoji = emojiEl ? String(emojiEl.value || '✅') : '✅';
+  if(!title){ showToast('루틴 이름을 적어 주세요'); return; }
+  state.routines.push({ id:uid(), emoji:emoji, title:title.slice(0, 60), createdAt:Date.now() });
+  saveData();
+  render();
+  var again = document.getElementById('routine-title');
+  if(again && again.focus) again.focus();
+  showToast('루틴을 추가했어요 · ' + emoji + ' ' + title);
+}
+function submitMarketForm(form){
+  var symEl = document.getElementById('market-symbol');
+  var preEl = document.getElementById('market-preset');
+  var sym = symEl ? String(symEl.value || '').trim() : '';
+  var name = '';
+  if(preEl && preEl.value){
+    if(!sym) sym = preEl.value;
+    var op = preEl.options[preEl.selectedIndex];
+    if(op && op.getAttribute('data-name')) name = op.getAttribute('data-name');
+  }
+  if(!sym){ showToast('종목코드를 적어 주세요'); return; }
+  addWatch(sym, name);
+}
+
+/* ---------------- 식단 ---------------- */
+function mealsOn(date){
+  return state.meals.filter(function(m){ return m.date === date; }).sort(byCreated);
+}
+function mealOf(date, slot){
+  for(var i=0;i<state.meals.length;i++){
+    if(state.meals[i].date === date && state.meals[i].slot === slot) return state.meals[i];
+  }
+  return null;
+}
+function findMeal(id){
+  for(var i=0;i<state.meals.length;i++){ if(state.meals[i].id === id) return state.meals[i]; }
+  return null;
+}
+function mealSlotHTML(slot, date){
+  var m = mealOf(date, slot);
+  var moods = MOOD_TAGS.map(function(tag){
+    return '<label class="mood-opt"><input type="radio" name="mood" value="' + tag + '"' + (m && m.mood === tag ? ' checked' : '') + '><span>' + tag + '</span></label>';
+  }).join('');
+  return '<form class="card meal-card' + (m ? ' has' : '') + '" data-meal-slot="' + slot + '" autocomplete="off">' +
+    '<div class="meal-head"><span class="meal-emoji" aria-hidden="true">' + MEAL_EMOJI[slot] + '</span><b>' + slot + '</b>' +
+      (m ? '<span class="meal-saved">기록됨</span>' : '') + '</div>' +
+    '<input class="input" name="menu" maxlength="120" placeholder="' + slot + ' 메뉴 (예: 현미밥 · 된장국)" value="' + esc(m ? m.menu : '') + '">' +
+    '<input class="input meal-memo" name="memo" maxlength="200" placeholder="메모 (물 2잔 · 520kcal, 선택)" value="' + esc(m ? m.memo : '') + '">' +
+    '<div class="meal-moods">' + moods + '</div>' +
+    '<div class="meal-actions">' +
+      '<button type="submit" class="btn primary sm">' + (m ? '수정 저장' : '기록') + '</button>' +
+      (m ? '<button type="button" class="btn ghost sm" data-meal-del="' + esc(m.id) + '">삭제</button>' : '') +
+    '</div>' +
+  '</form>';
+}
+function viewMeals(){
+  var date = state.ui.mealDate;
+  var d = fromKey(date);
+  var list = mealsOn(date);
+  var slots = '';
+  for(var i=0;i<MEAL_SLOTS.length;i++) slots += mealSlotHTML(MEAL_SLOTS[i], date);
+
+  var mk = monthOf(date);
+  var daysSet = {};
+  var monthMeals = 0;
+  each(state.meals, function(m){
+    if(monthOf(m.date) === mk){ daysSet[m.date] = 1; monthMeals++; }
+  });
+  var daysCount = 0;
+  for(var k in daysSet){ if(daysSet.hasOwnProperty(k)) daysCount++; }
+
+  var week = [];
+  for(var j=0;j<7;j++) week.push(shiftKey(date, -j));
+  var rows = week.map(function(dk){
+    var items = mealsOn(dk);
+    var dd = fromKey(dk);
+    var line = items.length
+      ? items.map(function(m){ return '<span class="mr-item"><i>' + MEAL_EMOJI[m.slot] + '</i>' + esc(m.slot) + ' · ' + esc(m.menu || m.memo) + '</span>'; }).join('')
+      : '<span class="mr-none">기록 없음</span>';
+    return '<div class="mr-row' + (dk === todayKey() ? ' today' : '') + '">' +
+      '<div class="mr-date"><b>' + (dd.getMonth()+1) + '/' + dd.getDate() + '</b><span>' + WD[dd.getDay()] + '</span></div>' +
+      '<div class="mr-body">' + line + '</div>' +
+    '</div>';
+  }).join('');
+
+  return '' +
+    '<div class="view-head">' +
+      '<div><h1 class="view-title">식단 기록 <span class="vw">' + fullLabel(date) + ' ' + WD[d.getDay()] + '요일</span>' + (date === todayKey() ? '<span class="pill today">오늘</span>' : dateBadge(date)) + '</h1></div>' +
+      '<div class="day-tools">' +
+        '<div class="seg">' +
+          '<button type="button" class="icon-btn" data-meal-shift="-1" aria-label="이전 날">' + icon('chevronLeft') + '</button>' +
+          '<input type="date" class="date-input" id="meal-date" value="' + date + '" aria-label="식단 날짜 선택">' +
+          '<button type="button" class="icon-btn" data-meal-shift="1" aria-label="다음 날">' + icon('chevronRight') + '</button>' +
+        '</div>' +
+        '<button type="button" class="btn ghost sm" data-meal-today>오늘</button>' +
+      '</div>' +
+    '</div>' +
+    '<section class="stats">' +
+      '<div class="stat"><div class="stat-label">이 날 기록</div><div class="stat-value">' + list.length + '<small>/ 4끼</small></div></div>' +
+      '<div class="stat"><div class="stat-label">이번 달 기록한 날</div><div class="stat-value">' + daysCount + '<small>일</small></div></div>' +
+      '<div class="stat"><div class="stat-label">이번 달 식사 기록</div><div class="stat-value">' + monthMeals + '<small>건</small></div></div>' +
+    '</section>' +
+    '<div class="meal-grid">' + slots + '</div>' +
+    '<section class="card meal-recent">' +
+      '<div class="mr-head"><h2>최근 7일 식단</h2><span class="hint">' + fullLabel(week[6]) + ' ~ ' + fullLabel(week[0]) + '</span></div>' +
+      '<div class="mr-list">' + rows + '</div>' +
+    '</section>';
+}
+function submitMealForm(form){
+  var slot = form.getAttribute('data-meal-slot');
+  if(MEAL_SLOTS.indexOf(slot) < 0) return;
+  var date = state.ui.mealDate;
+  var menu = String(form.elements.namedItem('menu').value || '').trim();
+  var memo = String(form.elements.namedItem('memo').value || '').trim();
+  var moodEl = form.querySelector('input[name="mood"]:checked');
+  var mood = moodEl ? moodEl.value : '';
+  var m = mealOf(date, slot);
+  if(!menu && !memo){
+    if(m){ deleteMeal(m.id); return; }
+    showToast('메뉴나 메모를 적어 주세요');
+    return;
+  }
+  if(m){
+    m.menu = menu.slice(0, 120); m.memo = memo.slice(0, 300); m.mood = mood;
+  } else {
+    state.meals.push({ id:uid(), date:date, slot:slot, menu:menu.slice(0, 120), memo:memo.slice(0, 300), mood:mood, createdAt:Date.now() });
+  }
+  saveData();
+  render();
+  showToast(slot + ' 식단을 ' + (m ? '수정했어요' : '기록했어요') + ' · ' + fullLabel(date));
+}
+function deleteMeal(id){
+  var m = findMeal(id);
+  if(!m) return;
+  confirmDialog({
+    title:'기록을 삭제할까요?',
+    message:fullLabel(m.date) + ' ' + m.slot + ' · <b>' + esc(m.menu || m.memo) + '</b> 기록을 지웁니다.',
+    confirmText:'삭제',
+    danger:true
+  }).then(function(ok){
+    if(!ok) return;
+    state.meals = state.meals.filter(function(x){ return x.id !== id; });
+    saveData();
+    render();
+    showToast('식단 기록을 삭제했어요');
+  });
+}
+
+/* ---------------- 실시간 날씨 · 주식 ---------------- */
+var LIVE_CACHE_KEY = 'hyg_planner_live_v1';
+var weather = { cur:null, min:null, max:null, pop:null, sunrise:'', sunset:'', hours:[], days:[], at:0, source:'', loading:false, err:'' };
+var market = { quotes:{}, loading:false, err:'', errKind:'', at:0, source:'', note:'' };
+
+function httpJson(url, ms){
+  return new Promise(function(resolve, reject){
+    if(!window.fetch){ reject(syncErr('network')); return; }
+    var done = false, timer = null, ctrl = null;
+    try { if(window.AbortController) ctrl = new window.AbortController(); } catch(e){ ctrl = null; }
+    function finish(err, val){
+      if(done) return;
+      done = true;
+      if(timer && window.clearTimeout) window.clearTimeout(timer);
+      if(err) reject(err); else resolve(val);
+    }
+    if(ms && window.setTimeout){
+      timer = window.setTimeout(function(){
+        try { if(ctrl) ctrl.abort(); } catch(e){}
+        finish(syncErr('timeout'));
+      }, ms);
+    }
+    fetch(url, { cache:'no-store', redirect:'follow', signal: ctrl ? ctrl.signal : undefined }).then(function(res){
+      if(!res.ok){ finish(syncErr('http', res.status)); return; }
+      return res.text().then(function(t){
+        var j = null;
+        try { j = JSON.parse(t); } catch(e){ finish(syncErr('format')); return; }
+        finish(null, j);
+      });
+    }).catch(function(){ finish(syncErr('network')); });
+  });
+}
+
+/* WMO 날씨 코드 → [설명, 이모지] */
+function weatherInfo(code, isDay){
+  var map = {
+    0:['맑음','☀️'], 1:['대체로 맑음','🌤️'], 2:['구름 조금','⛅'], 3:['흐림','☁️'],
+    45:['안개','🌫️'], 48:['안개','🌫️'],
+    51:['약한 이슬비','🌦️'], 53:['이슬비','🌦️'], 55:['이슬비','🌧️'], 56:['언 이슬비','🌧️'], 57:['언 이슬비','🌧️'],
+    61:['약한 비','🌦️'], 63:['비','🌧️'], 65:['강한 비','🌧️'], 66:['어는 비','🌧️'], 67:['어는 비','🌧️'],
+    71:['약한 눈','🌨️'], 73:['눈','❄️'], 75:['많은 눈','❄️'], 77:['눈알갱이','🌨️'],
+    80:['소나기','🌦️'], 81:['소나기','🌧️'], 82:['강한 소나기','⛈️'], 85:['눈 소나기','🌨️'], 86:['눈 소나기','❄️'],
+    95:['뇌우','⛈️'], 96:['뇌우 · 우박','⛈️'], 99:['뇌우 · 우박','⛈️']
+  };
+  if(code === 0 && isDay === 0) return ['맑은 밤','🌙'];
+  if(code === 1 && isDay === 0) return ['구름 조금','☁️'];
+  return map[code] || ['—','🌡️'];
+}
+
+function weatherPlace(){ return (state.prefs && state.prefs.weather) ? state.prefs.weather : WEATHER_PRESETS[0]; }
+function openMeteoUrl(w){
+  return 'https://api.open-meteo.com/v1/forecast?latitude=' + w.lat + '&longitude=' + w.lon +
+    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m' +
+    '&hourly=temperature_2m,precipitation_probability,weather_code' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset' +
+    '&timezone=auto&forecast_days=7';
+}
+function applyOpenMeteo(j){
+  if(!j || !j.current || !j.daily) return false;
+  var c = j.current;
+  var cur = {
+    temp:Number(c.temperature_2m),
+    feels:Number(c.apparent_temperature),
+    code:Number(c.weather_code),
+    isDay:Number(c.is_day),
+    humidity:Number(c.relative_humidity_2m),
+    wind:Number(c.wind_speed_10m),
+    precip:Number(c.precipitation)
+  };
+  var d = j.daily;
+  var hours = [];
+  if(j.hourly && j.hourly.time){
+    var stamp = String(c.time || '').slice(0, 13);
+    var start = 0;
+    for(var i=0;i<j.hourly.time.length;i++){
+      if(String(j.hourly.time[i]).slice(0, 13) >= stamp){ start = i; break; }
+    }
+    for(var k=start; k<j.hourly.time.length && hours.length<24; k++){
+      hours.push({
+        t:String(j.hourly.time[k]).slice(11, 16),
+        temp:Number(j.hourly.temperature_2m[k]),
+        pop:Number(j.hourly.precipitation_probability ? j.hourly.precipitation_probability[k] : 0),
+        code:Number(j.hourly.weather_code ? j.hourly.weather_code[k] : 3)
+      });
+    }
+  }
+  var days = [];
+  for(var n=0;n<d.time.length && n<7;n++){
+    var dt = fromKey(d.time[n]);
+    days.push({
+      date:d.time[n], dow:dt.getDay(),
+      code:Number(d.weather_code[n]),
+      min:Number(d.temperature_2m_min[n]),
+      max:Number(d.temperature_2m_max[n]),
+      pop:Number(d.precipitation_probability_max ? d.precipitation_probability_max[n] : 0)
+    });
+  }
+  weather.cur = cur;
+  weather.min = days.length ? days[0].min : null;
+  weather.max = days.length ? days[0].max : null;
+  weather.pop = days.length ? days[0].pop : null;
+  weather.sunrise = (d.sunrise && d.sunrise[0]) ? String(d.sunrise[0]).slice(11, 16) : '';
+  weather.sunset = (d.sunset && d.sunset[0]) ? String(d.sunset[0]).slice(11, 16) : '';
+  weather.hours = hours;
+  weather.days = days;
+  weather.at = Date.now();
+  weather.source = 'Open-Meteo';
+  weather.err = '';
+  return true;
+}
+function wttrCode(code){
+  var c = Number(code);
+  if(c === 113) return 0;
+  if(c === 116) return 1;
+  if(c === 119 || c === 122) return 3;
+  if(c === 143 || c === 248 || c === 260) return 45;
+  if(c === 176 || c === 263 || c === 266 || c === 293 || c === 296) return 61;
+  if(c === 299 || c === 302 || c === 305 || c === 308) return 63;
+  if(c === 353 || c === 356) return 80;
+  if(c === 359) return 82;
+  if(c === 179 || c === 182 || c === 185 || c === 281 || c === 284 || c === 311 || c === 314 || c === 317 || c === 320 || c === 362 || c === 365 || c === 374) return 71;
+  if(c === 323 || c === 326 || c === 329 || c === 332 || c === 335 || c === 338) return 73;
+  if(c === 368 || c === 371 || c === 392 || c === 395) return 75;
+  if(c === 200 || c === 386 || c === 389) return 95;
+  return 2;
+}
+function applyWttr(j){
+  if(!j || !j.current_condition || !j.current_condition[0]) return false;
+  var c = j.current_condition[0];
+  var hour = new Date().getHours();
+  var cur = {
+    temp:Number(c.temp_C), feels:Number(c.FeelsLikeC),
+    code:wttrCode(c.weatherCode), isDay:(hour >= 6 && hour < 19) ? 1 : 0,
+    humidity:Number(c.humidity), wind:Number(c.windspeedKmph), precip:Number(c.precipMM)
+  };
+  var days = [], hours = [];
+  var list = j.weather || [];
+  for(var i=0;i<list.length && i<7;i++){
+    var w = list[i];
+    var pop = 0;
+    var hr = w.hourly || [];
+    var hh = [];
+    for(var k=0;k<hr.length;k++){
+      pop = Math.max(pop, Number(hr[k].chanceofrain) || 0);
+      var t = String(hr[k].time || '0');
+      var hnum = Math.floor(Number(t) / 100);
+      var label = pad2(hnum) + ':00';
+      if(i === 0 && hnum >= hour) hh.push({ t:label, temp:Number(hr[k].tempC), pop:Number(hr[k].chanceofrain) || 0, code:wttrCode(hr[k].weatherCode) });
+    }
+    if(i === 0) hours = hh.slice(0, 24);
+    var dt = new Date(String(w.date).replace(/-/g, '/'));
+    days.push({ date:w.date, dow:isNaN(dt.getTime()) ? 0 : dt.getDay(), code:wttrCode(hr[4] ? hr[4].weatherCode : 0), min:Number(w.mintempC), max:Number(w.maxtempC), pop:pop });
+  }
+  if(!days.length) return false;
+  weather.cur = cur;
+  weather.min = days[0].min; weather.max = days[0].max; weather.pop = days[0].pop;
+  weather.sunrise = ''; weather.sunset = '';
+  weather.hours = hours; weather.days = days;
+  weather.at = Date.now(); weather.source = 'wttr.in'; weather.err = '';
+  return true;
+}
+function loadWeather(force){
+  if(weather.loading) return;
+  if(!force && weather.at && (Date.now() - weather.at) < 20*60*1000) return;
+  weather.loading = true;
+  if(!weather.cur) weather.err = '';
+  renderLive();
+  var w = weatherPlace();
+  httpJson(openMeteoUrl(w), 7000).then(function(j){
+    if(!applyOpenMeteo(j)) throw syncErr('format');
+  }).catch(function(){
+    var u = 'https://wttr.in/' + w.lat + ',' + w.lon + '?format=j1&lang=ko';
+    return httpJson(u, 7000).then(function(j){
+      if(!applyWttr(j)) throw syncErr('format');
+    });
+  }).then(function(){
+    weather.loading = false;
+    saveLiveCache();
+    renderLive();
+  }).catch(function(e){
+    weather.loading = false;
+    weather.err = (e && e.kind === 'timeout') ? '날씨 서버 응답이 늦어요 · 잠시 뒤 새로고침해 주세요' : '날씨를 불러오지 못했어요 · 인터넷 연결을 확인해 주세요';
+    renderLive();
+  });
+}
+
+function fmtNum(n, dec){
+  if(n === null || n === undefined || !isFinite(Number(n))) return '—';
+  var v = Number(n);
+  var neg = v < 0;
+  v = Math.abs(v);
+  var s = dec ? v.toFixed(dec) : String(Math.round(v));
+  var parts = s.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + parts.join('.');
+}
+function isFxSymbol(sym){
+  var s = String(sym || '').toUpperCase();
+  return s === 'KRW=X' || s === 'JPY=X' || s === 'EUR=X' || s === 'USDKRW' || s === 'USD/KRW';
+}
+function fxCode(sym){
+  var s = String(sym || '').toUpperCase();
+  if(s === 'JPY=X') return 'JPY';
+  if(s === 'EUR=X') return 'EUR';
+  return 'KRW';
+}
+var CRYPTO_IDS = { 'BTC':'bitcoin', 'ETH':'ethereum', 'XRP':'ripple', 'SOL':'solana', 'DOGE':'dogecoin', 'ADA':'cardano', 'AVAX':'avalanche-2', 'LINK':'chainlink', 'DOT':'polkadot' };
+function cryptoId(sym){
+  var s = String(sym || '').toUpperCase().replace('-USD', '').replace('USDT', '');
+  return CRYPTO_IDS[s] || '';
+}
+function normalizeQuote(q){
+  if(!q || !q.symbol) return null;
+  var price = Number(q.price);
+  var prev = (q.prev === null || q.prev === undefined) ? null : Number(q.prev);
+  var chg = (q.change === null || q.change === undefined) ? (prev && isFinite(price) ? price - prev : null) : Number(q.change);
+  var pct = (q.changePct === null || q.changePct === undefined) ? (chg !== null && prev ? chg / prev * 100 : null) : Number(q.changePct);
+  return {
+    symbol:String(q.symbol),
+    name:(typeof q.name === 'string' && q.name && q.name !== q.symbol) ? q.name : '',
+    price:isFinite(price) ? price : null,
+    prev:(prev !== null && isFinite(prev)) ? prev : null,
+    change:(chg !== null && isFinite(chg)) ? chg : null,
+    changePct:(pct !== null && isFinite(pct)) ? pct : null,
+    currency:q.currency ? String(q.currency) : '',
+    marketTime:q.time || q.marketTime || null,
+    error:q.error ? String(q.error) : ''
+  };
+}
+function applyQuotes(list, src){
+  if(!list || !list.length) return;
+  for(var i=0;i<list.length;i++){
+    var q = normalizeQuote(list[i]);
+    if(!q) continue;
+    if(q.price === null && q.error) continue;
+    market.quotes[q.symbol] = q;
+  }
+  if(src) market.source = src;
+  market.at = Date.now();
+}
+function googleQuotes(syms){
+  var u = googleUrl();
+  if(!u) return Promise.reject(syncErr('nocfg'));
+  var sep = u.indexOf('?') >= 0 ? '&' : '?';
+  return httpJson(u + sep + 'action=stock&symbols=' + encodeURIComponent(syms) + '&t=' + Date.now(), 15000).then(function(j){
+    if(!j || typeof j !== 'object') throw syncErr('format');
+    if(!Array.isArray(j.quotes)) throw syncErr('oldscript');
+    return j.quotes;
+  });
+}
+function yahooChart(sym){
+  var u = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=5d';
+  return httpJson(u, 8000).then(function(j){
+    var r = j && j.chart && j.chart.result && j.chart.result[0];
+    if(!r || !r.meta) throw syncErr('format');
+    var m = r.meta;
+    return {
+      symbol:sym,
+      name:m.shortName || m.longName || '',
+      price:m.regularMarketPrice,
+      prev:(m.chartPreviousClose !== undefined ? m.chartPreviousClose : m.previousClose),
+      currency:m.currency || '',
+      time:m.regularMarketTime ? m.regularMarketTime * 1000 : null
+    };
+  });
+}
+function yahooQuotes(syms){
+  var list = String(syms).split(',');
+  var jobs = [];
+  for(var i=0;i<list.length;i++){
+    (function(sym){
+      sym = String(sym).trim();
+      if(!sym) return;
+      jobs.push(yahooChart(sym).catch(function(){ return null; }));
+    })(list[i]);
+  }
+  return new Promise(function(resolve, reject){
+    Promise.all(jobs).then(function(arr){
+      var out = [];
+      each(arr, function(q){ if(q) out.push(q); });
+      if(!out.length) reject(syncErr('network'));
+      else resolve(out);
+    }, function(){ reject(syncErr('network')); });
+  });
+}
+function fxQuotes(list){
+  var code = fxCode(list[0].symbol);
+  var end = todayKey();
+  var start = shiftKey(end, -7);
+  var u = 'https://api.frankfurter.dev/v1/' + start + '..' + end + '?base=USD&symbols=' + code;
+  return httpJson(u, 8000).then(function(j){
+    if(!j || !j.rates) throw syncErr('format');
+    var dates = [];
+    for(var k in j.rates){ if(j.rates.hasOwnProperty(k)) dates.push(k); }
+    dates.sort();
+    if(!dates.length) throw syncErr('format');
+    var last = j.rates[dates[dates.length - 1]];
+    var prev = dates.length > 1 ? j.rates[dates[dates.length - 2]] : null;
+    var price = last ? Number(last[code]) : null;
+    var prevPrice = prev ? Number(prev[code]) : null;
+    var out = [];
+    for(var i=0;i<list.length;i++){
+      out.push({ symbol:list[i].symbol, name:list[i].name || ('USD/' + code), price:price, prev:prevPrice, currency:code, time:dates[dates.length - 1] });
+    }
+    return out;
+  });
+}
+function cryptoQuotes(list){
+  var ids = [], map = {};
+  for(var i=0;i<list.length;i++){
+    var id = cryptoId(list[i].symbol);
+    if(id){ ids.push(id); map[id] = list[i]; }
+  }
+  if(!ids.length) return Promise.resolve([]);
+  var u = 'https://api.coingecko.com/api/v3/simple/price?ids=' + encodeURIComponent(ids.join(',')) + '&vs_currencies=krw&include_24hr_change=true';
+  return httpJson(u, 8000).then(function(j){
+    var out = [];
+    for(var id in map){
+      if(!map.hasOwnProperty(id)) continue;
+      var row = j[id];
+      if(!row) continue;
+      var p = Number(row.krw);
+      out.push({ symbol:map[id].symbol, name:map[id].name || map[id].symbol.toUpperCase(), price:p, prev:null, change:null, changePct:Number(row.krw_24h_change), currency:'KRW', time:null });
+    }
+    return out;
+  });
+}
+function freeQuotes(list){
+  var fx = [], cr = [];
+  each(list, function(x){ if(isFxSymbol(x.symbol)) fx.push(x); else if(cryptoId(x.symbol)) cr.push(x); });
+  var jobs = [];
+  if(fx.length) jobs.push(fxQuotes(fx).catch(function(){ return []; }));
+  if(cr.length) jobs.push(cryptoQuotes(cr).catch(function(){ return []; }));
+  if(!jobs.length) return Promise.resolve([]);
+  return Promise.all(jobs).then(function(arr){
+    var out = [];
+    each(arr, function(a){ each(a, function(q){ out.push(q); }); });
+    return out;
+  });
+}
+function fetchMarket(force){
+  if(market.loading) return;
+  if(!force && market.at && (Date.now() - market.at) < 60*1000) return;
+  var list = (state.prefs && state.prefs.watchlist) ? state.prefs.watchlist : [];
+  if(!list.length){ market.err = ''; market.quotes = {}; market.loading = false; renderLive(); return; }
+  market.loading = true;
+  market.err = '';
+  market.errKind = '';
+  renderLive();
+  var syms = [];
+  each(list, function(x){ syms.push(x.symbol); });
+  var primary = hasGoogle() ? googleQuotes(syms.join(',')) : yahooQuotes(syms.join(','));
+  primary.then(function(qs){
+    applyQuotes(qs, hasGoogle() ? 'apps' : 'yahoo');
+    if(!qs.length) throw syncErr('empty');
+  }).catch(function(e){
+    market.errKind = (e && e.kind) ? e.kind : 'http';
+    var miss = [];
+    each(list, function(x){ if(!market.quotes[x.symbol]) miss.push(x); });
+    return freeQuotes(miss.length ? miss : list).then(function(qs){
+      if(qs.length){ applyQuotes(qs, 'free'); market.errKind = 'partial'; }
+    }, function(){});
+  }).then(function(){
+    market.loading = false;
+    if(!market.at) market.at = Date.now();
+    saveLiveCache();
+    renderLive();
+  });
+}
+function saveLiveCache(){
+  try {
+    window.localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({
+      at: Date.now(),
+      weather: { cur:weather.cur, min:weather.min, max:weather.max, pop:weather.pop, sunrise:weather.sunrise, sunset:weather.sunset, hours:weather.hours, days:weather.days, at:weather.at, source:weather.source, place:weatherPlace().name },
+      market: { quotes:market.quotes, at:market.at, source:market.source }
+    }));
+  } catch(e){}
+}
+function loadLiveCache(){
+  try {
+    var raw = window.localStorage.getItem(LIVE_CACHE_KEY);
+    if(!raw) return;
+    var c = JSON.parse(raw);
+    if(!c) return;
+    var w = c.weather;
+    if(w && w.cur && w.at){
+      weather.cur = w.cur; weather.min = w.min; weather.max = w.max; weather.pop = w.pop;
+      weather.sunrise = w.sunrise || ''; weather.sunset = w.sunset || '';
+      weather.hours = Array.isArray(w.hours) ? w.hours : [];
+      weather.days = Array.isArray(w.days) ? w.days : [];
+      weather.at = Number(w.at) || 0; weather.source = w.source || '';
+    }
+    var m = c.market;
+    if(m && m.quotes && m.at){
+      var out = {};
+      for(var k in m.quotes){ if(m.quotes.hasOwnProperty(k)){ var qq = normalizeQuote(m.quotes[k]); if(qq) out[k] = qq; } }
+      market.quotes = out; market.at = Number(m.at) || 0; market.source = m.source || '';
+    }
+  } catch(e){}
+}
+function ensureLiveData(){
+  if(!window.fetch) return;
+  loadWeather(false);
+  fetchMarket(false);
+}
+function renderLive(){
+  renderGlance();
+  if(state.ui.view === 'weather' && !searchActive() && !typingNow()) render();
+}
+/* 입력 중에는 화면을 다시 그리지 않아 글자가 지워지지 않게 한다 */
+function typingNow(){
+  var a = document.activeElement;
+  if(!a || !a.tagName) return false;
+  var t = String(a.tagName).toUpperCase();
+  return t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA';
+}
+function quoteOf(sym){ return market.quotes[sym] || null; }
+function sourceLabel(){
+  if(market.source === 'apps') return '구글 동기화(Apps Script) · 실시간';
+  if(market.source === 'yahoo') return 'Yahoo Finance · 실시간';
+  if(market.source === 'free') return '무료 API · 환율/코인';
+  return '시세 연결 전';
+}
+function pctClass(p){
+  if(p === null || p === undefined) return '';
+  return p > 0 ? ' up' : (p < 0 ? ' down' : ' flat');
+}
+function pctLabel(p, dec){
+  if(p === null || p === undefined || !isFinite(Number(p))) return '—';
+  var v = Number(p);
+  return (v > 0 ? '+' : '') + v.toFixed(dec === undefined ? 2 : dec) + '%';
+}
+function priceLabel(q){
+  if(!q || q.price === null) return '—';
+  var cur = String(q.currency || '');
+  if(cur === 'KRW') return fmtNum(q.price, q.price < 100 ? 2 : 0) + '원';
+  if(cur === 'USD') return fmtNum(q.price, 2) + '달러';
+  return fmtNum(q.price, 2);
+}
+function renderGlance(){
+  var el = document.getElementById('glance');
+  if(!el) return;
+  var w = weather.cur;
+  var wx;
+  if(w){
+    var info = weatherInfo(w.code, w.isDay);
+    wx = '<button type="button" class="glance-btn" data-nav="weather" title="날씨 자세히 보기">' +
+      '<span class="gv-ico" aria-hidden="true">' + info[1] + '</span>' +
+      '<span class="gv-temp">' + Math.round(w.temp) + '°</span>' +
+      '<span class="gv-txt">' + esc(weatherPlace().name) + '</span>' +
+      '<span class="gv-sub">' + esc(info[0]) + ' · ' + Math.round(weather.min) + '° / ' + Math.round(weather.max) + '°</span>' +
+    '</button>';
+  } else {
+    wx = '<button type="button" class="glance-btn" data-nav="weather" title="날씨 자세히 보기">' +
+      '<span class="gv-ico" aria-hidden="true">🌤️</span><span class="gv-txt">' +
+      (weather.loading ? '날씨 불러오는 중…' : (weather.err ? '날씨 확인 실패 · 눌러서 다시' : '날씨 불러오기')) +
+    '</span></button>';
+  }
+  var picks = [];
+  var list = (state.prefs && state.prefs.watchlist) ? state.prefs.watchlist : [];
+  each(list, function(x){
+    if(picks.length >= 2) return;
+    var q = quoteOf(x.symbol);
+    if(q && q.price !== null) picks.push(x);
+  });
+  var mk;
+  if(picks.length){
+    mk = '<button type="button" class="glance-btn" data-nav="weather" title="시세 자세히 보기">' + picks.map(function(x){
+      var q = quoteOf(x.symbol);
+      return '<span class="gv-quote"><b>' + esc(x.name || x.symbol) + '</b><i class="' + pctClass(q.changePct) + '">' + pctLabel(q.changePct, 2) + '</i></span>';
+    }).join('') + '</button>';
+  } else {
+    mk = '<button type="button" class="glance-btn" data-nav="weather" title="시세 자세히 보기"><span class="gv-ico" aria-hidden="true">📈</span><span class="gv-txt">' +
+      (market.loading ? '시세 불러오는 중…' : (market.at ? '보이는 시세 없음 · 눌러서 보기' : '주식 시세 보기')) + '</span></button>';
+  }
+  el.innerHTML = wx + mk;
+}
+
+function weatherNowHTML(){
+  var w = weather.cur;
+  if(!w){
+    if(weather.loading) return '<div class="wx-wait"><span class="wx-spin" aria-hidden="true">⏳</span><p><b>날씨를 불러오는 중이에요…</b></p></div>';
+    return '<div class="wx-wait"><span aria-hidden="true">🌤️</span><p><b>날씨를 불러오지 못했어요</b><br>' + esc(weather.err || '새로고침을 눌러 다시 시도해 주세요') + '</p>' +
+      '<button type="button" class="btn primary sm" data-live-act="weather">다시 불러오기</button></div>';
+  }
+  var info = weatherInfo(w.code, w.isDay);
+  var hours = '';
+  each(weather.hours, function(h){
+    var hi = weatherInfo(h.code, 1);
+    hours += '<div class="wx-hr' + (h.pop >= 50 ? ' wet' : '') + '">' +
+      '<span class="wx-hr-t">' + esc(h.t) + '</span>' +
+      '<span class="wx-hr-i" aria-hidden="true">' + hi[1] + '</span>' +
+      '<span class="wx-hr-temp">' + Math.round(h.temp) + '°</span>' +
+      '<span class="wx-hr-pop">' + (h.pop ? h.pop + '%' : '') + '</span>' +
+    '</div>';
+  });
+  var days = '';
+  each(weather.days, function(d, i){
+    var di = weatherInfo(d.code, 1);
+    var dt = fromKey(d.date);
+    days += '<div class="wx-day' + (i === 0 ? ' today' : '') + '">' +
+      '<span class="wx-d-name">' + (i === 0 ? '오늘' : WD[d.dow] + '요일') + '<small>' + (dt.getMonth()+1) + '/' + dt.getDate() + '</small></span>' +
+      '<span class="wx-d-ico" aria-hidden="true">' + di[1] + '</span>' +
+      '<span class="wx-d-desc">' + esc(di[0]) + '</span>' +
+      '<span class="wx-d-pop">' + (d.pop ? '☔ ' + d.pop + '%' : '') + '</span>' +
+      '<span class="wx-d-temp"><b>' + Math.round(d.max) + '°</b> / ' + Math.round(d.min) + '°</span>' +
+    '</div>';
+  });
+  return '<div class="wx-now">' +
+      '<div class="wx-now-ico" aria-hidden="true">' + info[1] + '</div>' +
+      '<div class="wx-now-main">' +
+        '<div class="wx-temp">' + Math.round(w.temp) + '°<span>' + esc(info[0]) + '</span></div>' +
+        '<div class="wx-meta">체감 ' + Math.round(w.feels) + '° · 최고 ' + Math.round(weather.max) + '° / 최저 ' + Math.round(weather.min) + '° · 강수 ' + (weather.pop || 0) + '%</div>' +
+        '<div class="wx-meta sub">습도 ' + Math.round(w.humidity) + '% · 바람 ' + Math.round(w.wind) + 'km/h' + (weather.sunrise ? ' · 해 ' + weather.sunrise + '~' + weather.sunset : '') + '</div>' +
+      '</div>' +
+    '</div>' +
+    (hours ? '<div class="wx-hours-wrap"><div class="wx-hours-h">시간대별</div><div class="wx-hours">' + hours + '</div></div>' : '') +
+    '<div class="wx-days">' + days + '</div>';
+}
+function viewWeather(){
+  var place = weatherPlace();
+  var chips = WEATHER_PRESETS.map(function(p){
+    var on = Math.abs(p.lat - place.lat) < 0.02 && Math.abs(p.lon - place.lon) < 0.02;
+    return '<button type="button" class="mchip' + (on ? ' active' : '') + '" data-wx-place="' + esc(p.name) + '">' + esc(p.name) + '</button>';
+  }).join('');
+  var list = (state.prefs && state.prefs.watchlist) ? state.prefs.watchlist : [];
+  var rows = list.length ? list.map(function(x){
+    var q = quoteOf(x.symbol);
+    var name = (q && q.name) ? q.name : x.name;
+    return '<div class="mk-row">' +
+      '<div class="mk-name"><b>' + esc(name || x.symbol) + '</b><span>' + esc(x.symbol) + '</span></div>' +
+      '<div class="mk-price">' + (q && q.price !== null ? priceLabel(q) : '<span class="mk-na">—</span>') + '</div>' +
+      '<div class="mk-chg' + pctClass(q ? q.changePct : null) + '">' + (q ? pctLabel(q.changePct, 2) : '<span class="mk-na">시세 없음</span>') + '</div>' +
+      '<button type="button" class="icon-btn sm" data-mk-del="' + esc(x.symbol) + '" title="관심 종목에서 빼기" aria-label="' + esc(x.name || x.symbol) + ' 빼기">' + icon('x') + '</button>' +
+    '</div>';
+  }).join('') : '<div class="empty-sm">관심 종목을 추가하면 시세가 표시돼요.</div>';
+  var opts = '<option value="">종목 고르기 (선택)</option>' + STOCK_PRESETS.map(function(p){
+    return '<option value="' + esc(p.symbol) + '" data-name="' + esc(p.name) + '">' + esc(p.name) + ' · ' + esc(p.symbol) + '</option>';
+  }).join('');
+  var srcNote = '';
+  if(market.errKind === 'oldscript'){
+    srcNote = '<div class="mk-warn"><b>구글 동기화 스크립트가 예전 버전이에요.</b> 새 코드로 다시 배포하면 한국·미국 주식과 지수까지 실시간으로 보여요. (PC·폰 연동 → 코드 복사)' +
+      '<button type="button" class="btn ghost sm" data-act="sync">연동 설정 열기</button></div>';
+  } else if(!hasGoogle()){
+    srcNote = '<div class="mk-warn soft"><b>지금은 환율·코인만 바로 보여요.</b> 한국·미국 주식은 PC·폰 연동(구글 Apps Script)을 연결하면 표시됩니다.' +
+      '<button type="button" class="btn ghost sm" data-act="sync">연동 설정 열기</button></div>';
+  } else if(market.errKind === 'auth' || market.errKind === 'network' || market.errKind === 'http'){
+    srcNote = '<div class="mk-warn soft">시세를 받지 못했어요 · 잠시 뒤 새로고침하거나 연동 설정을 확인해 주세요.</div>';
+  }
+  return '' +
+    '<div class="view-head">' +
+      '<div><h1 class="view-title">날씨 · 주식 <span class="vw">실시간</span></h1>' +
+        '<p class="view-sub">' + esc(place.name) + ' 날씨와 관심 종목 시세 · ' +
+        (weather.at ? pad2(new Date(weather.at).getHours()) + ':' + pad2(new Date(weather.at).getMinutes()) + ' 갱신' : '불러오는 중') + '</p></div>' +
+      '<div class="day-tools">' +
+        '<button type="button" class="btn ghost sm" data-live-act="refresh">🔄 새로고침</button>' +
+      '</div>' +
+    '</div>' +
+    '<section class="card wx-card">' +
+      '<div class="wx-head">' +
+        '<div class="month-chips wx-chips">' + chips + '</div>' +
+        '<details class="wx-adv"><summary>지역 직접 선택</summary>' +
+          '<div class="wx-adv-body">' +
+            '<div class="wx-search"><input class="input" id="wx-search-input" placeholder="도시 이름 (예: 제주, 강릉)" maxlength="40" autocomplete="off"><button type="button" class="btn ghost sm" data-wx-search>찾기</button></div>' +
+            '<div class="wx-results" id="wx-results"></div>' +
+            '<div class="wx-coord"><input class="input" id="wx-lat" type="number" step="0.0001" min="-90" max="90" placeholder="위도" value="' + place.lat + '"><input class="input" id="wx-lon" type="number" step="0.0001" min="-180" max="180" placeholder="경도" value="' + place.lon + '"><button type="button" class="btn primary sm" data-wx-coords>적용</button></div>' +
+            '<p class="hint">도시 검색이 안 되면 위도·경도를 직접 넣어 주세요. (예: 37.5665, 126.9780 서울)</p>' +
+          '</div>' +
+        '</details>' +
+      '</div>' +
+      weatherNowHTML() +
+      '<div class="wx-foot">자료: ' + esc(weather.source || 'Open-Meteo') + (weather.source === 'wttr.in' ? ' (Open-Meteo 연결이 안 될 때 대신 불러옴)' : '') + ' · 무료 실시간 API</div>' +
+    '</section>' +
+    '<section class="card mk-card">' +
+      '<div class="mk-head"><h2>📈 관심 종목</h2><span class="mk-src">' + esc(sourceLabel()) + (market.loading ? ' · 불러오는 중…' : '') + '</span></div>' +
+      srcNote +
+      '<div class="mk-list">' + rows + '</div>' +
+      '<form class="mk-add" id="market-add-form" autocomplete="off">' +
+        '<select class="input" id="market-preset" aria-label="종목 프리셋">' + opts + '</select>' +
+        '<input class="input" id="market-symbol" name="symbol" placeholder="종목코드 (예: 005930.KS, AAPL)" maxlength="20">' +
+        '<button type="submit" class="btn primary sm">' + icon('plus') + ' 추가</button>' +
+      '</form>' +
+      '<p class="hint mk-hint">한국 주식은 <b>005930.KS</b>(삼성전자)처럼 .KS/.KQ를 붙여요 · 지수는 ^KS11(KOSPI), ^GSPC(S&P500) · 환율은 KRW=X · 코인은 BTC-USD</p>' +
+    '</section>';
+}
+function setWeatherPlace(name, lat, lon){
+  state.prefs = state.prefs || defaultPrefs();
+  state.prefs.weather = { name:name, lat:Number(lat), lon:Number(lon) };
+  weather.cur = null; weather.at = 0; weather.hours = []; weather.days = []; weather.err = '';
+  saveData();
+  render();
+  loadWeather(true);
+  showToast(name + ' 날씨로 바꿨어요');
+}
+function searchPlace(){
+  var el = document.getElementById('wx-search-input');
+  var box = document.getElementById('wx-results');
+  var q = el ? String(el.value || '').trim() : '';
+  if(!q){ showToast('도시 이름을 적어 주세요'); return; }
+  if(box) box.innerHTML = '<p class="hint">찾는 중…</p>';
+  httpJson('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=6&language=ko&format=json', 8000).then(function(j){
+    var res = (j && j.results) ? j.results : [];
+    if(!box) return;
+    if(!res.length){ box.innerHTML = '<p class="hint">찾은 도시가 없어요 · 위도/경도를 직접 넣어 주세요</p>'; return; }
+    box.innerHTML = res.map(function(r){
+      var nm = (r.name || '') + (r.admin1 ? ' · ' + r.admin1 : '') + (r.country ? ' (' + r.country + ')' : '');
+      return '<button type="button" class="wx-hit" data-wx-pick="' + esc(nm) + '" data-lat="' + r.latitude + '" data-lon="' + r.longitude + '">' + esc(nm) + '<span>' + Number(r.latitude).toFixed(3) + ', ' + Number(r.longitude).toFixed(3) + '</span></button>';
+    }).join('');
+  }).catch(function(){
+    if(box) box.innerHTML = '<p class="hint">지역 검색을 쓸 수 없어요 · 위도/경도를 직접 넣어 주세요</p>';
+  });
+}
+function addWatch(symbol, name){
+  var sym = String(symbol || '').trim();
+  if(!sym){ showToast('종목코드를 적어 주세요'); return; }
+  if(sym.length > 20){ showToast('종목코드가 너무 길어요'); return; }
+  var list = state.prefs.watchlist || [];
+  for(var i=0;i<list.length;i++){ if(list[i].symbol.toUpperCase() === sym.toUpperCase()){ showToast('이미 있는 종목이에요'); return; } }
+  if(list.length >= 20){ showToast('관심 종목은 20개까지 넣을 수 있어요'); return; }
+  list.push({ symbol:sym, name:String(name || '').trim() || sym });
+  state.prefs.watchlist = list;
+  saveData();
+  render();
+  fetchMarket(true);
+  showToast((name || sym) + ' 종목을 추가했어요');
+}
+function removeWatch(symbol){
+  var list = state.prefs.watchlist || [];
+  state.prefs.watchlist = list.filter(function(x){ return x.symbol !== symbol; });
+  if(market.quotes[symbol]) delete market.quotes[symbol];
+  saveData();
+  render();
+  showToast('관심 종목에서 뺐어요');
+}
+
+/* =====================================================================
    9. 시작
    ===================================================================== */
 function init(){
@@ -3623,11 +5229,21 @@ function init(){
   setSyncStatus(activeProvider() ? 'synced' : 'off');
   loadNoti();
   resetFiredIfNewDay();
+  loadLiveCache();
   render();
   paintSyncBadge();
   paintNotiBadge();
   if(sync.cfg && window.setTimeout){
     window.setTimeout(autoSync, 900);
+  }
+  if(window.setTimeout){
+    window.setTimeout(ensureLiveData, 1500);
+    window.setInterval(function(){
+      if(state.ui.view === 'weather' && !typingNow()){
+        loadWeather(false);
+        fetchMarket(false);
+      }
+    }, 60000);
   }
   if(window.setTimeout){
     window.setTimeout(checkReminders, 1600);
@@ -3668,6 +5284,28 @@ window.__planner = {
   viewDaily: viewDaily,
   viewLater: viewLater,
   viewWeekly: viewWeekly,
+  viewRoutines: viewRoutines,
+  viewMeals: viewMeals,
+  viewWeather: viewWeather,
+  routineDone: routineDone,
+  toggleRoutine: toggleRoutine,
+  routineMonthStats: routineMonthStats,
+  routineHeatmapHTML: routineHeatmapHTML,
+  submitAddRoutine: submitAddRoutine,
+  submitRoutineForm: submitRoutineForm,
+  submitMealForm: submitMealForm,
+  submitMarketForm: submitMarketForm,
+  mealOf: mealOf,
+  mealsOn: mealsOn,
+  addWatch: addWatch,
+  removeWatch: removeWatch,
+  setWeatherPlace: setWeatherPlace,
+  loadWeather: loadWeather,
+  fetchMarket: fetchMarket,
+  ensureLiveData: ensureLiveData,
+  weatherState: function(){ return weather; },
+  marketState: function(){ return market; },
+  renderGlance: renderGlance,
   weekStartKey: weekStartKey,
   weekDayKeys: weekDayKeys,
   weekTaskList: weekTaskList,
