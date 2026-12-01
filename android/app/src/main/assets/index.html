@@ -2788,7 +2788,7 @@ function normalizeBackup(obj){
     goals: (obj.goals && typeof obj.goals === 'object') ? normGoals(obj.goals) : null,
     prefs: (obj.prefs && typeof obj.prefs === 'object') ? normPrefs(obj.prefs) : null,
     ai: (obj.ai && typeof obj.ai === 'object' && typeof obj.ai.geminiKey === 'string' && obj.ai.geminiKey.trim())
-      ? { geminiKey: obj.ai.geminiKey.trim(), model: (typeof obj.ai.model === 'string' && obj.ai.model) ? obj.ai.model : AI_DEFAULT_MODEL, review: obj.ai.review === true }
+      ? { geminiKey: obj.ai.geminiKey.trim(), model: (typeof obj.ai.model === 'string' && obj.ai.model) ? obj.ai.model : AI_DEFAULT_MODEL, review: obj.ai.review === true, share: obj.ai.share === true }
       : null
   };
 }
@@ -5147,7 +5147,8 @@ function aiMaskKey(k){
 /* 구글 드라이브 동기화 파일에 키를 함께 저장할 때만 payload에 넣습니다 */
 function aiSyncBlock(){
   if(!ai.includeInSync || !ai.key) return null;
-  return { geminiKey: ai.key, model: ai.model, review: ai.review };
+  /* share:true — 동기화 파일에 실린 키는 다른 기기에서도 계속 동기화에 실리도록 표시 */
+  return { geminiKey: ai.key, model: ai.model, review: ai.review, share: true };
 }
 
 function aiAdoptBlock(b){
@@ -5156,6 +5157,7 @@ function aiAdoptBlock(b){
   if(!k || k === ai.key) return false;
   if(ai.key && !ai.includeInSync) return false;
   ai.key = k;
+  if(b.share === true) ai.includeInSync = true;
   if(typeof b.model === 'string' && b.model) ai.model = b.model;
   if(typeof b.review === 'boolean') ai.review = b.review;
   aiSave();
