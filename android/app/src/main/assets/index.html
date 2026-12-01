@@ -5201,7 +5201,21 @@ function aiLoadImage(file){
       var p = null;
       try { p = window.createImageBitmap(file, { imageOrientation: 'from-image' }); } catch(e){ p = null; }
       if(p && typeof p.then === 'function'){
-        p.then(function(bmp){ ok(bmp, bmp.width, bmp.height); }, function(){ viaImage(); });
+        /* createImageBitmap이 응답 없이 멈추는 WebView가 있어, 4초 안에 안 되면 <img> 방식으로 넘어가요 */
+        var settled = false, timer = null;
+        function fallback(){
+          if(settled) return;
+          settled = true;
+          if(timer && window.clearTimeout){ try{ window.clearTimeout(timer); }catch(e){} }
+          viaImage();
+        }
+        if(window.setTimeout) timer = window.setTimeout(fallback, 4000);
+        p.then(function(bmp){
+          if(settled){ try { if(bmp && bmp.close) bmp.close(); }catch(e){} return; }
+          settled = true;
+          if(timer && window.clearTimeout){ try{ window.clearTimeout(timer); }catch(e){} }
+          ok(bmp, bmp.width, bmp.height);
+        }, fallback);
         return;
       }
     }
