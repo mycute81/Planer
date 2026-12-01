@@ -5735,6 +5735,7 @@ function openAiSettingsModal(opts){
     '<div class="ai-priv">키는 이 기기 브라우저에만 저장돼요. 사진은 분석을 위해 구글 Gemini로 보내고, 플래너에는 계산된 숫자만 남겨요(사진 저장 없음). 무료 등급 키는 보낸 내용이 구글 제품 개선에 쓰일 수 있다고 안내되어 있어요.</div>';
 
   var footer = (aiReady() ? '<button type="button" class="btn ghost danger-text" id="ai-clear">키 지우기</button>' : '') +
+    ((need && ai.pending) ? '<button type="button" class="btn ghost" id="ai-manual">사진 없이 직접 입력</button>' : '') +
     '<button type="button" class="btn ghost" data-close>닫기</button>' +
     '<button type="button" class="btn primary" id="ai-save">저장</button>';
 
@@ -5779,6 +5780,21 @@ function openAiSettingsModal(opts){
 
   var saveBtn = document.getElementById('ai-save');
   if(saveBtn) saveBtn.addEventListener('click', aiSaveFromModal);
+
+  /* 키 없이 사진을 올렸을 때: 사진을 잊고 그 끼니를 직접 적을 수 있게 */
+  var manualBtn = document.getElementById('ai-manual');
+  if(manualBtn) manualBtn.addEventListener('click', function(){
+    var slot = (ai.pending && ai.pending.slot) ? ai.pending.slot : aiSlotByTime(new Date());
+    ai.pending = null;
+    closeModal();
+    var form = document.querySelector('form[data-meal-slot="' + slot + '"]');
+    var input = form ? form.elements.namedItem('menu') : null;
+    if(input && input.focus && input.scrollIntoView){
+      try { input.scrollIntoView({ block:'center' }); } catch(e){}
+      try { input.focus(); } catch(e){}
+    }
+    showToast('사진 없이 ' + slot + ' 식단을 직접 적어 주세요');
+  });
 
   var clearBtn = document.getElementById('ai-clear');
   if(clearBtn) clearBtn.addEventListener('click', function(){
