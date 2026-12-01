@@ -5081,10 +5081,10 @@ function deleteMeal(id){
 
 /* ---------------- 식단 사진 AI (Gemini Vision) ---------------- */
 var AI_KEY = 'hyg_planner_ai_v1';
-var AI_DEFAULT_MODEL = 'gemini-2.5-flash';
-var AI_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
-/* 위에서부터 차례로 시도 (모델이 단종·라우팅되면 다음 모델로 넘어감) */
-var AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash-lite'];
+var AI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+var AI_FALLBACK_MODEL = 'gemini-3.5-flash';
+/* 위에서부터 차례로 시도 (모델이 단종(404)되거나 일시적으로 혼잡(503)하면 다음 모델로 넘어감) */
+var AI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
 var AI_API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 var AI_KEYS_URL = 'https://aistudio.google.com/api-keys';
 var AI_MAX_DIM = 1024;
@@ -5386,6 +5386,8 @@ function aiAnalyze(b64, key){
       lastErr = e;
       var k = e && e.kind;
       if(k === 'request' && level < 2){ level++; return step(); }
+      /* 일시적 혼잡(503)도 다음 모델로 자동 재시도 */
+      if(k === 'server' && e.status === 503){ mi++; level = 0; return step(); }
       if(k === 'model' || k === 'request'){ mi++; level = 0; return step(); }
       throw e;
     });
@@ -5709,7 +5711,7 @@ function openAiSettingsModal(opts){
       '<b>' + (need ? '사진을 자동 기록하려면 AI 키가 한 번 필요해요' : '준비는 3단계면 끝나요') + '</b>' +
       '<ol>' +
         '<li>아래 주소에서 <b>API 키 만들기</b>를 눌러요</li>' +
-        '<li>만들어진 키(<b>AIza…</b>)를 복사해요</li>' +
+        '<li>만들어진 키(<b>AIza… 또는 AQ.…</b>)를 복사해요</li>' +
         '<li>아래 칸에 붙여넣고 <b>저장</b>을 눌러요</li>' +
       '</ol>' +
       '<div class="ai-key-row" style="margin-top:7px">' +
@@ -5722,7 +5724,7 @@ function openAiSettingsModal(opts){
   var body = steps +
     '<label class="field" style="margin-top:12px"><span>Gemini API 키</span>' +
       '<div class="ai-key-row">' +
-        '<input class="input" type="password" id="ai-key" placeholder="AIza… (붙여넣기)" value="' + esc(ai.key) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+        '<input class="input" type="password" id="ai-key" placeholder="AIza… 또는 AQ.… (붙여넣기)" value="' + esc(ai.key) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' +
         '<button type="button" class="btn ghost sm" id="ai-key-eye">보기</button>' +
         '<button type="button" class="btn ghost sm" id="ai-key-test">키 확인</button>' +
       '</div>' +
@@ -5818,8 +5820,8 @@ function aiSaveFromModal(){
   var keyEl = document.getElementById('ai-key');
   var msg = document.getElementById('ai-msg');
   var key = String(keyEl ? keyEl.value : '').trim().replace(/\s+/g, '');
-  if(key && (key.length < 20 || key.length > 300 || !/^[A-Za-z0-9_\-]+$/.test(key))){
-    if(msg) msg.innerHTML = '<span class="ai-err">키 형식이 올바르지 않아요 · AIza… 로 시작하는 키를 그대로 붙여넣어 주세요</span>';
+  if(key && (key.length < 20 || key.length > 300 || !/^[A-Za-z0-9_.\-]+$/.test(key))){
+    if(msg) msg.innerHTML = '<span class="ai-err">키 형식이 올바르지 않아요 · AIza… 또는 AQ.… 로 시작하는 키를 그대로 붙여넣어 주세요</span>';
     if(keyEl) keyEl.focus();
     return;
   }
