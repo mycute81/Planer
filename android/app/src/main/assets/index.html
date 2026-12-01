@@ -5610,6 +5610,7 @@ function aiStartAnalysis(){
   }).catch(function(err){
     aiJobEnd(job);
     if(job.cancelled) return;
+    if(ai.job && ai.job !== job) return;   /* 새 분석이 시작됐으면 옛 오류로 창을 닫지 않아요 */
     modalOnClose = null;
     closeModal();
     var k = err && err.kind;
