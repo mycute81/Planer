@@ -5083,6 +5083,8 @@ function deleteMeal(id){
 var AI_KEY = 'hyg_planner_ai_v1';
 var AI_DEFAULT_MODEL = 'gemini-2.5-flash';
 var AI_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+/* 위에서부터 차례로 시도 (모델이 단종·라우팅되면 다음 모델로 넘어감) */
+var AI_MODELS = ['gemini-2.5-flash', 'gemini-3.5-flash-lite'];
 var AI_API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 var AI_KEYS_URL = 'https://aistudio.google.com/api-keys';
 var AI_MAX_DIM = 1024;
@@ -5291,8 +5293,15 @@ function aiParseResult(text){
   return res;
 }
 
-function aiRequest(model, b64, key){
+function aiRequest(model, b64, key, level){
   var url = AI_API + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  var cfg = null;
+  if(level === 0){
+    cfg = { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 8192 };
+  } else if(level === 1){
+    /* 모델이 temperature 같은 설정값을 더 이상 받지 않을 때 */
+    cfg = { responseMimeType: 'application/json', maxOutputTokens: 8192 };
+  }
   var payload = {
     contents: [{
       role: 'user',
@@ -5300,9 +5309,9 @@ function aiRequest(model, b64, key){
         { text: AI_PROMPT },
         { inline_data: { mime_type: 'image/jpeg', data: b64 } }
       ]
-    }],
-    generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 768 }
+    }]
   };
+  if(cfg) payload.generationConfig = cfg;
   if(!window.fetch) return Promise.reject(aiErr('network'));
   var ctrl = null;
   try { if(window.AbortController) ctrl = new window.AbortController(); } catch(e){ ctrl = null; }
@@ -5360,18 +5369,28 @@ function aiRequest(model, b64, key){
 }
 
 function aiAnalyze(b64, key){
+  var models = [];
   var first = ai.model || AI_DEFAULT_MODEL;
-  return aiRequest(first, b64, key).then(aiParseResult).catch(function(e){
-    if(e && e.kind === 'model' && first !== AI_FALLBACK_MODEL){
-      return aiRequest(AI_FALLBACK_MODEL, b64, key).then(function(text){
-        var res = aiParseResult(text);
-        ai.model = AI_FALLBACK_MODEL;
-        aiSave();
-        return res;
-      });
-    }
-    throw e;
-  });
+  models.push(first);
+  for(var i=0;i<AI_MODELS.length;i++){ if(AI_MODELS[i] !== first) models.push(AI_MODELS[i]); }
+
+  var mi = 0, level = 0, lastErr = null;
+  function step(){
+    if(mi >= models.length) return Promise.reject(lastErr || aiErr('http'));
+    var model = models[mi];
+    return aiRequest(model, b64, key, level).then(function(text){
+      var res = aiParseResult(text);
+      if(ai.model !== model){ ai.model = model; aiSave(); }
+      return res;
+    }).catch(function(e){
+      lastErr = e;
+      var k = e && e.kind;
+      if(k === 'request' && level < 2){ level++; return step(); }
+      if(k === 'model' || k === 'request'){ mi++; level = 0; return step(); }
+      throw e;
+    });
+  }
+  return step();
 }
 
 function aiTestKey(key){
