@@ -735,6 +735,41 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .det-card[open]>summary{border-bottom:1px solid var(--line-2);background:#fffdfa}
 .det-card[open]>summary::after{content:'▴'}
 
+/* 식단 사진 AI */
+.ai-card{padding:0;overflow:hidden;margin-bottom:14px;border-color:#f1e2d5;background:linear-gradient(180deg,#fffaf5,#fff)}
+.ai-head{display:flex;gap:10px;align-items:flex-start;padding:13px 16px 7px}
+.ai-logo{flex:0 0 auto;width:34px;height:34px;border-radius:12px;background:var(--accent-soft);border:1px solid #f7d3bc;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.ai-head div{min-width:0}
+.ai-head b{font-size:14px;font-weight:800;letter-spacing:-.02em;display:block}
+.ai-head p{font-size:11.5px;color:var(--muted);font-weight:650;margin-top:2px;line-height:1.55;word-break:keep-all}
+.ai-btns{display:flex;gap:6px;flex-wrap:wrap;padding:2px 16px 9px}
+.ai-state{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 16px 13px;font-size:10.5px;font-weight:750;color:var(--muted);line-height:1.5;word-break:keep-all}
+.ai-state .ok{color:#2f7c60;font-weight:800}
+.ai-state .warn{color:#96671a;font-weight:800}
+.ai-dot{width:6px;height:6px;border-radius:99px;background:#d9cfc3;display:inline-block;flex:0 0 auto}
+.ai-dot.on{background:#3f9678}
+.ai-mini{font-size:10.5px;padding:4px 8px}
+.ai-file{position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.ai-thumb{display:block;width:100%;max-height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#f7f2ec;margin-bottom:10px}
+.ai-note{font-size:11.5px;font-weight:700;color:var(--ink-2);background:#fdf7f2;border:1px solid var(--line-2);border-radius:10px;padding:7px 10px;line-height:1.6;word-break:keep-all;margin-bottom:10px}
+.ai-wait{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:750;color:var(--ink-2);padding:2px 0 10px}
+.ai-spin{width:18px;height:18px;border-radius:99px;border:2.5px solid #f3d9c8;border-top-color:var(--accent);animation:aiSpin .9s linear infinite;flex:0 0 auto}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+.ai-steps{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fdfbf8;font-size:11.5px;line-height:1.8;color:var(--ink-2);font-weight:650;word-break:keep-all}
+.ai-steps > b{display:block;margin-bottom:2px;color:var(--ink);font-size:12px}
+.ai-steps li b{display:inline;margin:0;font-size:inherit;color:var(--ink)}
+.ai-steps ol{margin:0;padding-left:17px;list-style:decimal}
+.ai-steps a{color:var(--accent-deep);font-weight:800;text-decoration:none;word-break:break-all}
+.ai-key-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ai-key-row .input{flex:1 1 170px;min-width:0}
+.ai-msg{margin:0 0 10px}
+.ai-priv{font-size:10.5px;line-height:1.65;color:var(--muted);font-weight:650;word-break:keep-all}
+.ai-err{display:block;font-size:11px;font-weight:750;color:#b8433a;background:#fdecea;border:1px solid #f6cdc8;border-radius:10px;padding:7px 10px;line-height:1.6}
+.ai-msgok{display:block;font-size:11px;font-weight:750;color:#2f7c60;background:#e7f4ee;border:1px solid #c9e6d8;border-radius:10px;padding:7px 10px;line-height:1.6}
+.ai-chk{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.55;margin:0 0 9px;word-break:keep-all}
+.ai-chk input{margin:3px 0 0;flex:0 0 auto}
+.ai-chk em{font-style:normal;font-weight:650;color:var(--muted)}
+
 /* 날씨 */
 .wx-card{padding:0;overflow:hidden;margin-bottom:14px}
 .wx-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:12px 16px 8px}
@@ -837,6 +872,10 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
   .mk-chg{flex:0 0 60px;font-size:11.5px}
   .mk-name span{font-size:10px}
   .mk-warn .btn{margin-left:0}
+  .ai-head{padding:12px 14px 6px}
+  .ai-btns{padding:2px 14px 8px}
+  .ai-state{padding:0 14px 12px}
+  .ai-key-row .input{flex:1 1 120px}
 }
 @media (max-width:430px){
   .hm-grid{gap:3px}
@@ -921,6 +960,9 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
   <div id="modal-root"></div>
   <div id="toast-root"></div>
   <input type="file" id="import-file" accept=".json,application/json" style="display:none">
+  <!-- 식단 사진 AI: 카메라·갤러리 선택용 (안드로이드 앱에서는 MainActivity의 onShowFileChooser가 받아 줍니다) -->
+  <input type="file" id="ai-photo-camera" class="ai-file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+  <input type="file" id="ai-photo-gallery" class="ai-file" accept="image/*" tabindex="-1" aria-hidden="true">
 </div>
 
 <script>
@@ -2706,6 +2748,8 @@ function exportBackup(){
     goals: state.goals,
     prefs: state.prefs
   };
+  var aiBlock = aiSyncBlock();
+  if(aiBlock) payload.ai = aiBlock;
   var name = '플래너_백업_' + todayKey() + '.json';
   try {
     var text = JSON.stringify(payload, null, 2);
@@ -2742,7 +2786,10 @@ function normalizeBackup(obj){
     routineLogs: (obj.routineLogs && typeof obj.routineLogs === 'object') ? normRoutineLogs(obj.routineLogs) : null,
     meals: Array.isArray(obj.meals) ? obj.meals.map(normMeal).filter(Boolean) : null,
     goals: (obj.goals && typeof obj.goals === 'object') ? normGoals(obj.goals) : null,
-    prefs: (obj.prefs && typeof obj.prefs === 'object') ? normPrefs(obj.prefs) : null
+    prefs: (obj.prefs && typeof obj.prefs === 'object') ? normPrefs(obj.prefs) : null,
+    ai: (obj.ai && typeof obj.ai === 'object' && typeof obj.ai.geminiKey === 'string' && obj.ai.geminiKey.trim())
+      ? { geminiKey: obj.ai.geminiKey.trim(), model: (typeof obj.ai.model === 'string' && obj.ai.model) ? obj.ai.model : AI_DEFAULT_MODEL, review: obj.ai.review === true }
+      : null
   };
 }
 
@@ -2776,6 +2823,7 @@ function importFromFile(file){
       if(data.meals) state.meals = data.meals;
       if(data.goals) state.goals = data.goals;
       if(data.prefs) state.prefs = data.prefs;
+      if(data.ai) aiAdoptBlock(data.ai);
       state.ui = defaultUI();
       saveData();
       render();
@@ -3162,13 +3210,16 @@ function googlePushText(text, force){
 
 /* ---------------- 공통 동기화 ---------------- */
 function syncPayload(){
-  return {
+  var p = {
     app:'hyegyeong-planner', version:3,
     savedAt: state.savedAt || new Date().toISOString(),
     tasks: state.tasks, later: state.later, notes: state.notes,
     routines: state.routines, routineLogs: state.routineLogs,
     meals: state.meals, goals: state.goals, prefs: state.prefs
   };
+  var a = aiSyncBlock();
+  if(a) p.ai = a;
+  return p;
 }
 
 function applyRemote(data, sha){
@@ -3182,6 +3233,7 @@ function applyRemote(data, sha){
   if(n.meals) state.meals = n.meals;
   if(n.goals) state.goals = n.goals;
   if(n.prefs) state.prefs = n.prefs;
+  if(n.ai) aiAdoptBlock(n.ai);
   state.savedAt = typeof data.savedAt === 'string' ? data.savedAt : new Date().toISOString();
   if(sync.cfg){
     var p = activeProvider();
@@ -4150,6 +4202,14 @@ document.addEventListener('click', function(e){
     if(presetForm) applyMealPreset(presetForm, Number(mealPreset.getAttribute('data-meal-preset')) || 0);
     return;
   }
+  var aiPickBtn = closestOf(el, '[data-ai-pick]');
+  if(aiPickBtn){
+    aiOpenPicker(aiPickBtn.getAttribute('data-ai-pick'), aiPickBtn.getAttribute('data-ai-slot') || '');
+    return;
+  }
+  if(closestOf(el, '[data-ai-settings]')){ openAiSettingsModal(); return; }
+  var mealPhotoBtn = closestOf(el, '[data-meal-photo]');
+  if(mealPhotoBtn){ aiPickForSlot(mealPhotoBtn.getAttribute('data-meal-photo') || aiSlotByTime(new Date())); return; }
   if(closestOf(el, '[data-meal-clear]')){
     var clearForm = closestOf(el, 'form[data-meal-slot]');
     if(clearForm) clearMealNut(clearForm);
@@ -4311,6 +4371,11 @@ document.addEventListener('input', function(e){
 });
 
 document.addEventListener('change', function(e){
+  if(e.target && (e.target.id === 'ai-photo-camera' || e.target.id === 'ai-photo-gallery')){
+    var picked = (e.target.files && e.target.files.length) ? e.target.files[0] : null;
+    if(picked) aiHandleFile(picked);
+    return;
+  }
   if(e.target && e.target.id === 'date-jump'){
     if(isDateKey(e.target.value)) openDaily(e.target.value);
   }
@@ -4702,6 +4767,7 @@ function mealSlotHTML(slot, date){
     '<div class="meal-moods">' + moods + '</div>' +
     '<div class="meal-actions">' +
       '<button type="submit" class="btn primary sm">' + (m ? '수정 저장' : '기록') + '</button>' +
+      '<button type="button" class="btn ghost sm ai-mini" data-meal-photo="' + slot + '" title="' + slot + ' 사진으로 AI 자동 기록">📷 사진으로 기록</button>' +
       (m ? '<button type="button" class="btn ghost sm" data-meal-del="' + esc(m.id) + '">삭제</button>' : '') +
     '</div>' +
   '</form>';
@@ -4877,6 +4943,7 @@ function viewMeals(){
         '<button type="button" class="btn ghost sm" data-meal-today>오늘</button>' +
       '</div>' +
     '</div>' +
+    aiCardHTML() +
     nutSummaryHTML(date, list.length) +
     '<div class="meal-grid">' + slots + '</div>' +
     weekNutHTML(date) +
@@ -5010,6 +5077,731 @@ function deleteMeal(id){
     render();
     showToast('식단 기록을 삭제했어요');
   });
+}
+
+/* ---------------- 식단 사진 AI (Gemini Vision) ---------------- */
+var AI_KEY = 'hyg_planner_ai_v1';
+var AI_DEFAULT_MODEL = 'gemini-2.5-flash';
+var AI_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+var AI_API = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var AI_KEYS_URL = 'https://aistudio.google.com/api-keys';
+var AI_MAX_DIM = 1024;
+var AI_JPEG_QUALITY = 0.8;
+var AI_MAX_BYTES = 20 * 1024 * 1024;
+var AI_TIMEOUT_MS = 60000;
+
+var ai = {
+  key: '',
+  model: AI_DEFAULT_MODEL,
+  includeInSync: false,
+  review: false,
+  busy: false,
+  pending: null,
+  pickSlot: '',
+  job: null,
+  abort: null
+};
+
+function aiErr(kind, status){
+  var e = new Error(kind);
+  e.kind = kind;
+  e.status = status || 0;
+  return e;
+}
+
+function aiLoad(){
+  try{
+    var raw = window.localStorage ? window.localStorage.getItem(AI_KEY) : null;
+    if(!raw) return;
+    var c = JSON.parse(raw);
+    if(!c || typeof c !== 'object') return;
+    if(typeof c.geminiKey === 'string') ai.key = c.geminiKey.trim();
+    if(typeof c.model === 'string' && c.model) ai.model = c.model;
+    ai.includeInSync = c.includeInSync === true;
+    ai.review = c.review === true;
+  }catch(e){}
+}
+
+function aiSave(){
+  try{
+    if(!window.localStorage) return false;
+    window.localStorage.setItem(AI_KEY, JSON.stringify({
+      geminiKey: ai.key, model: ai.model, includeInSync: ai.includeInSync, review: ai.review,
+      savedAt: new Date().toISOString()
+    }));
+    return true;
+  }catch(e){ return false; }
+}
+
+function aiReady(){ return !!String(ai.key || '').trim(); }
+
+function aiMaskKey(k){
+  var s = String(k || '');
+  if(!s) return '';
+  if(s.length <= 8) return s.charAt(0) + '…';
+  return s.slice(0, 4) + '…' + s.slice(-4);
+}
+
+/* 구글 드라이브 동기화 파일에 키를 함께 저장할 때만 payload에 넣습니다 */
+function aiSyncBlock(){
+  if(!ai.includeInSync || !ai.key) return null;
+  return { geminiKey: ai.key, model: ai.model, review: ai.review };
+}
+
+function aiAdoptBlock(b){
+  if(!b || typeof b !== 'object') return false;
+  var k = typeof b.geminiKey === 'string' ? b.geminiKey.trim() : '';
+  if(!k || k === ai.key) return false;
+  if(ai.key && !ai.includeInSync) return false;
+  ai.key = k;
+  if(typeof b.model === 'string' && b.model) ai.model = b.model;
+  if(typeof b.review === 'boolean') ai.review = b.review;
+  aiSave();
+  return true;
+}
+
+/* 지금 시각으로 끼니를 골라 줌 */
+function aiSlotByTime(d){
+  var now = d || new Date();
+  var h = now.getHours() + now.getMinutes() / 60;
+  if(h < 10.5) return '아침';
+  if(h < 15.5) return '점심';
+  if(h < 21) return '저녁';
+  return '간식';
+}
+
+/* 사진 읽기 (가능하면 EXIF 방향까지 반영) */
+function aiLoadImage(file){
+  return new Promise(function(resolve, reject){
+    var objUrl = null;
+    function clean(){
+      if(objUrl && window.URL && URL.revokeObjectURL){ try{ URL.revokeObjectURL(objUrl); }catch(e){} }
+      objUrl = null;
+    }
+    function ok(img, w, h){ resolve({ img: img, w: w || 0, h: h || 0, release: clean }); }
+    function viaImage(){
+      try{
+        if(!(window.URL && URL.createObjectURL)){ reject(aiErr('image')); return; }
+        objUrl = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function(){ ok(img, img.naturalWidth || img.width, img.naturalHeight || img.height); };
+        img.onerror = function(){ clean(); reject(aiErr('image')); };
+        img.src = objUrl;
+      }catch(e){ clean(); reject(aiErr('image')); }
+    }
+    if(window.createImageBitmap){
+      var p = null;
+      try { p = window.createImageBitmap(file, { imageOrientation: 'from-image' }); } catch(e){ p = null; }
+      if(p && typeof p.then === 'function'){
+        p.then(function(bmp){ ok(bmp, bmp.width, bmp.height); }, function(){ viaImage(); });
+        return;
+      }
+    }
+    viaImage();
+  });
+}
+
+/* canvas로 최대 1024px · JPEG 0.8로 줄여 전송 (사진은 저장하지 않음) */
+function aiResizeToJpeg(file, maxDim, q){
+  return new Promise(function(resolve, reject){
+    aiLoadImage(file).then(function(p){
+      var out = null, err = null;
+      try{
+        var w = Number(p.w) || 0, h = Number(p.h) || 0;
+        if(!w || !h) throw aiErr('image');
+        var limit = maxDim || AI_MAX_DIM;
+        var scale = Math.min(1, limit / Math.max(w, h));
+        var tw = Math.max(1, Math.round(w * scale));
+        var th = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement('canvas');
+        cv.width = tw;
+        cv.height = th;
+        var ctx = cv.getContext ? cv.getContext('2d') : null;
+        if(!ctx) throw aiErr('canvas');
+        try { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th); } catch(e2){}
+        ctx.drawImage(p.img, 0, 0, tw, th);
+        var dataUrl = cv.toDataURL('image/jpeg', (typeof q === 'number' ? q : AI_JPEG_QUALITY));
+        var b64 = String(dataUrl || '').split(',')[1] || '';
+        if(!b64) throw aiErr('canvas');
+        out = { base64: b64, dataUrl: dataUrl, width: tw, height: th, bytes: Math.round(b64.length * 3 / 4) };
+      }catch(e3){ err = (e3 && e3.kind) ? e3 : aiErr('canvas'); }
+      if(p.release) p.release();
+      if(err) reject(err); else resolve(out);
+    }, function(e4){ reject((e4 && e4.kind) ? e4 : aiErr('image')); });
+  });
+}
+
+var AI_PROMPT = [
+  '너는 한국 사람의 식단 사진을 보고 영양을 추정하는 도우미야.',
+  '사진에 보이는 음식을 1인분으로 보고 아래 형식의 JSON만 답해. 설명·인사말·마크다운 없이 JSON 객체 하나만.',
+  '{"mealName":"음식명을 한국어로 짧게 (여러 개면 · 로 이어서, 40자 이내)","calories":0,"carbs":0,"protein":0,"fat":0,"confidenceNote":"얼마나 확실한지와 양 추정 근거를 한국어 한 문장 (40자 이내)"}',
+  '규칙',
+  '- calories는 kcal, carbs·protein·fat은 g 단위 숫자(정수)로 적어.',
+  '- 음식이 여러 개면 접시 전체의 합계를 적어.',
+  '- 사진이 음식이 아니거나 알아볼 수 없으면 mealName을 ""로 두고 confidenceNote에 "음식 사진이 아니에요"라고 적어.'
+].join('\n');
+
+function aiPickText(json){
+  var out = '';
+  try{
+    var cands = json && json.candidates;
+    var c = cands && cands[0];
+    var parts = c && c.content && c.content.parts;
+    if(parts){
+      for(var i=0;i<parts.length;i++){
+        var t = parts[i] && parts[i].text;
+        if(typeof t === 'string') out += t;
+      }
+    }
+  }catch(e){}
+  return out;
+}
+
+function aiNormalizeResult(obj){
+  if(!obj || typeof obj !== 'object') return null;
+  var raw = obj.mealName !== undefined ? obj.mealName : (obj.name !== undefined ? obj.name : obj.food);
+  var name = String(raw === undefined || raw === null ? '' : raw).replace(/\s+/g, ' ').trim();
+  name = name.replace(/^["'“‘]+/, '').replace(/["'”’]+$/, '').slice(0, 60);
+  var kcal = numOr0(obj.calories !== undefined ? obj.calories : (obj.kcal !== undefined ? obj.kcal : obj.calorie));
+  var carb = numOr0(obj.carbs !== undefined ? obj.carbs : obj.carb);
+  var protein = numOr0(obj.protein !== undefined ? obj.protein : obj.proteins);
+  var fat = numOr0(obj.fat !== undefined ? obj.fat : obj.fats);
+  var note = String(obj.confidenceNote || obj.note || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if(!name && !kcal && !carb && !protein && !fat) return null;
+  return {
+    mealName: name,
+    kcal: Math.round(Math.max(0, Math.min(6000, kcal))),
+    carb: round1(Math.max(0, Math.min(1500, carb))),
+    protein: round1(Math.max(0, Math.min(1500, protein))),
+    fat: round1(Math.max(0, Math.min(1500, fat))),
+    note: note
+  };
+}
+
+function aiParseResult(text){
+  var s = String(text === undefined || text === null ? '' : text).trim();
+  if(!s) throw aiErr('format');
+  s = s.replace(/^```[a-zA-Z]*\s*/, '').replace(/```\s*$/, '').trim();
+  var i = s.indexOf('{'), j = s.lastIndexOf('}');
+  if(i >= 0 && j > i) s = s.slice(i, j + 1);
+  var obj = null;
+  try { obj = JSON.parse(s); } catch(e){ throw aiErr('format'); }
+  var res = aiNormalizeResult(obj);
+  if(!res) throw aiErr('format');
+  return res;
+}
+
+function aiRequest(model, b64, key){
+  var url = AI_API + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+  var payload = {
+    contents: [{
+      role: 'user',
+      parts: [
+        { text: AI_PROMPT },
+        { inline_data: { mime_type: 'image/jpeg', data: b64 } }
+      ]
+    }],
+    generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 768 }
+  };
+  if(!window.fetch) return Promise.reject(aiErr('network'));
+  var ctrl = null;
+  try { if(window.AbortController) ctrl = new window.AbortController(); } catch(e){ ctrl = null; }
+  ai.abort = ctrl;
+  var opts = { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload), cache:'no-store' };
+  if(ctrl) opts.signal = ctrl.signal;
+
+  return new Promise(function(resolve, reject){
+    var done = false, timer = null;
+    function fin(err, val){
+      if(done) return;
+      done = true;
+      if(timer && window.clearTimeout) window.clearTimeout(timer);
+      if(err) reject(err); else resolve(val);
+    }
+    if(window.setTimeout){
+      timer = window.setTimeout(function(){
+        try { if(ctrl) ctrl.abort(); } catch(e){}
+        fin(aiErr('timeout'));
+      }, AI_TIMEOUT_MS);
+    }
+    fetch(url, opts).then(function(res){
+      return res.text().then(function(text){
+        var json = null;
+        try { json = JSON.parse(text); } catch(e){ json = null; }
+        if(!res.ok){
+          var reason = '';
+          try{
+            var det = json && json.error && json.error.details;
+            if(det){ for(var d=0; d<det.length; d++){ if(det[d] && det[d].reason) reason = String(det[d].reason); } }
+            if(!reason && json && json.error && json.error.message) reason = String(json.error.message);
+          }catch(e2){}
+          var kind = 'http';
+          if(/API_KEY_INVALID|api key not valid|API_KEY_EXPIRED|API key expired/i.test(reason)) kind = 'key';
+          else if(res.status === 401) kind = 'key';
+          else if(res.status === 400 || res.status === 422) kind = 'request';
+          else if(res.status === 403) kind = 'perm';
+          else if(res.status === 404) kind = 'model';
+          else if(res.status === 429) kind = 'quota';
+          else if(res.status >= 500) kind = 'server';
+          var err = aiErr(kind, res.status);
+          err.reason = reason;
+          fin(err);
+          return;
+        }
+        if(!json){ fin(aiErr('format')); return; }
+        if(json.promptFeedback && json.promptFeedback.blockReason){ fin(aiErr('blocked')); return; }
+        fin(null, aiPickText(json));
+      }, function(){ fin(aiErr('network')); });
+    }, function(e3){
+      if(e3 && e3.name === 'AbortError'){ fin(aiErr('cancel')); return; }
+      fin(aiErr('network'));
+    });
+  });
+}
+
+function aiAnalyze(b64, key){
+  var first = ai.model || AI_DEFAULT_MODEL;
+  return aiRequest(first, b64, key).then(aiParseResult).catch(function(e){
+    if(e && e.kind === 'model' && first !== AI_FALLBACK_MODEL){
+      return aiRequest(AI_FALLBACK_MODEL, b64, key).then(function(text){
+        var res = aiParseResult(text);
+        ai.model = AI_FALLBACK_MODEL;
+        aiSave();
+        return res;
+      });
+    }
+    throw e;
+  });
+}
+
+function aiTestKey(key){
+  if(!window.fetch) return Promise.reject(aiErr('network'));
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=' + encodeURIComponent(key);
+  return fetch(url, { cache:'no-store' }).then(function(res){
+    return res.text().then(function(t){
+      var j = null;
+      try { j = JSON.parse(t); } catch(e){ j = null; }
+      if(res.ok) return { ok:true, models:(j && j.models && j.models.length) || 0 };
+      var kind = (res.status === 400 || res.status === 401) ? 'key' : (res.status === 403 ? 'perm' : (res.status === 429 ? 'quota' : 'http'));
+      throw aiErr(kind, res.status);
+    });
+  }, function(){ throw aiErr('network'); });
+}
+
+function aiErrorText(err){
+  var k = (err && err.kind) ? err.kind : 'http';
+  if(k === 'key') return 'AI 키가 올바르지 않아요 · AI 연결 설정에서 키를 다시 넣어 주세요';
+  if(k === 'perm') return '이 키로는 Gemini를 쓸 수 없어요 · 키 권한이나 결제 설정을 확인해 주세요';
+  if(k === 'quota') return 'AI 사용 한도를 넘었어요 · 잠시 뒤에 다시 시도해 주세요';
+  if(k === 'model') return '지금은 AI 모델을 쓸 수 없어요 · 잠시 뒤에 다시 시도해 주세요';
+  if(k === 'blocked') return '이 사진은 분석할 수 없다고 나왔어요 · 다른 사진으로 시도해 주세요';
+  if(k === 'image') return '사진을 읽지 못했어요 · JPG 사진으로 다시 시도해 주세요';
+  if(k === 'canvas') return '이 기기에서는 사진을 줄이지 못했어요 · 다른 사진으로 시도해 주세요';
+  if(k === 'timeout') return 'AI 응답이 늦어요 · 잠시 뒤에 다시 시도해 주세요';
+  if(k === 'network') return '인터넷 연결을 확인해 주세요';
+  if(k === 'format') return 'AI가 답한 내용을 읽지 못했어요 · 다시 한 번 시도해 주세요';
+  if(k === 'nonfood') return '음식 사진이 아니라고 판단했어요 · 음식이 나온 사진으로 시도해 주세요';
+  return '사진을 분석하지 못했어요 · 잠시 뒤에 다시 시도해 주세요';
+}
+
+/* ---------------- 식단 화면 · 모달 ---------------- */
+function aiKeyStateHTML(){
+  if(aiReady()){
+    return '<span class="ai-dot on"></span><span class="ok">AI 연결됨</span>' +
+      '<span>· ' + esc(ai.model) + ' · 키 ' + esc(aiMaskKey(ai.key)) + '</span>';
+  }
+  return '<span class="ai-dot"></span><span class="warn">AI 연결 전</span>' +
+    '<span>· 🔑 AI 연결 설정에서 구글 Gemini 키를 넣으면 사진이 바로 기록돼요</span>';
+}
+
+function aiCardHTML(){
+  return '<section class="card ai-card">' +
+    '<div class="ai-head">' +
+      '<span class="ai-logo" aria-hidden="true">📷</span>' +
+      '<div>' +
+        '<b>사진으로 자동 기록</b>' +
+        '<p>음식 사진을 올리면 AI가 음식명과 칼로리·탄단지를 계산해 그 끼니에 바로 넣어요.</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="ai-btns">' +
+      '<button type="button" class="btn primary sm" data-ai-pick="camera">📷 사진 찍기</button>' +
+      '<button type="button" class="btn ghost sm" data-ai-pick="gallery">🖼️ 갤러리에서 고르기</button>' +
+      '<button type="button" class="btn ghost sm" data-ai-settings="1">🔑 AI 연결 설정</button>' +
+    '</div>' +
+    '<div class="ai-state">' + aiKeyStateHTML() + '</div>' +
+  '</section>';
+}
+
+function aiOpenPicker(kind, slot){
+  ai.pickSlot = slot || '';
+  var id = kind === 'camera' ? 'ai-photo-camera' : 'ai-photo-gallery';
+  var el = document.getElementById(id);
+  if(!el){ showToast('사진 선택을 열 수 없어요 · 화면을 새로 고친 뒤 다시 시도해 주세요'); return; }
+  try { el.value = ''; } catch(e){}
+  try { el.click(); }
+  catch(e){ showToast('사진 선택을 열 수 없어요 · 화면을 새로 고친 뒤 다시 시도해 주세요'); }
+}
+
+function aiPickForSlot(slot){
+  chooseDialog({
+    title: slot + ' 사진으로 기록',
+    message: '지금 찍은 사진이나 갤러리 사진으로 <b>' + esc(slot) + '</b> 식단을 자동 기록해요.',
+    a: { label:'📷 사진 찍기', value:'camera' },
+    b: { label:'🖼️ 갤러리', value:'gallery' }
+  }).then(function(choice){
+    if(choice === 'camera' || choice === 'gallery') aiOpenPicker(choice, slot);
+  });
+}
+
+function aiHandleFile(file){
+  if(!file) return;
+  var type = String(file.type || '');
+  if(type && type.indexOf('image/') !== 0){ showToast('사진 파일만 쓸 수 있어요'); return; }
+  if(file.size && file.size > AI_MAX_BYTES){ showToast('사진이 너무 커요 · 20MB 이하 사진으로 다시 시도해 주세요'); return; }
+  ai.pending = { file: file, slot: ai.pickSlot || '' };
+  ai.pickSlot = '';
+  if(!aiReady()){ openAiSettingsModal({ needKey:true }); return; }
+  aiStartAnalysis();
+}
+
+function aiShowProcessing(thumb){
+  var job = ai.job;
+  modalOnClose = function(){
+    if(job) job.cancelled = true;
+    try { if(ai.abort) ai.abort.abort(); } catch(e){}
+  };
+  showModal({
+    title: '🍽️ 사진 분석 중',
+    subtitle: '보통 3~8초 걸려요 · 잠시만 기다려 주세요',
+    body: (thumb ? '<img class="ai-thumb" alt="분석 중인 음식 사진" src="' + thumb + '">' : '') +
+      '<div class="ai-wait"><span class="ai-spin"></span><span>음식과 양을 살펴보고 있어요…</span></div>' +
+      '<div class="ai-priv">사진은 분석 요청에만 쓰이고 플래너에는 저장되지 않아요.</div>',
+    footer: '<button type="button" class="btn ghost" id="ai-cancel">취소</button>'
+  });
+  var c = document.getElementById('ai-cancel');
+  if(c) c.addEventListener('click', function(){
+    if(job) job.cancelled = true;
+    try { if(ai.abort) ai.abort.abort(); } catch(e){}
+    closeModal();
+    showToast('사진 분석을 취소했어요');
+  });
+}
+
+function aiStartAnalysis(){
+  var p = ai.pending;
+  if(!p){ return; }
+  if(!aiReady()){ openAiSettingsModal({ needKey:true }); return; }
+  if(ai.busy){ showToast('앞의 사진을 아직 분석하고 있어요'); return; }
+  ai.busy = true;
+  var job = { cancelled: false };
+  ai.job = job;
+
+  aiResizeToJpeg(p.file).then(function(img){
+    if(job.cancelled) return;
+    p.thumb = img.dataUrl;
+    aiShowProcessing(img.dataUrl);
+    return aiAnalyze(img.base64, ai.key).then(function(res){
+      if(job.cancelled) return;
+      if(!res || !res.mealName){
+        ai.busy = false;
+        ai.pending = null;
+        closeModal();
+        showToast(aiErrorText(aiErr('nonfood')));
+        return;
+      }
+      ai.busy = false;
+      ai.pending = null;
+      var meta = { date: state.ui.mealDate, slot: p.slot || aiSlotByTime(new Date()), thumb: img.dataUrl };
+      if(ai.review) openAiReviewModal(res, meta);
+      else aiRecordNow(meta.date, meta.slot, res);
+    });
+  }).catch(function(err){
+    if(job.cancelled) return;
+    ai.busy = false;
+    closeModal();
+    var k = err && err.kind;
+    if(k === 'key') showToast(aiErrorText(err), 'AI 설정', function(){ openAiSettingsModal(); });
+    else showToast(aiErrorText(err));
+  });
+}
+
+function aiNutField(id, label, value, digits, unit){
+  return '<label class="nutf"><span>' + label + '</span>' +
+    '<input type="number" id="' + id + '" min="0" step="any" inputmode="decimal" placeholder="' + unit + '" value="' +
+    (value > 0 ? esc(fmtQty(value, digits)) : '') + '"></label>';
+}
+
+function aiReadNum(id){
+  var el = document.getElementById(id);
+  return el ? numOr0(el.value) : 0;
+}
+
+function openAiReviewModal(res, meta){
+  modalOnClose = null;
+  var m = meta || {};
+  var date = isDateKey(m.date) ? m.date : state.ui.mealDate;
+  var slot = MEAL_SLOTS.indexOf(m.slot) >= 0 ? m.slot : aiSlotByTime(new Date());
+  var opts = '';
+  for(var i=0;i<MEAL_SLOTS.length;i++){
+    var s = MEAL_SLOTS[i];
+    opts += '<option value="' + s + '"' + (s === slot ? ' selected' : '') + '>' + MEAL_EMOJI[s] + ' ' + s + '</option>';
+  }
+  var body =
+    (m.thumb ? '<img class="ai-thumb" alt="분석한 음식 사진" src="' + m.thumb + '">' : '') +
+    (res.note ? '<div class="ai-note">💡 ' + esc(res.note) + '</div>' : '') +
+    '<label class="field"><span>음식명</span><input class="input" id="ai-menu" maxlength="120" value="' + esc(res.mealName) + '"></label>' +
+    '<div class="field-row">' +
+      '<label class="field"><span>날짜</span><input class="input" type="date" id="ai-date" value="' + date + '"></label>' +
+      '<label class="field"><span>끼니</span><select class="input" id="ai-slot">' + opts + '</select></label>' +
+    '</div>' +
+    '<div class="meal-nut">' +
+      aiNutField('ai-kcal', '칼로리', res.kcal, 0, 'kcal') +
+      aiNutField('ai-carb', '탄수화물', res.carb, 1, 'g') +
+      aiNutField('ai-protein', '단백질', res.protein, 1, 'g') +
+      aiNutField('ai-fat', '지방', res.fat, 1, 'g') +
+    '</div>' +
+    '<div class="ai-priv" style="margin-top:8px">위 숫자만 기록되고 사진은 저장하지 않아요. 같은 끼니에 이미 기록이 있으면 더해져요.</div>';
+  showModal({
+    title: '🍽️ 사진 분석 결과',
+    subtitle: fullLabelWD(date) + ' · ' + slot,
+    body: body,
+    footer: '<button type="button" class="btn ghost" data-close>취소</button>' +
+      '<button type="button" class="btn primary" id="ai-commit">기록하기</button>'
+  });
+  var btn = document.getElementById('ai-commit');
+  if(btn) btn.addEventListener('click', function(){
+    var dateEl = document.getElementById('ai-date');
+    var slotEl = document.getElementById('ai-slot');
+    var menuEl = document.getElementById('ai-menu');
+    var d = dateEl && isDateKey(dateEl.value) ? String(dateEl.value) : date;
+    var s = slotEl && MEAL_SLOTS.indexOf(slotEl.value) >= 0 ? String(slotEl.value) : slot;
+    var out = {
+      mealName: String(menuEl ? menuEl.value : '').trim().slice(0, 120),
+      kcal: Math.min(6000, aiReadNum('ai-kcal')),
+      carb: Math.min(1500, aiReadNum('ai-carb')),
+      protein: Math.min(1500, aiReadNum('ai-protein')),
+      fat: Math.min(1500, aiReadNum('ai-fat')),
+      note: res.note || ''
+    };
+    closeModal();
+    if(!out.mealName && !out.kcal && !out.carb && !out.protein && !out.fat){
+      showToast('기록할 내용이 없어요 · 음식명이나 숫자를 넣어 주세요');
+      return;
+    }
+    aiRecordNow(d, s, out);
+  });
+}
+
+/* 사진 분석 결과를 해당 날짜·끼니에 누적 저장 */
+function aiApplyToMeal(date, slot, res){
+  if(!isDateKey(date) || MEAL_SLOTS.indexOf(slot) < 0 || !res) return null;
+  var prev = mealOf(date, slot);
+  var before = prev ? {
+    menu: prev.menu, memo: prev.memo, mood: prev.mood,
+    kcal: prev.kcal, carb: prev.carb, protein: prev.protein, fat: prev.fat
+  } : null;
+  var name = String(res.mealName || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  var newId = null;
+  if(prev){
+    var cur = String(prev.menu || '').trim();
+    if(name && cur.indexOf(name) < 0){ prev.menu = ((cur ? cur + ' · ' : '') + name).slice(0, 120); }
+    prev.kcal = round1(numOr0(prev.kcal) + numOr0(res.kcal));
+    prev.carb = round1(numOr0(prev.carb) + numOr0(res.carb));
+    prev.protein = round1(numOr0(prev.protein) + numOr0(res.protein));
+    prev.fat = round1(numOr0(prev.fat) + numOr0(res.fat));
+  } else {
+    newId = uid();
+    state.meals.push({
+      id: newId, date: date, slot: slot, menu: name, memo: '', mood: '',
+      kcal: round1(numOr0(res.kcal)), carb: round1(numOr0(res.carb)),
+      protein: round1(numOr0(res.protein)), fat: round1(numOr0(res.fat)),
+      createdAt: Date.now()
+    });
+  }
+  state.ui.mealDate = date;
+  saveData();
+  render();
+  return { date: date, slot: slot, before: before, newId: newId };
+}
+
+function aiUndo(u){
+  if(!u) return;
+  if(u.before){
+    var m = mealOf(u.date, u.slot);
+    if(m){
+      m.menu = u.before.menu; m.memo = u.before.memo; m.mood = u.before.mood;
+      m.kcal = u.before.kcal; m.carb = u.before.carb; m.protein = u.before.protein; m.fat = u.before.fat;
+    }
+  } else {
+    state.meals = state.meals.filter(function(x){ return x.id !== u.newId; });
+  }
+  saveData();
+  render();
+  showToast('방금 기록을 되돌렸어요');
+}
+
+function aiRecordNow(date, slot, res){
+  closeModal();
+  var undo = aiApplyToMeal(date, slot, res);
+  if(!undo){ showToast('기록할 날짜나 끼니를 확인해 주세요'); return; }
+  var name = res.mealName || '사진 기록';
+  var extra = numOr0(res.kcal) > 0 ? ' · ' + fmtKcal(numOr0(res.kcal)) + 'kcal' : '';
+  showToast(slot + '에 ' + esc(name) + extra + ' 기록했어요', '실행 취소', function(){ aiUndo(undo); });
+  aiSyncAfterSave();
+}
+
+function aiSyncAfterSave(){
+  try{
+    if(!activeProvider()) return;
+    if(!window.fetch) return;
+    if(sync.busy){ schedulePush(); return; }
+    pushActive(false).then(function(){ markSynced(); }).catch(function(e){ handleSyncError(e, false); });
+  }catch(e){}
+}
+
+function aiCopyText(text, okMsg){
+  function done(){ showToast(okMsg || '복사했어요'); }
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }catch(e){ showToast('복사가 안 되면 주소를 직접 적어 주세요'); }
+  }
+  if(window.navigator && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function openAiSettingsModal(opts){
+  opts = opts || {};
+  modalOnClose = null;
+  var need = !!opts.needKey;
+  var steps =
+    '<div class="ai-steps">' +
+      '<b>' + (need ? '사진을 자동 기록하려면 AI 키가 한 번 필요해요' : '준비는 3단계면 끝나요') + '</b>' +
+      '<ol>' +
+        '<li>아래 주소에서 <b>API 키 만들기</b>를 눌러요</li>' +
+        '<li>만들어진 키(<b>AIza…</b>)를 복사해요</li>' +
+        '<li>아래 칸에 붙여넣고 <b>저장</b>을 눌러요</li>' +
+      '</ol>' +
+      '<div class="ai-key-row" style="margin-top:7px">' +
+        '<a href="' + AI_KEYS_URL + '" target="_blank" rel="noopener">🔗 aistudio.google.com/api-keys</a>' +
+        '<button type="button" class="btn ghost sm" id="ai-copy-link">주소 복사</button>' +
+      '</div>' +
+      '<div class="ai-priv" style="margin-top:4px">앱 안에서 링크가 안 열리면 ‘주소 복사’를 눌러 브라우저에 붙여넣어 주세요.</div>' +
+    '</div>';
+
+  var body = steps +
+    '<label class="field" style="margin-top:12px"><span>Gemini API 키</span>' +
+      '<div class="ai-key-row">' +
+        '<input class="input" type="password" id="ai-key" placeholder="AIza… (붙여넣기)" value="' + esc(ai.key) + '" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+        '<button type="button" class="btn ghost sm" id="ai-key-eye">보기</button>' +
+        '<button type="button" class="btn ghost sm" id="ai-key-test">키 확인</button>' +
+      '</div>' +
+    '</label>' +
+    '<div class="ai-msg" id="ai-msg"></div>' +
+    '<label class="ai-chk"><input type="checkbox" id="ai-sync"' + (ai.includeInSync ? ' checked' : '') + '>' +
+      '<span>구글 드라이브 동기화 파일에도 키를 함께 저장 <em>(다른 기기에서도 바로 써요 · 끄면 이 기기에만)</em></span></label>' +
+    '<label class="ai-chk"><input type="checkbox" id="ai-review"' + (ai.review ? ' checked' : '') + '>' +
+      '<span>사진을 기록하기 전에 분석 결과를 먼저 확인</span></label>' +
+    '<div class="ai-priv">키는 이 기기 브라우저에만 저장돼요. 사진은 분석을 위해 구글 Gemini로 보내고, 플래너에는 계산된 숫자만 남겨요(사진 저장 없음). 무료 등급 키는 보낸 내용이 구글 제품 개선에 쓰일 수 있다고 안내되어 있어요.</div>';
+
+  var footer = (aiReady() ? '<button type="button" class="btn ghost danger-text" id="ai-clear">키 지우기</button>' : '') +
+    '<button type="button" class="btn ghost" data-close>닫기</button>' +
+    '<button type="button" class="btn primary" id="ai-save">저장</button>';
+
+  showModal({
+    title: '🔑 AI 연결 설정',
+    subtitle: '구글 Gemini로 음식 사진을 분석해요',
+    body: body,
+    footer: footer
+  });
+
+  var eye = document.getElementById('ai-key-eye');
+  if(eye) eye.addEventListener('click', function(){
+    var el = document.getElementById('ai-key');
+    if(!el) return;
+    var shown = el.getAttribute('type') === 'text';
+    el.setAttribute('type', shown ? 'password' : 'text');
+    eye.textContent = shown ? '보기' : '가리기';
+  });
+  var copyBtn = document.getElementById('ai-copy-link');
+  if(copyBtn) copyBtn.addEventListener('click', function(){ aiCopyText(AI_KEYS_URL, '키 발급 주소를 복사했어요 · 브라우저에 붙여넣으세요'); });
+
+  var msg = document.getElementById('ai-msg');
+  if(msg){
+    msg.innerHTML = aiReady()
+      ? '<span class="ai-msgok">지금 저장된 키 · ' + esc(aiMaskKey(ai.key)) + ' (' + esc(ai.model) + ')</span>'
+      : '<span class="ai-priv">저장된 키가 아직 없어요.</span>';
+  }
+
+  var testBtn = document.getElementById('ai-key-test');
+  if(testBtn) testBtn.addEventListener('click', function(){
+    var el = document.getElementById('ai-key');
+    var key = String(el ? el.value : '').trim().replace(/\s+/g, '');
+    var box = document.getElementById('ai-msg');
+    if(!key){ if(box) box.innerHTML = '<span class="ai-err">키를 먼저 넣어 주세요</span>'; return; }
+    if(box) box.innerHTML = '<span class="ai-priv">키를 확인하고 있어요…</span>';
+    aiTestKey(key).then(function(){
+      if(box) box.innerHTML = '<span class="ai-msgok">키가 확인됐어요 · 저장하면 바로 쓸 수 있어요</span>';
+    }, function(e){
+      if(box) box.innerHTML = '<span class="ai-err">' + esc(aiErrorText(e)) + '</span>';
+    });
+  });
+
+  var saveBtn = document.getElementById('ai-save');
+  if(saveBtn) saveBtn.addEventListener('click', aiSaveFromModal);
+
+  var clearBtn = document.getElementById('ai-clear');
+  if(clearBtn) clearBtn.addEventListener('click', function(){
+    confirmDialog({
+      title: 'AI 키를 지울까요?',
+      message: '이 기기에 저장된 키를 지웁니다. 사진 자동 기록은 키를 다시 넣을 때까지 멈춰요.',
+      confirmText: '지우기',
+      danger: true
+    }).then(function(ok){
+      if(!ok) return;
+      ai.key = '';
+      aiSave();
+      closeModal();
+      render();
+      showToast('AI 키를 지웠어요');
+    });
+  });
+}
+
+function aiSaveFromModal(){
+  var keyEl = document.getElementById('ai-key');
+  var msg = document.getElementById('ai-msg');
+  var key = String(keyEl ? keyEl.value : '').trim().replace(/\s+/g, '');
+  if(key && (key.length < 20 || key.length > 300 || !/^[A-Za-z0-9_\-]+$/.test(key))){
+    if(msg) msg.innerHTML = '<span class="ai-err">키 형식이 올바르지 않아요 · AIza… 로 시작하는 키를 그대로 붙여넣어 주세요</span>';
+    if(keyEl) keyEl.focus();
+    return;
+  }
+  var syncEl = document.getElementById('ai-sync');
+  var reviewEl = document.getElementById('ai-review');
+  ai.key = key;
+  ai.includeInSync = !!(syncEl && syncEl.checked);
+  ai.review = !!(reviewEl && reviewEl.checked);
+  aiSave();
+  closeModal();
+  render();
+  if(key && ai.pending){
+    showToast('AI 키를 저장했어요 · 사진을 분석할게요');
+    aiStartAnalysis();
+    return;
+  }
+  showToast(key ? 'AI 키를 저장했어요 · 사진을 올려 보세요' : 'AI 키를 지웠어요');
 }
 
 /* ---------------- 실시간 날씨 · 주식 ---------------- */
@@ -5676,6 +6468,7 @@ function init(){
   sync.cfg = loadSyncCfg();
   setSyncStatus(activeProvider() ? 'synced' : 'off');
   loadNoti();
+  aiLoad();
   resetFiredIfNewDay();
   loadLiveCache();
   render();
@@ -5807,7 +6600,31 @@ window.__planner = {
   viewSearch: viewSearch,
   openSearchResult: openSearchResult,
   setSearchQuery: function(q){ search.q = String(q || ''); var el = document.getElementById('search-input'); if(el) el.value = search.q; syncSearchWrap(); render(); },
-  clearSearch: clearSearch
+  clearSearch: clearSearch,
+  /* 식단 사진 AI */
+  aiState: function(){ return ai; },
+  aiLoad: aiLoad,
+  aiSave: aiSave,
+  aiReady: aiReady,
+  aiMaskKey: aiMaskKey,
+  aiSlotByTime: aiSlotByTime,
+  aiResizeToJpeg: aiResizeToJpeg,
+  aiParseResult: aiParseResult,
+  aiNormalizeResult: aiNormalizeResult,
+  aiAnalyze: aiAnalyze,
+  aiApplyToMeal: aiApplyToMeal,
+  aiUndo: aiUndo,
+  aiRecordNow: aiRecordNow,
+  aiHandleFile: aiHandleFile,
+  aiOpenPicker: aiOpenPicker,
+  aiStartAnalysis: aiStartAnalysis,
+  aiSyncBlock: aiSyncBlock,
+  aiAdoptBlock: aiAdoptBlock,
+  aiCardHTML: aiCardHTML,
+  aiErrorText: aiErrorText,
+  openAiSettingsModal: openAiSettingsModal,
+  openAiReviewModal: openAiReviewModal,
+  aiTestKey: aiTestKey
 };
 })();
 </script>

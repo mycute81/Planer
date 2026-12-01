@@ -7,6 +7,17 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- API 30+ 패키지 공개 범위: 사진 찍기/고르기 앱을 찾을 수 있게 -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
+
     <application
         android:label="나의플래너"
         android:allowBackup="true"
@@ -23,6 +34,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 카메라로 찍은 사진을 content:// URI로 건네주는 제공자 (외부에 열지 않고 인텐트로만 허용) -->
+        <provider
+            android:name=".PlannerFileProvider"
+            android:authorities="com.mycute81.planner.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 
 </manifest>

@@ -6,16 +6,23 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+
+import java.io.File;
 
 /**
  * 나의 플래너 — 앱 안에 번들된 index.html을 WebView로 띄웁니다.
@@ -25,15 +32,23 @@ import android.webkit.WebViewClient;
  * 알림: 웹 화면의 알림이 실제 안드로이드 상단 알림창에도 뜨도록
  * `AndroidPlanner.notify(title, body)` 자바스크립트 인터페이스를 등록합니다.
  * (API 33+ POST_NOTIFICATIONS 런타임 권한 요청 · API 26+ NotificationChannel 생성)
+ *
+ * 사진: 식단 화면의 `<input type="file" accept="image/*">`가 WebView에서 동작하려면
+ * WebChromeClient.onShowFileChooser 구현이 꼭 필요합니다. 카메라(capture) 요청이면
+ * ACTION_IMAGE_CAPTURE를, 아니면 갤러리(ACTION_GET_CONTENT)를 열어 고른 사진의
+ * content:// URI를 onActivityResult에서 웹 화면에 돌려줍니다.
  */
 public class MainActivity extends Activity {
 
     private static final String CHANNEL_ID = "planner_reminders";
     private static final String CHANNEL_NAME = "플래너 알림";
     private static final int REQ_POST_NOTIFICATIONS = 1001;
+    private static final int REQ_FILE_CHOOSER = 1002;
     private static final int NOTI_ID = 4201;
 
     private WebView webView;
+    private ValueCallback<Uri[]> filePathCallback;
+    private Uri cameraOutputUri;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +71,7 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new PlannerBridge(), "AndroidPlanner");
         webView.setWebViewClient(new WebViewClient());
+        webView.setWebChromeClient(new PlannerChromeClient());
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
@@ -156,6 +172,104 @@ public class MainActivity extends Activity {
         public String platform() {
             return "android";
         }
+    }
+
+    /* ---------------- 사진 선택 (갤러리 · 카메라) ---------------- */
+
+    /** 웹 화면의 <input type="file"> 이 부르는 자리 — 갤러리/카메라를 열고 결과를 돌려준다 */
+    private class PlannerChromeClient extends WebChromeClient {
+        @Override
+        public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+            if (filePathCallback != null) {
+                try { filePathCallback.onReceiveValue(null); } catch (Exception e) { /* 이전 요청 정리 */ }
+            }
+            filePathCallback = callback;
+            cameraOutputUri = null;
+
+            boolean capture = false;
+            try { capture = (params != null && params.isCaptureEnabled()); } catch (Exception e) { capture = false; }
+
+            if (capture) {
+                Intent camera = buildCameraIntent();
+                if (camera != null) {
+                    try {
+                        startActivityForResult(camera, REQ_FILE_CHOOSER);
+                        return true;
+                    } catch (ActivityNotFoundException e) {
+                        cameraOutputUri = null;
+                    } catch (Exception e) {
+                        cameraOutputUri = null;
+                    }
+                }
+            }
+
+            Intent content = new Intent(Intent.ACTION_GET_CONTENT);
+            content.addCategory(Intent.CATEGORY_OPENABLE);
+            content.setType("image/*");
+            try {
+                startActivityForResult(Intent.createChooser(content, "음식 사진"), REQ_FILE_CHOOSER);
+            } catch (ActivityNotFoundException e) {
+                filePathCallback = null;
+                if (callback != null) callback.onReceiveValue(null);
+                return false;
+            } catch (Exception e) {
+                filePathCallback = null;
+                if (callback != null) callback.onReceiveValue(null);
+                return false;
+            }
+            return true;
+        }
+    }
+
+    /** 카메라 앱으로 사진을 찍어 cache/capture 폴더에 저장하도록 인텐트를 만든다 */
+    private Intent buildCameraIntent() {
+        try {
+            File dir = new File(getCacheDir(), "capture");
+            if (!dir.exists()) dir.mkdirs();
+            File shot = new File(dir, "meal_" + System.currentTimeMillis() + ".jpg");
+            Uri out = PlannerFileProvider.uriFor(shot);
+            Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, out);
+            intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (intent.resolveActivity(getPackageManager()) == null) return null;
+            cameraOutputUri = out;
+            return intent;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** 카메라/갤러리에서 고른 사진을 웹 화면에 돌려준다 */
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode != REQ_FILE_CHOOSER) {
+            super.onActivityResult(requestCode, resultCode, data);
+            return;
+        }
+        ValueCallback<Uri[]> callback = filePathCallback;
+        filePathCallback = null;
+        if (callback == null) return;
+
+        Uri[] result = null;
+        if (resultCode == Activity.RESULT_OK) {
+            try {
+                if (data != null && data.getClipData() != null) {
+                    int count = data.getClipData().getItemCount();
+                    result = new Uri[count];
+                    for (int i = 0; i < count; i++) {
+                        result[i] = data.getClipData().getItemAt(i).getUri();
+                    }
+                } else if (data != null && data.getData() != null) {
+                    result = new Uri[]{ data.getData() };
+                } else if (cameraOutputUri != null) {
+                    result = new Uri[]{ cameraOutputUri };
+                }
+            } catch (Exception e) {
+                result = (cameraOutputUri != null) ? new Uri[]{ cameraOutputUri } : null;
+            }
+        }
+        cameraOutputUri = null;
+        try { callback.onReceiveValue(result); } catch (Exception e) { /* 웹 화면이 이미 닫힌 경우 */ }
     }
 
     @Override
