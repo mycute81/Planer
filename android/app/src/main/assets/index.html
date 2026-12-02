@@ -2796,6 +2796,29 @@ function exportBackup(){
   var name = '플래너_백업_' + todayKey() + '.json';
   try {
     var text = JSON.stringify(payload, null, 2);
+    /* 안드로이드 앱 — Download 폴더에 실제 파일로 저장 */
+    if(window.AndroidPlanner && typeof window.AndroidPlanner.saveBackup === 'function'){
+      var res = null;
+      try {
+        var raw = window.AndroidPlanner.saveBackup(name, text);
+        res = raw ? (typeof raw === 'string' ? JSON.parse(raw) : raw) : null;
+      } catch(e){ res = null; }
+      if(res && res.ok){ showToast('백업 파일을 저장했어요 · ' + (res.path || name)); }
+      else { showToast('백업 저장에 실패했어요' + (res && res.error ? ' · ' + res.error : '')); }
+      return;
+    }
+    /* PC 프로그램 — Downloads 폴더(또는 직접 고른 위치)에 저장 */
+    if(window.pywebview && window.pywebview.api && typeof window.pywebview.api.save_backup === 'function'){
+      window.pywebview.api.save_backup(name, text).then(function(res){
+        if(res && res.ok){ showToast('백업 파일을 저장했어요 · ' + (res.path || name)); }
+        else if(res && res.canceled){ showToast('백업 저장을 취소했어요'); }
+        else { showToast('백업 저장에 실패했어요' + (res && res.error ? ' · ' + res.error : '')); }
+      }, function(){
+        showToast('백업 저장에 실패했어요 · 잠시 뒤 다시 시도해 주세요');
+      });
+      return;
+    }
+    /* 웹 브라우저 — 내려받기 폴더로 저장 */
     var blob = new Blob([text], { type:'application/json' });
     var nav = window.navigator;
     if(nav && typeof nav.msSaveBlob === 'function'){
@@ -2811,7 +2834,7 @@ function exportBackup(){
         try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch(e){}
       }, 1200);
     }
-    showToast('백업 파일을 저장했어요 · ' + name);
+    showToast('백업 파일을 내려받았어요 · ' + name);
   } catch(e){
     showToast('백업 저장에 실패했어요. 다른 브라우저에서 다시 시도해 주세요.');
   }
@@ -2910,39 +2933,180 @@ var APPS_SCRIPT_CODE = [
   "  }",
   "}",
   "",
-  "/* 실시간 시세 — Yahoo Finance를 서버에서 받아 CORS 없이 전달합니다 */",
+  "/* =====================================================================",
+  "   실시간 시세 — 네이버 증권에서 받아 CORS 없이 전달합니다",
+  "   · 국내 주식: 005930 / 005930.KS / 000660.KQ",
+  "   · 지수: ^KS11(KOSPI) ^KQ11(KOSDAQ) ^GSPC(S&P500) ^IXIC(NASDAQ) ^DJI(DOW)",
+  "   · 미국 주식: AAPL, NVDA ... (네이버 로이터코드 .O/.N/.A 자동 탐색)",
+  "   · 환율: KRW=X(USD/KRW) EUR=X",
+  "   ===================================================================== */",
+  "var NAVER_HEADERS_ = {",
+  "  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',",
+  "  'Accept': 'application/json, text/plain, */*',",
+  "  'Accept-Language': 'ko-KR,ko;q=0.9'",
+  "};",
+  "var NAVER_INDEX_MAP_ = {",
+  "  '^KS11': 'KOSPI',",
+  "  '^KQ11': 'KOSDAQ',",
+  "  '^KS200': 'KPI200',",
+  "  '^GSPC': '.INX',",
+  "  '^IXIC': '.IXIC',",
+  "  '^DJI': '.DJI'",
+  "};",
+  "var NAVER_FX_MAP_ = {",
+  "  'KRW=X': 'FX_USDKRW',",
+  "  'USDKRW': 'FX_USDKRW',",
+  "  'USD/KRW': 'FX_USDKRW',",
+  "  'EUR=X': 'FX_EURKRW'",
+  "};",
+  "var NAVER_CRYPTO_ = /^(BTC|ETH|XRP|SOL|DOGE|ADA|AVAX|LINK|DOT)-USD$/;",
+  "",
+  "function naverGet_(url) {",
+  "  try {",
+  "    var res = UrlFetchApp.fetch(url, {",
+  "      muteHttpExceptions: true,",
+  "      followRedirects: true,",
+  "      headers: NAVER_HEADERS_",
+  "    });",
+  "    if (res.getResponseCode() !== 200) return null;",
+  "    return JSON.parse(res.getContentText());",
+  "  } catch (e) {",
+  "    return null;",
+  "  }",
+  "}",
+  "",
+  "/* \"1,327.30\" / \"-2.81\" → 숫자 */",
+  "function naverNum_(v) {",
+  "  if (v === null || v === undefined || v === '') return null;",
+  "  var s = String(v).replace(/,/g, '').replace(/\\s/g, '').replace(/[^0-9.\\-]/g, '');",
+  "  if (!s || s === '-' || s === '.' || s === '-.') return null;",
+  "  var n = Number(s);",
+  "  return isFinite(n) ? n : null;",
+  "}",
+  "",
+  "/* 네이버 하락 코드(4:하한, 5:하락)면 음수로 맞춘다 */",
+  "function naverSigned_(v, code) {",
+  "  var n = naverNum_(v);",
+  "  if (n === null) return null;",
+  "  var c = String(code || '');",
+  "  return (c === '4' || c === '5') ? -Math.abs(n) : Math.abs(n);",
+  "}",
+  "",
+  "function naverTime_(s) {",
+  "  if (!s) return null;",
+  "  var t = Date.parse(String(s));",
+  "  return isNaN(t) ? null : t;",
+  "}",
+  "",
+  "/* 네이버 응답 → 앱이 쓰는 시세 모양으로 */",
+  "function naverQuote_(sym, name, price, diff, pct, currency, exchange, time) {",
+  "  var prev = (price !== null && diff !== null) ? (price - diff) : null;",
+  "  return {",
+  "    symbol: sym,",
+  "    name: name || '',",
+  "    price: price,",
+  "    prev: prev,",
+  "    change: diff,",
+  "    changePct: pct,",
+  "    currency: currency || '',",
+  "    exchange: exchange || '',",
+  "    time: time",
+  "  };",
+  "}",
+  "",
+  "function naverFill_(sym, j, currency, fallbackName) {",
+  "  if (!j || !j.closePrice) return null;",
+  "  var sig = j.compareToPreviousPrice ? j.compareToPreviousPrice.code : '';",
+  "  var price = naverNum_(j.closePrice);",
+  "  if (price === null) return null;",
+  "  var diff = naverSigned_(j.compareToPreviousClosePrice, sig);",
+  "  var pct = naverSigned_(j.fluctuationsRatio, sig);",
+  "  var name = j.stockName || j.indexName || fallbackName || '';",
+  "  var exch = j.stockExchangeName || (j.stockExchangeType ? (j.stockExchangeType.name || j.stockExchangeType.nameKor) : '') || '';",
+  "  return naverQuote_(sym, name, price, diff, pct, currency, exch, naverTime_(j.localTradedAt));",
+  "}",
+  "",
+  "/* 국내 주식 — m.stock 기본정보, 실패하면 polling 실시간 */",
+  "function naverDomestic_(sym, code) {",
+  "  var q = naverFill_(sym, naverGet_('https://m.stock.naver.com/api/stock/' + code + '/basic'), 'KRW');",
+  "  if (q) return q;",
+  "  var j = naverGet_('https://polling.finance.naver.com/api/realtime/domestic/stock/' + code);",
+  "  if (j && j.datas && j.datas.length) return naverFill_(sym, j.datas[0], 'KRW');",
+  "  return null;",
+  "}",
+  "",
+  "/* 지수 — 국내(KOSPI/KOSDAQ)와 해외(.INX/.IXIC/.DJI) 엔드포인트가 다르다 */",
+  "function naverIndex_(sym, code) {",
+  "  var j = null;",
+  "  if (code.charAt(0) === '.') {",
+  "    j = naverGet_('https://api.stock.naver.com/index/' + encodeURIComponent(code) + '/basic');",
+  "  } else {",
+  "    j = naverGet_('https://m.stock.naver.com/api/index/' + code + '/basic');",
+  "    if (!j || !j.closePrice) {",
+  "      var p = naverGet_('https://polling.finance.naver.com/api/realtime/domestic/index/' + code);",
+  "      if (p && p.datas && p.datas.length) j = p.datas[0];",
+  "    }",
+  "  }",
+  "  /* 지수에는 '원' 같은 단위를 붙이지 않는다 */",
+  "  return naverFill_(sym, j, '', sym.replace('^', ''));",
+  "}",
+  "",
+  "/* 미국 주식 — 나스닥(.O) → 뉴욕(.N) → 아멕스(.A) 순서로 로이터코드를 찾는다 */",
+  "function naverWorldStock_(sym) {",
+  "  var ticker = sym.toUpperCase();",
+  "  var suffixes = ['.O', '.N', '.A'];",
+  "  for (var i = 0; i < suffixes.length; i++) {",
+  "    var j = naverGet_('https://api.stock.naver.com/stock/' + encodeURIComponent(ticker) + suffixes[i] + '/basic');",
+  "    if (j && j.closePrice) {",
+  "      var cur = (j.currencyType && j.currencyType.code) ? j.currencyType.code : 'USD';",
+  "      return naverFill_(sym, j, cur);",
+  "    }",
+  "  }",
+  "  return null;",
+  "}",
+  "",
+  "/* 환율 — 하나은행 고시 (원 단위) */",
+  "function naverFx_(sym, code) {",
+  "  var j = naverGet_('https://m.stock.naver.com/front-api/marketIndex/productDetail?category=exchange&reutersCode=' + code);",
+  "  if (!j || !j.isSuccess || !j.result) return null;",
+  "  var r = j.result;",
+  "  var sig = r.fluctuationsType ? r.fluctuationsType.code : '';",
+  "  var price = naverNum_(r.closePrice);",
+  "  if (price === null) return null;",
+  "  return naverQuote_(sym, r.name || sym, price,",
+  "    naverSigned_(r.fluctuations, sig),",
+  "    naverSigned_(r.fluctuationsRatio, sig),",
+  "    'KRW', '하나은행', naverTime_(r.localTradedAt));",
+  "}",
+  "",
   "function stock_(symbols) {",
   "  var out = [];",
   "  var list = String(symbols).split(',').slice(0, 24);",
   "  for (var i = 0; i < list.length; i++) {",
   "    var sym = list[i].trim();",
   "    if (!sym) continue;",
+  "    var q = null;",
   "    try {",
-  "      var url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=5d';",
-  "      var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });",
-  "      var j = JSON.parse(res.getContentText());",
-  "      var r = j.chart && j.chart.result && j.chart.result[0];",
-  "      if (!r || !r.meta) { out.push({ symbol: sym, error: 'no data' }); continue; }",
-  "      var m = r.meta;",
-  "      var price = (m.regularMarketPrice !== undefined) ? m.regularMarketPrice : null;",
-  "      var prev = (m.chartPreviousClose !== undefined) ? m.chartPreviousClose : m.previousClose;",
-  "      var change = (price !== null && prev !== undefined && prev !== null) ? price - prev : null;",
-  "      out.push({",
-  "        symbol: sym,",
-  "        name: m.shortName || m.longName || '',",
-  "        price: price,",
-  "        prev: (prev === undefined ? null : prev),",
-  "        change: change,",
-  "        changePct: (change !== null && prev) ? (change / prev * 100) : null,",
-  "        currency: m.currency || '',",
-  "        exchange: m.fullExchangeName || m.exchangeName || '',",
-  "        time: m.regularMarketTime ? m.regularMarketTime * 1000 : null",
-  "      });",
+  "      var upper = sym.toUpperCase();",
+  "      if (NAVER_FX_MAP_[upper]) {",
+  "        q = naverFx_(sym, NAVER_FX_MAP_[upper]);",
+  "      } else if (NAVER_INDEX_MAP_[upper]) {",
+  "        q = naverIndex_(sym, NAVER_INDEX_MAP_[upper]);",
+  "      } else if (/^\\d{6}(\\.(KS|KQ))?$/.test(upper)) {",
+  "        q = naverDomestic_(sym, upper.substring(0, 6));",
+  "      } else if (NAVER_CRYPTO_.test(upper)) {",
+  "        out.push({ symbol: sym, error: 'crypto' });",
+  "        continue;",
+  "      } else if (/^[A-Z][A-Z0-9.\\-]{0,11}$/.test(upper)) {",
+  "        q = naverWorldStock_(sym);",
+  "      }",
+  "      if (!q) out.push({ symbol: sym, error: 'no data' });",
+  "      else out.push(q);",
   "    } catch (err) {",
   "      out.push({ symbol: sym, error: String(err) });",
   "    }",
   "  }",
-  "  return json_({ ok: true, quotes: out, at: new Date().toISOString() });",
+  "  return json_({ ok: true, quotes: out, source: 'naver', at: new Date().toISOString() });",
   "}",
   "",
   "function findFile_() {",
@@ -6648,6 +6812,17 @@ function fetchMarket(force){
       if(qs.length){ applyQuotes(qs, 'free'); market.errKind = 'partial'; }
     }, function(){});
   }).then(function(){
+    /* 네이버 증권에 없는 코인·환율은 무료 API로 채운다 */
+    var need = [];
+    each(list, function(x){
+      if(market.quotes[x.symbol]) return;
+      if(cryptoId(x.symbol) || isFxSymbol(x.symbol)) need.push(x);
+    });
+    if(!need.length) return null;
+    return freeQuotes(need).then(function(qs){
+      if(qs.length) applyQuotes(qs, null);
+    }, function(){});
+  }).then(function(){
     market.loading = false;
     if(!market.at) market.at = Date.now();
     saveLiveCache();
@@ -6703,7 +6878,7 @@ function typingNow(){
 }
 function quoteOf(sym){ return market.quotes[sym] || null; }
 function sourceLabel(){
-  if(market.source === 'apps') return '구글 동기화(Apps Script) · 실시간';
+  if(market.source === 'apps') return '네이버 증권 · 실시간';
   if(market.source === 'yahoo') return 'Yahoo Finance · 실시간';
   if(market.source === 'free') return '무료 API · 환율/코인';
   return '시세 연결 전';
@@ -6717,8 +6892,13 @@ function pctLabel(p, dec){
   var v = Number(p);
   return (v > 0 ? '+' : '') + v.toFixed(dec === undefined ? 2 : dec) + '%';
 }
+function isIndexSymbol(sym){
+  return String(sym || '').charAt(0) === '^';
+}
 function priceLabel(q){
   if(!q || q.price === null) return '—';
+  /* 지수는 '원'·'달러' 같은 단위를 붙이지 않고 숫자만 보여 준다 */
+  if(isIndexSymbol(q.symbol)) return fmtNum(q.price, 2);
   var cur = String(q.currency || '');
   if(cur === 'KRW') return fmtNum(q.price, q.price < 100 ? 2 : 0) + '원';
   if(cur === 'USD') return fmtNum(q.price, 2) + '달러';
@@ -6826,7 +7006,7 @@ function viewWeather(){
   }).join('');
   var srcNote = '';
   if(market.errKind === 'oldscript'){
-    srcNote = '<div class="mk-warn"><b>구글 동기화 스크립트가 예전 버전이에요.</b> 새 코드로 다시 배포하면 한국·미국 주식과 지수까지 실시간으로 보여요. (PC·폰 연동 → 코드 복사)' +
+    srcNote = '<div class="mk-warn"><b>구글 동기화 스크립트가 예전 버전이에요.</b> 새 코드로 다시 배포하면 네이버 증권에서 한국·미국 주식과 지수까지 실시간으로 보여요. (PC·폰 연동 → 코드 복사)' +
       '<button type="button" class="btn ghost sm" data-act="sync">연동 설정 열기</button></div>';
   } else if(!hasGoogle()){
     srcNote = '<div class="mk-warn soft"><b>지금은 환율·코인만 바로 보여요.</b> 한국·미국 주식은 PC·폰 연동(구글 Apps Script)을 연결하면 표시됩니다.' +
@@ -6867,7 +7047,7 @@ function viewWeather(){
         '<input class="input" id="market-symbol" name="symbol" placeholder="종목코드 (예: 005930.KS, AAPL)" maxlength="20">' +
         '<button type="submit" class="btn primary sm">' + icon('plus') + ' 추가</button>' +
       '</form>' +
-      '<p class="hint mk-hint">한국 주식은 <b>005930.KS</b>(삼성전자)처럼 .KS/.KQ를 붙여요 · 지수는 ^KS11(KOSPI), ^GSPC(S&P500) · 환율은 KRW=X · 코인은 BTC-USD</p>' +
+      '<p class="hint mk-hint">시세: 네이버 증권 · 한국 주식은 <b>005930.KS</b>(삼성전자)처럼 .KS/.KQ를 붙여요 · 지수는 ^KS11(KOSPI), ^GSPC(S&P500) · 환율은 KRW=X · 코인은 BTC-USD</p>' +
     '</section>';
 }
 function setWeatherPlace(name, lat, lon){
