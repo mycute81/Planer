@@ -641,7 +641,21 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .mood-opt span{display:inline-block;font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;transition:.15s}
 .mood-opt input:checked + span{background:var(--accent-soft);border-color:#f6c3a6;color:var(--accent-deep)}
 .mood-opt input:focus-visible + span{box-shadow:0 0 0 3px rgba(239,107,59,.18)}
-.meal-actions{display:flex;gap:6px;align-items:center;margin-top:1px}
+.meal-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:1px}
+.meal-count{margin-left:auto;font-size:10.5px;font-weight:800;color:#2f7c60;background:#e7f4ee;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.meal-items{display:flex;flex-direction:column;gap:5px;margin:1px 0 2px;min-width:0}
+.mitem{display:flex;align-items:flex-start;gap:5px;border:1px solid var(--line-2);background:#fffdfa;border-radius:10px;padding:5px 5px 5px 9px;min-width:0}
+.mitem-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mitem-txt b{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.mitem-txt span{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.4}
+.mitem-txt span.mitem-nonut{color:#c2b7ab}
+.mitem-btns{display:flex;gap:1px;flex:0 0 auto}
+.mitem-btns .icon-btn{width:26px;height:26px;border-radius:7px;color:var(--muted)}
+.mitem-btns .icon-btn svg{width:14px;height:14px}
+.mitem-btns .icon-btn:hover{background:#f3eee8;color:var(--ink)}
+.mitem-btns .icon-btn.del:hover{background:#fdecea;color:#b8433a}
+.meal-add-label{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;margin-top:2px}
+.meal-add-label::after{content:'';flex:1 1 auto;height:1px;background:var(--line-2)}
 .meal-recent{padding:0;overflow:hidden}
 .mr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px 10px;border-bottom:1px solid var(--line-2)}
 .mr-head h2{font-size:13.5px;font-weight:800}
@@ -962,7 +976,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
   <input type="file" id="import-file" accept=".json,application/json" style="display:none">
   <!-- 식단 사진 AI: 카메라·갤러리 선택용 (안드로이드 앱에서는 MainActivity의 onShowFileChooser가 받아 줍니다) -->
   <input type="file" id="ai-photo-camera" class="ai-file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
-  <input type="file" id="ai-photo-gallery" class="ai-file" accept="image/*" tabindex="-1" aria-hidden="true">
+  <input type="file" id="ai-photo-gallery" class="ai-file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 </div>
 
 <script>
@@ -1224,26 +1238,55 @@ function normRoutineLogs(o){
   return out;
 }
 
+function normMealItem(it){
+  if(!it || typeof it !== 'object') return null;
+  var name = typeof it.name === 'string' ? it.name.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+  var kcal = Math.round(Math.min(numOr0(it.kcal), 6000));
+  var carb = round1(Math.min(numOr0(it.carb), 1500));
+  var protein = round1(Math.min(numOr0(it.protein), 1500));
+  var fat = round1(Math.min(numOr0(it.fat), 1500));
+  if(!name && !(kcal + carb + protein + fat)) return null;
+  return {
+    id: (typeof it.id === 'string' && it.id) ? it.id : uid(),
+    name: name, kcal: kcal, carb: carb, protein: protein, fat: fat,
+    note: typeof it.note === 'string' ? it.note.slice(0, 120) : '',
+    at: Number(it.at) || 0
+  };
+}
+
+/* 한 끼 기록 = items(음식 여러 개) + 메모·기분.
+   예전 기록(음식 1개)은 menu·영양 숫자를 항목 하나로 옮겨 읽습니다. */
 function normMeal(m){
   if(!m || typeof m !== 'object') return null;
   var date = isDateKey(m.date) ? String(m.date) : null;
   var slot = MEAL_SLOTS.indexOf(m.slot) >= 0 ? m.slot : null;
+  if(!date || !slot) return null;
   var menu = typeof m.menu === 'string' ? m.menu.trim() : '';
   var memo = typeof m.memo === 'string' ? m.memo.slice(0, 300) : '';
-  if(!date || !slot || (!menu && !memo)) return null;
-  return {
+  var items = [];
+  if(Array.isArray(m.items)){
+    for(var i=0;i<m.items.length;i++){
+      var it = normMealItem(m.items[i]);
+      if(it) items.push(it);
+    }
+  }
+  if(!items.length && (menu || m.kcal || m.carb || m.protein || m.fat)){
+    var one = normMealItem({ name:menu, kcal:m.kcal, carb:m.carb, protein:m.protein, fat:m.fat, note:m.note });
+    if(one){ one.at = Number(m.createdAt) || 0; items.push(one); }
+  }
+  var mood = MOOD_TAGS.indexOf(m.mood) >= 0 ? m.mood : '';
+  if(!items.length && !memo && !mood) return null;
+  var out = {
     id: (typeof m.id === 'string' && m.id) ? m.id : uid(),
     date: date,
     slot: slot,
-    menu: menu.slice(0, 120),
     memo: memo,
-    mood: MOOD_TAGS.indexOf(m.mood) >= 0 ? m.mood : '',
-    kcal: Math.min(numOr0(m.kcal), 20000),
-    carb: Math.min(numOr0(m.carb), 3000),
-    protein: Math.min(numOr0(m.protein), 3000),
-    fat: Math.min(numOr0(m.fat), 3000),
+    mood: mood,
+    items: items,
     createdAt: Number(m.createdAt) || 0
   };
+  mealDerive(out);
+  return out;
 }
 
 function defaultGoals(){
@@ -4186,6 +4229,16 @@ document.addEventListener('click', function(e){
     deleteMeal(mealDel.getAttribute('data-meal-del'));
     return;
   }
+  var itemEditBtn = closestOf(el, '[data-meal-item-edit]');
+  if(itemEditBtn){
+    openMealItemModal(itemEditBtn.getAttribute('data-meal-item-meal'), itemEditBtn.getAttribute('data-meal-item-edit'));
+    return;
+  }
+  var itemDelBtn = closestOf(el, '[data-meal-item-del]');
+  if(itemDelBtn){
+    deleteMealItem(itemDelBtn.getAttribute('data-meal-item-meal'), itemDelBtn.getAttribute('data-meal-item-del'));
+    return;
+  }
   var mealGo = closestOf(el, '[data-meal-goto]');
   if(mealGo){
     var goKey = mealGo.getAttribute('data-meal-goto');
@@ -4372,8 +4425,8 @@ document.addEventListener('input', function(e){
 
 document.addEventListener('change', function(e){
   if(e.target && (e.target.id === 'ai-photo-camera' || e.target.id === 'ai-photo-gallery')){
-    var picked = (e.target.files && e.target.files.length) ? e.target.files[0] : null;
-    if(picked) aiHandleFile(picked);
+    var pickedFiles = e.target.files;
+    if(pickedFiles && pickedFiles.length) aiHandleFiles(pickedFiles);
     return;
   }
   if(e.target && e.target.id === 'date-jump'){
@@ -4692,7 +4745,10 @@ function submitMarketForm(form){
   addWatch(sym, name);
 }
 
-/* ---------------- 식단 ---------------- */
+/* ---------------- 식단 ----------------
+   한 끼(아침·점심·저녁·간식)에는 사진·직접 입력으로 음식을 여러 개 쌓을 수 있어요.
+   meal.items[]가 실제 기록이고, menu·kcal·탄단지는 항목 합계로 자동 계산해
+   함께 남깁니다(영양 요약·표·예전 버전과의 동기화가 모두 같은 숫자를 보게). */
 function mealsOn(date){
   return state.meals.filter(function(m){ return m.date === date; }).sort(byCreated);
 }
@@ -4706,8 +4762,146 @@ function findMeal(id){
   for(var i=0;i<state.meals.length;i++){ if(state.meals[i].id === id) return state.meals[i]; }
   return null;
 }
+function mealItems(m){
+  return (m && Array.isArray(m.items)) ? m.items : [];
+}
 function mealNut(m){
+  var list = mealItems(m);
+  if(list.length){
+    var t = { kcal:0, carb:0, protein:0, fat:0 };
+    for(var i=0;i<list.length;i++){
+      for(var k in t){ if(t.hasOwnProperty(k)) t[k] += numOr0(list[i][k]); }
+    }
+    return t;
+  }
   return { kcal:numOr0(m && m.kcal), carb:numOr0(m && m.carb), protein:numOr0(m && m.protein), fat:numOr0(m && m.fat) };
+}
+/* 항목 합계를 meal.menu·kcal·탄단지에 다시 써 넣습니다 */
+function mealDerive(m){
+  if(!m) return;
+  var list = mealItems(m);
+  var t = mealNut(m);
+  var names = [];
+  for(var i=0;i<list.length;i++){
+    var n = String(list[i].name || '').trim();
+    if(n) names.push(n);
+  }
+  m.kcal = round1(Math.min(t.kcal, 20000));
+  m.carb = round1(Math.min(t.carb, 3000));
+  m.protein = round1(Math.min(t.protein, 3000));
+  m.fat = round1(Math.min(t.fat, 3000));
+  m.menu = names.join(' · ').slice(0, 120);
+}
+function mealLabel(m){
+  var names = [];
+  each(mealItems(m), function(it){ var n = String(it.name || '').trim(); if(n) names.push(n); });
+  if(names.length) return names.join(' · ');
+  return String((m && (m.menu || m.memo)) || '');
+}
+function mealItemCount(m){ return mealItems(m).length; }
+function newMealItem(data){
+  var d = data || {};
+  return {
+    id: uid(),
+    name: String(d.name === undefined || d.name === null ? '' : d.name).replace(/\s+/g, ' ').trim().slice(0, 120),
+    kcal: Math.round(Math.min(numOr0(d.kcal), 6000)),
+    carb: round1(Math.min(numOr0(d.carb), 1500)),
+    protein: round1(Math.min(numOr0(d.protein), 1500)),
+    fat: round1(Math.min(numOr0(d.fat), 1500)),
+    note: String(d.note || '').slice(0, 120),
+    at: Number(d.at) || Date.now()
+  };
+}
+function itemHasData(it){
+  if(!it) return false;
+  return !!String(it.name || '').trim() ||
+    (numOr0(it.kcal) + numOr0(it.carb) + numOr0(it.protein) + numOr0(it.fat)) > 0;
+}
+function findMealItem(m, itemId){
+  var list = mealItems(m);
+  for(var i=0;i<list.length;i++){ if(list[i].id === itemId) return list[i]; }
+  return null;
+}
+function ensureMeal(date, slot){
+  var m = mealOf(date, slot);
+  if(m){
+    if(!Array.isArray(m.items)) m.items = [];
+    return m;
+  }
+  m = { id:uid(), date:date, slot:slot, memo:'', mood:'', items:[], menu:'', kcal:0, carb:0, protein:0, fat:0, createdAt:Date.now() };
+  state.meals.push(m);
+  return m;
+}
+function addMealItem(date, slot, data){
+  if(!isDateKey(date) || MEAL_SLOTS.indexOf(slot) < 0) return null;
+  var it = newMealItem(data);
+  if(!itemHasData(it)) return null;
+  var m = ensureMeal(date, slot);
+  m.items.push(it);
+  mealDerive(m);
+  return { meal:m, item:it };
+}
+function updateMealItem(mealId, itemId, data){
+  var m = findMeal(mealId);
+  var it = m ? findMealItem(m, itemId) : null;
+  if(!it) return null;
+  var next = newMealItem(data);
+  if(!itemHasData(next)) return null;
+  it.name = next.name;
+  it.kcal = next.kcal; it.carb = next.carb; it.protein = next.protein; it.fat = next.fat;
+  mealDerive(m);
+  return { meal:m, item:it };
+}
+function removeMealItem(mealId, itemId){
+  var m = findMeal(mealId);
+  if(!m) return null;
+  var list = mealItems(m);
+  var rest = [];
+  for(var i=0;i<list.length;i++){ if(list[i].id !== itemId) rest.push(list[i]); }
+  if(rest.length === list.length) return null;
+  m.items = rest;
+  mealDerive(m);
+  var slot = m.slot;
+  var emptied = !rest.length && !String(m.memo || '').trim() && !m.mood;
+  if(emptied) state.meals = state.meals.filter(function(x){ return x.id !== m.id; });
+  return { meal:m, slot:slot, emptied:emptied };
+}
+/* undo용: 그 끼니 기록을 통째로 담아 두었다가 그대로 되돌립니다 */
+function mealSnapshot(m){
+  if(!m) return null;
+  return JSON.parse(JSON.stringify({
+    id:m.id, menu:m.menu, memo:m.memo, mood:m.mood,
+    kcal:m.kcal, carb:m.carb, protein:m.protein, fat:m.fat,
+    items: mealItems(m),
+    createdAt:m.createdAt
+  }));
+}
+/* snap이 없으면 그 끼니 기록을 지우고, 있으면 그 상태 그대로 되살립니다 */
+function restoreMealSnapshot(date, slot, snap){
+  var cur = mealOf(date, slot);
+  if(cur) state.meals = state.meals.filter(function(x){ return x.id !== cur.id; });
+  if(snap && typeof snap === 'object'){
+    /* 되살릴 때는 저장해 둔 항목을 그대로 씁니다(정규화로 항목이 사라지지 않게) */
+    var items = [];
+    if(Array.isArray(snap.items)){
+      for(var i=0;i<snap.items.length;i++){
+        var it = normMealItem(snap.items[i]);
+        if(it) items.push(it);
+      }
+    }
+    var out = {
+      id: (typeof snap.id === 'string' && snap.id) ? snap.id : uid(),
+      date: date, slot: slot,
+      memo: typeof snap.memo === 'string' ? snap.memo.slice(0, 300) : '',
+      mood: MOOD_TAGS.indexOf(snap.mood) >= 0 ? snap.mood : '',
+      items: items,
+      createdAt: Number(snap.createdAt) || Date.now()
+    };
+    mealDerive(out);
+    state.meals.push(out);
+  }
+  saveData();
+  render();
 }
 function dayNut(date){
   var tot = { kcal:0, carb:0, protein:0, fat:0 };
@@ -4741,9 +4935,30 @@ function goalNoteText(macroKcal, kcal){
   return '탄단지 열량 합계 ' + fmtKcal(macroKcal) + ' kcal' +
     (kcal > 0 ? ' · 칼로리 목표의 ' + Math.round(macroKcal / kcal * 100) + '%' : '');
 }
+function mealItemHTML(it, mealId){
+  var nut = [];
+  if(numOr0(it.kcal) > 0) nut.push(fmtKcal(it.kcal) + 'kcal');
+  if(numOr0(it.carb) > 0) nut.push('탄 ' + fmtQty(it.carb, 1) + 'g');
+  if(numOr0(it.protein) > 0) nut.push('단 ' + fmtQty(it.protein, 1) + 'g');
+  if(numOr0(it.fat) > 0) nut.push('지 ' + fmtQty(it.fat, 1) + 'g');
+  var name = it.name || '이름 없는 음식';
+  return '<div class="mitem" data-meal-item="' + esc(it.id) + '">' +
+    '<div class="mitem-txt">' +
+      '<b>' + esc(name) + '</b>' +
+      (nut.length
+        ? '<span>' + esc(nut.join(' · ')) + '</span>'
+        : '<span class="mitem-nonut">영양 숫자 없음</span>') +
+    '</div>' +
+    '<div class="mitem-btns">' +
+      '<button type="button" class="icon-btn" data-meal-item-edit="' + esc(it.id) + '" data-meal-item-meal="' + esc(mealId) + '" aria-label="' + esc(name) + ' 수정" title="수정">' + icon('pencil') + '</button>' +
+      '<button type="button" class="icon-btn del" data-meal-item-del="' + esc(it.id) + '" data-meal-item-meal="' + esc(mealId) + '" aria-label="' + esc(name) + ' 삭제" title="삭제">' + icon('x') + '</button>' +
+    '</div>' +
+  '</div>';
+}
 function mealSlotHTML(slot, date){
   var m = mealOf(date, slot);
-  var n = mealNut(m);
+  var items = mealItems(m);
+  var total = mealNut(m);
   var moods = MOOD_TAGS.map(function(tag){
     return '<label class="mood-opt"><input type="radio" name="mood" value="' + tag + '"' + (m && m.mood === tag ? ' checked' : '') + '><span>' + tag + '</span></label>';
   }).join('');
@@ -4751,24 +4966,33 @@ function mealSlotHTML(slot, date){
     var tip = fmtKcal(p.kcal) + 'kcal · 탄' + fmtQty(p.carb,1) + ' 단' + fmtQty(p.protein,1) + ' 지' + fmtQty(p.fat,1);
     return '<button type="button" class="mq-chip" data-meal-preset="' + i + '" title="' + esc(tip) + '">' + esc(p.menu) + '</button>';
   }).join('');
-  return '<form class="card meal-card' + (m ? ' has' : '') + '" data-meal-slot="' + slot + '" autocomplete="off">' +
-    '<div class="meal-head"><span class="meal-emoji" aria-hidden="true">' + MEAL_EMOJI[slot] + '</span><b>' + slot + '</b>' +
-      (m ? '<span class="meal-saved">기록됨</span>' : '') + '</div>' +
-    '<input class="input" name="menu" maxlength="120" placeholder="' + slot + ' 메뉴 (예: 현미밥 · 된장국)" value="' + esc(m ? m.menu : '') + '">' +
+  var badge = '';
+  if(items.length){
+    badge = '<span class="meal-count">' + (items.length > 1 ? items.length + '개 · ' : '') +
+      (total.kcal > 0 ? '합계 ' + fmtKcal(total.kcal) + 'kcal' : '기록됨') + '</span>';
+  }
+  var listHTML = items.length
+    ? '<div class="meal-items">' + items.map(function(it){ return mealItemHTML(it, m.id); }).join('') + '</div>'
+    : '';
+  return '<form class="card meal-card' + (items.length ? ' has' : '') + '" data-meal-slot="' + slot + '" autocomplete="off">' +
+    '<div class="meal-head"><span class="meal-emoji" aria-hidden="true">' + MEAL_EMOJI[slot] + '</span><b>' + slot + '</b>' + badge + '</div>' +
+    listHTML +
+    '<div class="meal-add-label">' + (items.length ? '＋ 음식 추가' : '먹은 음식 적기') + '</div>' +
+    '<input class="input" name="menu" maxlength="120" placeholder="' + slot + ' 메뉴 (예: 현미밥 · 된장국)" value="">' +
     '<div class="meal-nut">' +
-      nutField('kcal', '칼로리', n.kcal, 0, 'kcal') +
-      nutField('carb', '탄수화물', n.carb, 1, 'g') +
-      nutField('protein', '단백질', n.protein, 1, 'g') +
-      nutField('fat', '지방', n.fat, 1, 'g') +
+      nutField('kcal', '칼로리', 0, 0, 'kcal') +
+      nutField('carb', '탄수화물', 0, 1, 'g') +
+      nutField('protein', '단백질', 0, 1, 'g') +
+      nutField('fat', '지방', 0, 1, 'g') +
     '</div>' +
     '<div class="meal-quick" aria-label="자주 먹는 음식 빠른 채우기">' + chips +
       '<button type="button" class="mq-chip clr" data-meal-clear="1">숫자 비우기</button></div>' +
     '<input class="input meal-memo" name="memo" maxlength="200" placeholder="메모 (물 2잔, 선택)" value="' + esc(m ? m.memo : '') + '">' +
     '<div class="meal-moods">' + moods + '</div>' +
     '<div class="meal-actions">' +
-      '<button type="submit" class="btn primary sm">' + (m ? '수정 저장' : '기록') + '</button>' +
-      '<button type="button" class="btn ghost sm ai-mini" data-meal-photo="' + slot + '" title="' + slot + ' 사진으로 AI 자동 기록">📷 사진으로 기록</button>' +
-      (m ? '<button type="button" class="btn ghost sm" data-meal-del="' + esc(m.id) + '">삭제</button>' : '') +
+      '<button type="submit" class="btn primary sm">' + (items.length ? '＋ 추가' : '기록') + '</button>' +
+      '<button type="button" class="btn ghost sm ai-mini" data-meal-photo="' + slot + '" title="' + slot + ' 사진으로 AI 자동 기록 (여러 장 가능)">📷 사진으로 추가</button>' +
+      (items.length ? '<button type="button" class="btn ghost sm" data-meal-del="' + esc(m.id) + '">전체 삭제</button>' : '') +
     '</div>' +
   '</form>';
 }
@@ -4868,7 +5092,7 @@ function weekNutHTML(date){
     var items = mealsOn(dk);
     var dd = fromKey(dk);
     var line = items.length
-      ? items.map(function(m){ return '<span class="mr-item"><i>' + MEAL_EMOJI[m.slot] + '</i>' + esc(m.slot) + ' · ' + esc(m.menu || m.memo) + '</span>'; }).join('')
+      ? items.map(function(m){ return '<span class="mr-item"><i>' + MEAL_EMOJI[m.slot] + '</i>' + esc(m.slot) + ' · ' + esc(mealLabel(m)) + '</span>'; }).join('')
       : '<span class="mr-none">기록 없음</span>';
     return '<div class="mr-row' + (dk === todayKey() ? ' today' : '') + '">' +
       '<div class="mr-date"><b>' + (dd.getMonth()+1) + '/' + dd.getDate() + '</b><span>' + WD[dd.getDay()] + '</span></div>' +
@@ -4991,29 +5215,39 @@ function submitMealForm(form){
   var moodEl = form.querySelector('input[name="mood"]:checked');
   var mood = moodEl ? moodEl.value : '';
   var nut = {
-    kcal: readNutField(form, 'kcal', 20000),
-    carb: readNutField(form, 'carb', 3000),
-    protein: readNutField(form, 'protein', 3000),
-    fat: readNutField(form, 'fat', 3000)
+    kcal: readNutField(form, 'kcal', 6000),
+    carb: readNutField(form, 'carb', 1500),
+    protein: readNutField(form, 'protein', 1500),
+    fat: readNutField(form, 'fat', 1500)
   };
   var m = mealOf(date, slot);
-  if(!menu && !memo){
-    if(m){ deleteMeal(m.id); return; }
-    showToast('메뉴를 적거나 빠른 채우기를 눌러 주세요');
+  var hasNut = (nut.kcal + nut.carb + nut.protein + nut.fat) > 0;
+
+  /* 음식 없이 메모·기분만 고진 경우에는 그 두 가지만 저장해요 */
+  if(!menu && !hasNut){
+    if(m && (String(m.memo || '') !== memo || String(m.mood || '') !== mood)){
+      m.memo = memo.slice(0, 300);
+      m.mood = mood;
+      saveData();
+      render();
+      showToast(slot + ' 메모를 저장했어요');
+      return;
+    }
+    showToast('먹은 음식을 적거나 사진으로 추가해 주세요');
     return;
   }
-  if(m){
-    m.menu = menu.slice(0, 120); m.memo = memo.slice(0, 300); m.mood = mood;
-    m.kcal = nut.kcal; m.carb = nut.carb; m.protein = nut.protein; m.fat = nut.fat;
-  } else {
-    state.meals.push({
-      id:uid(), date:date, slot:slot, menu:menu.slice(0, 120), memo:memo.slice(0, 300), mood:mood,
-      kcal:nut.kcal, carb:nut.carb, protein:nut.protein, fat:nut.fat, createdAt:Date.now()
-    });
+  if(!menu) menu = '직접 입력';
+  var added = addMealItem(date, slot, { name:menu, kcal:nut.kcal, carb:nut.carb, protein:nut.protein, fat:nut.fat });
+  if(!added){ showToast('음식 이름을 적어 주세요'); return; }
+  if(memo || mood){
+    added.meal.memo = memo.slice(0, 300);
+    added.meal.mood = mood;
   }
   saveData();
   render();
-  showToast(slot + ' 식단을 ' + (m ? '수정했어요' : '기록했어요') + (nut.kcal > 0 ? ' · ' + fmtKcal(nut.kcal) + 'kcal' : ''));
+  var tot = mealNut(added.meal);
+  showToast(slot + '에 ' + esc(added.item.name) + ' 추가했어요' +
+    (tot.kcal > 0 ? ' · ' + slot + ' 합계 ' + fmtKcal(tot.kcal) + 'kcal' : ''));
 }
 function submitGoalForm(form){
   var g = {};
@@ -5065,9 +5299,11 @@ function resetGoalForm(){
 function deleteMeal(id){
   var m = findMeal(id);
   if(!m) return;
+  var count = mealItemCount(m);
   confirmDialog({
     title:'기록을 삭제할까요?',
-    message:fullLabel(m.date) + ' ' + m.slot + ' · <b>' + esc(m.menu || m.memo) + '</b> 기록을 지웁니다.',
+    message:fullLabel(m.date) + ' ' + m.slot + ' 기록 <b>' + esc(mealLabel(m) || '메모') + '</b>' +
+      (count > 1 ? ' 외 ' + (count - 1) + '개' : '') + '를 모두 지웁니다.',
     confirmText:'삭제',
     danger:true
   }).then(function(ok){
@@ -5076,6 +5312,74 @@ function deleteMeal(id){
     saveData();
     render();
     showToast('식단 기록을 삭제했어요');
+  });
+}
+
+/* 음식 하나만 삭제 (방금 지운 것은 실행 취소로 되돌릴 수 있어요) */
+function deleteMealItem(mealId, itemId){
+  var m = findMeal(mealId);
+  var it = m ? findMealItem(m, itemId) : null;
+  if(!it) return;
+  var label = it.name || '음식';
+  var date = m.date, slot = m.slot;
+  var snap = mealSnapshot(m);
+  var r = removeMealItem(mealId, itemId);
+  if(!r){ showToast('삭제하지 못했어요 · 다시 시도해 주세요'); return; }
+  saveData();
+  render();
+  showToast(esc(label) + ' 삭제했어요' + (r.emptied ? '' : ' · ' + slot + ' 나머지 ' + mealItemCount(findMeal(r.meal.id)) + '개'), '실행 취소', function(){
+    restoreMealSnapshot(date, slot, snap);
+    showToast('삭제한 음식을 되돌렸어요');
+  });
+}
+
+/* 음식 하나 수정 */
+function openMealItemModal(mealId, itemId){
+  var m = findMeal(mealId);
+  var it = m ? findMealItem(m, itemId) : null;
+  if(!it) return;
+  modalOnClose = null;
+  showModal({
+    title: '🍽️ 음식 수정',
+    subtitle: fullLabelWD(m.date) + ' · ' + m.slot,
+    body: '<label class="field"><span>음식명</span>' +
+        '<input class="input" id="mitem-name" maxlength="120" value="' + esc(it.name) + '"></label>' +
+      '<div class="meal-nut" style="margin-top:9px">' +
+        aiNutField('mitem-kcal', '칼로리', it.kcal, 0, 'kcal') +
+        aiNutField('mitem-carb', '탄수화물', it.carb, 1, 'g') +
+        aiNutField('mitem-protein', '단백질', it.protein, 1, 'g') +
+        aiNutField('mitem-fat', '지방', it.fat, 1, 'g') +
+      '</div>' +
+      '<div class="ai-priv" style="margin-top:8px">이 음식만 고칩니다 · 끼니 합계와 영양 요약은 자동으로 다시 계산돼요.</div>',
+    footer: '<button type="button" class="btn ghost danger-text" id="mitem-del">이 음식 삭제</button>' +
+      '<button type="button" class="btn ghost" data-close>취소</button>' +
+      '<button type="button" class="btn primary" id="mitem-save">저장</button>'
+  });
+  var saveBtn = document.getElementById('mitem-save');
+  if(saveBtn) saveBtn.addEventListener('click', function(){
+    var nameEl = document.getElementById('mitem-name');
+    var out = {
+      name: String(nameEl ? nameEl.value : '').trim(),
+      kcal: aiReadNum('mitem-kcal'),
+      carb: aiReadNum('mitem-carb'),
+      protein: aiReadNum('mitem-protein'),
+      fat: aiReadNum('mitem-fat')
+    };
+    if(!out.name && !(out.kcal + out.carb + out.protein + out.fat)){
+      showToast('음식명이나 숫자를 넣어 주세요');
+      return;
+    }
+    var r = updateMealItem(mealId, itemId, out);
+    if(!r){ showToast('수정하지 못했어요 · 다시 시도해 주세요'); return; }
+    closeModal();
+    saveData();
+    render();
+    showToast(esc(r.item.name || '음식') + ' 수정했어요');
+  });
+  var delBtn = document.getElementById('mitem-del');
+  if(delBtn) delBtn.addEventListener('click', function(){
+    closeModal();
+    deleteMealItem(mealId, itemId);
   });
 }
 
@@ -5105,7 +5409,11 @@ var ai = {
   pending: null,
   pickSlot: '',
   job: null,
-  abort: null
+  abort: null,
+  queue: [],      /* 한 번에 여러 장을 골랐을 때 차례로 분석할 사진들 */
+  total: 0,       /* 이번에 고른 사진 장수 */
+  done: 0,        /* 이번에 기록을 마친 장수 */
+  recording: false
 };
 
 function aiErr(kind, status){
@@ -5475,12 +5783,12 @@ function aiCardHTML(){
       '<span class="ai-logo" aria-hidden="true">📷</span>' +
       '<div>' +
         '<b>사진으로 자동 기록</b>' +
-        '<p>음식 사진을 올리면 AI가 음식명과 칼로리·탄단지를 계산해 그 끼니에 바로 넣어요.</p>' +
+        '<p>음식 사진을 올리면 AI가 음식명과 칼로리·탄단지를 계산해 그 끼니에 하나씩 쌓아요. 여러 장을 한 번에 골라도 차례로 기록돼요.</p>' +
       '</div>' +
     '</div>' +
     '<div class="ai-btns">' +
       '<button type="button" class="btn primary sm" data-ai-pick="camera">📷 사진 찍기</button>' +
-      '<button type="button" class="btn ghost sm" data-ai-pick="gallery">🖼️ 갤러리에서 고르기</button>' +
+      '<button type="button" class="btn ghost sm" data-ai-pick="gallery">🖼️ 갤러리에서 고르기 (여러 장)</button>' +
       '<button type="button" class="btn ghost sm" data-ai-settings="1">🔑 AI 연결 설정</button>' +
     '</div>' +
     '<div class="ai-state">' + aiKeyStateHTML() + '</div>' +
@@ -5500,7 +5808,7 @@ function aiOpenPicker(kind, slot){
 function aiPickForSlot(slot){
   chooseDialog({
     title: slot + ' 사진으로 기록',
-    message: '지금 찍은 사진이나 갤러리 사진으로 <b>' + esc(slot) + '</b> 식단을 자동 기록해요.',
+    message: '지금 찍은 사진이나 갤러리 사진으로 <b>' + esc(slot) + '</b>에 음식을 추가해요.<br>갤러리에서 <b>여러 장을 한 번에</b> 골라도 차례로 기록돼요.',
     a: { label:'📷 사진 찍기', value:'camera' },
     b: { label:'🖼️ 갤러리', value:'gallery' }
   }).then(function(choice){
@@ -5508,15 +5816,63 @@ function aiPickForSlot(slot){
   });
 }
 
+function aiIsImageFile(file){
+  if(!file) return false;
+  var type = String(file.type || '');
+  if(type && type.indexOf('image/') !== 0) return false;
+  if(file.size && file.size > AI_MAX_BYTES) return false;
+  return true;
+}
+
+/* 사진 한 장 */
 function aiHandleFile(file){
   if(!file) return;
-  var type = String(file.type || '');
-  if(type && type.indexOf('image/') !== 0){ showToast('사진 파일만 쓸 수 있어요'); return; }
-  if(file.size && file.size > AI_MAX_BYTES){ showToast('사진이 너무 커요 · 20MB 이하 사진으로 다시 시도해 주세요'); return; }
-  ai.pending = { file: file, slot: ai.pickSlot || '' };
+  aiHandleFiles([file]);
+}
+
+/* 사진 여러 장: 첫 장은 바로 분석하고 나머지는 줄을 세워 차례로 같은 끼니에 추가해요 */
+function aiHandleFiles(files){
+  var list = [], skipped = 0;
+  if(files){
+    for(var i=0;i<files.length;i++){
+      var f = files[i];
+      if(!f) continue;
+      if(aiIsImageFile(f)) list.push(f);
+      else skipped++;
+    }
+  }
+  if(!list.length){
+    showToast(skipped ? '사진 파일만 쓸 수 있어요 · 20MB 이하 사진으로 다시 시도해 주세요' : '사진을 읽지 못했어요 · 다시 시도해 주세요');
+    return;
+  }
+  var slot = ai.pickSlot || '';
   ai.pickSlot = '';
+  var items = [];
+  for(var k=0;k<list.length;k++) items.push({ file:list[k], slot:slot, total:list.length, index:k });
+  if(skipped) showToast('사진 ' + skipped + '장은 쓸 수 없어 건너뛰었어요');
+  /* 앞 사진을 아직 분석하는 중이면 그게 끝난 뒤에 이어서 기록해요 */
+  if(ai.busy){
+    ai.queue = (ai.queue || []).concat(items);
+    showToast('앞의 사진 분석이 끝나면 이어서 기록할게요');
+    return;
+  }
+  ai.total = list.length;
+  ai.done = 0;
+  ai.pending = items[0];
+  ai.queue = items.slice(1);
   if(!aiReady()){ openAiSettingsModal({ needKey:true }); return; }
   aiStartAnalysis();
+}
+
+/* 줄을 선 다음 사진을 꺼내 분석을 이어요 */
+function aiQueueNext(){
+  var queue = ai.queue || [];
+  var next = queue.length ? queue.shift() : null;
+  if(!next){ ai.queue = []; ai.total = 0; ai.done = 0; return false; }
+  ai.pending = next;
+  if(ai.busy) return true;
+  aiStartAnalysis();
+  return true;
 }
 
 /* 진행이 끝났거나 취소됐을 때 '분석 중' 상태(ai.busy)를 확실히 풀어요.
@@ -5550,18 +5906,24 @@ function aiShowProcessing(thumb){
     aiCancelJob(job);
     ai.pending = null;
   };
+  var sub = '보통 3~8초 걸려요 · 잠시만 기다려 주세요';
+  if(ai.total > 1) sub = '사진 ' + Math.min(ai.done + 1, ai.total) + ' / ' + ai.total + '장 · 보통 3~8초 걸려요';
   showModal({
     title: '🍽️ 사진 분석 중',
-    subtitle: '보통 3~8초 걸려요 · 잠시만 기다려 주세요',
+    subtitle: sub,
     body: '<div id="ai-thumb-box">' +
         (thumb ? '<img class="ai-thumb" alt="분석 중인 음식 사진" src="' + thumb + '">' : '') +
       '</div>' +
       '<div class="ai-wait"><span class="ai-spin"></span><span>음식과 양을 살펴보고 있어요…</span></div>' +
+      (ai.total > 1 ? '<div class="ai-priv" style="margin-bottom:6px">고른 사진 ' + ai.total + '장을 차례로 분석해 같은 끼니에 하나씩 추가해요.</div>' : '') +
       '<div class="ai-priv">사진은 분석 요청에만 쓰이고 플래너에는 저장되지 않아요.</div>',
     footer: '<button type="button" class="btn ghost" id="ai-cancel">취소</button>'
   });
   var c = document.getElementById('ai-cancel');
   if(c) c.addEventListener('click', function(){
+    ai.queue = [];
+    ai.total = 0;
+    ai.done = 0;
     aiCancelJob(job);
     ai.pending = null;
     closeModal();
@@ -5572,6 +5934,9 @@ function aiShowProcessing(thumb){
 function aiStartAnalysis(){
   var p = ai.pending;
   if(!p){ return; }
+  /* 줄에서 꺼낸 사진이면 그 묶음의 진행 상황(몇 장 중 몇 번째)을 그대로 보여 줍니다 */
+  if(p.total){ ai.total = p.total; }
+  if(typeof p.index === 'number'){ ai.done = p.index; }
   if(!aiReady()){ openAiSettingsModal({ needKey:true }); return; }
   /* 앱이 잠깐 멈추거나 창이 닫히는 등으로 '분석 중'이 오래 남아 있으면 고착으로 보고 풀어요 */
   if(ai.busy && (!ai.busySince || (Date.now() - ai.busySince) > AI_BUSY_STALE_MS)){
@@ -5616,6 +5981,7 @@ function aiStartAnalysis(){
     if(!res.mealName){
       closeModal();
       showToast(aiErrorText(aiErr('nonfood')));
+      aiQueueNext();
       return;
     }
     var meta = { date: state.ui.mealDate, slot: p.slot || aiSlotByTime(new Date()), thumb: p.thumb || '' };
@@ -5630,6 +5996,7 @@ function aiStartAnalysis(){
     var k = err && err.kind;
     if(k === 'key') showToast(aiErrorText(err), 'AI 설정', function(){ openAiSettingsModal(); });
     else showToast(aiErrorText(err));
+    aiQueueNext();
   });
 }
 
@@ -5645,7 +6012,7 @@ function aiReadNum(id){
 }
 
 function openAiReviewModal(res, meta){
-  modalOnClose = null;
+  modalOnClose = function(){ if(!ai.recording) ai.queue = []; };
   var m = meta || {};
   var date = isDateKey(m.date) ? m.date : state.ui.mealDate;
   var slot = MEAL_SLOTS.indexOf(m.slot) >= 0 ? m.slot : aiSlotByTime(new Date());
@@ -5668,7 +6035,7 @@ function openAiReviewModal(res, meta){
       aiNutField('ai-protein', '단백질', res.protein, 1, 'g') +
       aiNutField('ai-fat', '지방', res.fat, 1, 'g') +
     '</div>' +
-    '<div class="ai-priv" style="margin-top:8px">위 숫자만 기록되고 사진은 저장하지 않아요. 같은 끼니에 이미 기록이 있으면 더해져요.</div>';
+    '<div class="ai-priv" style="margin-top:8px">위 숫자만 기록되고 사진은 저장하지 않아요. 같은 끼니에 이미 음식이 있으면 <b>새 음식으로 추가</b>돼요.</div>';
   showModal({
     title: '🍽️ 사진 분석 결과',
     subtitle: fullLabelWD(date) + ' · ' + slot,
@@ -5691,8 +6058,8 @@ function openAiReviewModal(res, meta){
       fat: Math.min(1500, aiReadNum('ai-fat')),
       note: res.note || ''
     };
-    closeModal();
     if(!out.mealName && !out.kcal && !out.carb && !out.protein && !out.fat){
+      closeModal();
       showToast('기록할 내용이 없어요 · 음식명이나 숫자를 넣어 주세요');
       return;
     }
@@ -5700,62 +6067,46 @@ function openAiReviewModal(res, meta){
   });
 }
 
-/* 사진 분석 결과를 해당 날짜·끼니에 누적 저장 */
+/* 사진 분석 결과를 해당 날짜·끼니에 음식 하나로 추가 (여러 장이면 계속 쌓임) */
 function aiApplyToMeal(date, slot, res){
   if(!isDateKey(date) || MEAL_SLOTS.indexOf(slot) < 0 || !res) return null;
   var prev = mealOf(date, slot);
-  var before = prev ? {
-    menu: prev.menu, memo: prev.memo, mood: prev.mood,
-    kcal: prev.kcal, carb: prev.carb, protein: prev.protein, fat: prev.fat
-  } : null;
-  var name = String(res.mealName || '').replace(/\s+/g, ' ').trim().slice(0, 120);
-  var newId = null;
-  if(prev){
-    var cur = String(prev.menu || '').trim();
-    if(name && cur.indexOf(name) < 0){ prev.menu = ((cur ? cur + ' · ' : '') + name).slice(0, 120); }
-    prev.kcal = round1(numOr0(prev.kcal) + numOr0(res.kcal));
-    prev.carb = round1(numOr0(prev.carb) + numOr0(res.carb));
-    prev.protein = round1(numOr0(prev.protein) + numOr0(res.protein));
-    prev.fat = round1(numOr0(prev.fat) + numOr0(res.fat));
-  } else {
-    newId = uid();
-    state.meals.push({
-      id: newId, date: date, slot: slot, menu: name, memo: '', mood: '',
-      kcal: round1(numOr0(res.kcal)), carb: round1(numOr0(res.carb)),
-      protein: round1(numOr0(res.protein)), fat: round1(numOr0(res.fat)),
-      createdAt: Date.now()
-    });
-  }
+  var snapshot = prev ? mealSnapshot(prev) : null;
+  var added = addMealItem(date, slot, {
+    name: res.mealName, kcal: res.kcal, carb: res.carb, protein: res.protein, fat: res.fat, note: res.note
+  });
+  if(!added) return null;
   state.ui.mealDate = date;
   saveData();
   render();
-  return { date: date, slot: slot, before: before, newId: newId };
+  return { date: date, slot: slot, snapshot: snapshot, mealId: added.meal.id, itemId: added.item.id, wasNew: !prev };
 }
 
+/* 방금 추가한 음식 하나를 되돌립니다 (그 전 상태로 복원) */
 function aiUndo(u){
   if(!u) return;
-  if(u.before){
-    var m = mealOf(u.date, u.slot);
-    if(m){
-      m.menu = u.before.menu; m.memo = u.before.memo; m.mood = u.before.mood;
-      m.kcal = u.before.kcal; m.carb = u.before.carb; m.protein = u.before.protein; m.fat = u.before.fat;
-    }
-  } else {
-    state.meals = state.meals.filter(function(x){ return x.id !== u.newId; });
-  }
-  saveData();
-  render();
-  showToast('방금 기록을 되돌렸어요');
+  restoreMealSnapshot(u.date, u.slot, u.snapshot);
+  showToast('방금 추가한 음식을 되돌렸어요');
 }
 
 function aiRecordNow(date, slot, res){
+  ai.recording = true;
   closeModal();
   var undo = aiApplyToMeal(date, slot, res);
-  if(!undo){ showToast('기록할 날짜나 끼니를 확인해 주세요'); return; }
+  ai.recording = false;
+  if(!undo){
+    showToast('기록할 날짜나 끼니를 확인해 주세요');
+    aiQueueNext();
+    return;
+  }
+  ai.done = Math.min((ai.done || 0) + 1, ai.total > 0 ? ai.total : 1);
   var name = res.mealName || '사진 기록';
   var extra = numOr0(res.kcal) > 0 ? ' · ' + fmtKcal(numOr0(res.kcal)) + 'kcal' : '';
-  showToast(slot + '에 ' + esc(name) + extra + ' 기록했어요', '실행 취소', function(){ aiUndo(undo); });
+  var msg = slot + '에 ' + esc(name) + extra + ' 추가';
+  if(ai.total > 1) msg += ' (' + ai.done + '/' + ai.total + '장)';
+  showToast(msg, '실행 취소', function(){ aiUndo(undo); });
   aiSyncAfterSave();
+  aiQueueNext();
 }
 
 function aiSyncAfterSave(){
@@ -6662,6 +7013,17 @@ window.__planner = {
   submitMarketForm: submitMarketForm,
   mealOf: mealOf,
   mealsOn: mealsOn,
+  mealItems: mealItems,
+  mealNut: mealNut,
+  mealDerive: mealDerive,
+  mealLabel: mealLabel,
+  addMealItem: addMealItem,
+  updateMealItem: updateMealItem,
+  removeMealItem: removeMealItem,
+  deleteMealItem: deleteMealItem,
+  openMealItemModal: openMealItemModal,
+  ensureMeal: ensureMeal,
+  restoreMealSnapshot: restoreMealSnapshot,
   addWatch: addWatch,
   removeWatch: removeWatch,
   setWeatherPlace: setWeatherPlace,
@@ -6740,6 +7102,8 @@ window.__planner = {
   aiUndo: aiUndo,
   aiRecordNow: aiRecordNow,
   aiHandleFile: aiHandleFile,
+  aiHandleFiles: aiHandleFiles,
+  aiQueueNext: aiQueueNext,
   aiOpenPicker: aiOpenPicker,
   aiStartAnalysis: aiStartAnalysis,
   aiSyncBlock: aiSyncBlock,

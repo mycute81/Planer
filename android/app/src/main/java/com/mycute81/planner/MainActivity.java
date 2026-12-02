@@ -206,6 +206,16 @@ public class MainActivity extends Activity {
             Intent content = new Intent(Intent.ACTION_GET_CONTENT);
             content.addCategory(Intent.CATEGORY_OPENABLE);
             content.setType("image/*");
+            /* 여러 장을 한 번에 고를 수 있는 요청이면 갤러리에서 다중 선택을 열어 준다
+               (고른 사진들은 onActivityResult의 getClipData로 모두 돌려준다) */
+            boolean multiple = false;
+            try {
+                multiple = (params != null
+                        && params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
+            } catch (Exception e) {
+                multiple = false;
+            }
+            if (multiple) content.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             try {
                 startActivityForResult(Intent.createChooser(content, "음식 사진"), REQ_FILE_CHOOSER);
             } catch (ActivityNotFoundException e) {
