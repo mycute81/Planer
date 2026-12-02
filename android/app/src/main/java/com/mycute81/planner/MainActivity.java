@@ -187,7 +187,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String saveBackup(String filename, String content) {
             String name = safeFileName(filename);
-            String shown = "Download/MyPlanner/" + name;
+            String shown = "다운로드 폴더 › MyPlanner › " + name;
             try {
                 String text = (content == null) ? "{}" : content;
                 if (Build.VERSION.SDK_INT >= 29) {
