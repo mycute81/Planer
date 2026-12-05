@@ -6369,9 +6369,15 @@ function recalcWorkoutForm(form, force){
   var text = String(nameEl.value || '').trim();
   if(!text) return;
   var wo = workoutBestMatch(text);
-  if(!wo) return;
-  var minutes = numOr0(minEl ? minEl.value : 0) || workoutMinutesFromText(text, wo);
-  if(minEl && !numOr0(minEl.value) && minutes) minEl.value = String(minutes);
+  var minText = workoutMinutesFromText(text, wo);
+  /* 이름에 적힌 시간("20분")을 우선으로 칸을 맞춥니다 */
+  if(minEl && minText > 0) minEl.value = String(minText);
+  if(!wo){
+    /* DB에 없는 운동이면 앞 운동 숫자가 남지 않게 비워 둡니다 (직접 넣은 값은 보존) */
+    if(kcalEl.getAttribute('data-manual') !== '1') kcalEl.value = '';
+    return;
+  }
+  var minutes = minText || numOr0(minEl ? minEl.value : 0);
   if(minutes <= 0) return;
   if(force || kcalEl.getAttribute('data-manual') !== '1' || !numOr0(kcalEl.value)){
     kcalEl.value = String(workoutKcal(wo.met, minutes));
@@ -6437,7 +6443,7 @@ function submitWorkoutForm(form){
     return;
   }
   var wo = workoutBestMatch(name);
-  var minutes = numOr0(minEl ? minEl.value : 0) || workoutMinutesFromText(name, wo) || 30;
+  var minutes = workoutMinutesFromText(name, wo) || numOr0(minEl ? minEl.value : 0) || 30;
   var kcal = numOr0(kcalEl ? kcalEl.value : 0);
   if(!kcal && wo) kcal = workoutKcal(wo.met, minutes);
   var w = addWorkout(date, { name:name, minutes:minutes, kcal:kcal, met:wo ? wo.met : 0, memo: memoEl ? memoEl.value : '' });
@@ -6499,7 +6505,7 @@ function aiWorkoutCalcForm(form){
     var minEl = form.elements.namedItem('wmin');
     var kcalEl = form.elements.namedItem('wkcal');
     if(minEl) minEl.value = String(res.minutes || 30);
-    if(kcalEl){ kcalEl.value = String(res.kcal); kcalEl.setAttribute('data-manual', '1'); }
+    if(kcalEl){ kcalEl.value = String(res.kcal); kcalEl.removeAttribute('data-manual'); }
     showToast('✨ ' + esc(res.name) + ' ' + fmtKcal(res.kcal) + 'kcal로 계산했어요 · ＋운동 추가를 누르세요');
   }).catch(function(err){
     aiWorkout.busy = false;
