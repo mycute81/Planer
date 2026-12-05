@@ -922,6 +922,67 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
   .rt-pill{font-size:11.5px;padding:5px 6px}
   .wx-chips{flex:1 1 100%}
 }
+/* 운동 기록 · 순 칼로리 */
+.net-card{padding:12px 14px;margin-bottom:14px}
+.net-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.net-cell{border:1px solid var(--line-2);background:#fffdfa;border-radius:11px;padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.net-cell span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+.net-cell b{font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.net-cell b small{font-size:10.5px;font-weight:750;color:var(--muted);margin-left:2px}
+.net-cell.burn b{color:#c2543f}
+.net-cell.sum{background:#fff6ef;border-color:#f3d3bd}
+.net-cell.sum b{color:var(--accent-deep)}
+.net-cell .nb{margin-top:3px;align-self:flex-start}
+.net-foot{margin-top:8px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.mitem-calc{font-size:10.5px;font-weight:800;color:#b4551f;background:#fdefe4;border:1px solid #f6cfae;border-radius:8px;padding:0 6px;height:26px;white-space:nowrap;cursor:pointer}
+.mitem-calc:hover{background:#fbe3d1}
+
+.workout-card{padding:13px 14px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.wk-head{display:flex;align-items:center;gap:8px}
+.wk-head h2{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.wk-head .nb{margin-left:auto}
+.wk-list{margin:0}
+.wk-empty{font-size:11.5px;font-weight:650;color:#bdb2a6;padding:6px 2px}
+.witem{display:flex;align-items:flex-start;gap:5px;border:1px solid var(--line-2);background:#fffdfa;border-radius:10px;padding:5px 5px 5px 9px;min-width:0}
+.witem-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.witem-txt b{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.witem-txt span{font-size:10.5px;font-weight:700;color:#b4551f;letter-spacing:-.01em;line-height:1.4}
+.wk-form{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line-2);padding-top:9px}
+.wk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:280px}
+.wk-memo{font-size:12.5px;background:#fffdfa}
+.wk-hint{font-size:10px;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* 칼로리 · 영양성분 검색 모달 */
+.fs-slots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.fs-slot{font-size:11.5px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px;cursor:pointer}
+.fs-slot.on{background:var(--accent-soft);border-color:#f6c3a6;color:var(--accent-deep)}
+.fs-bar{display:flex;gap:6px;align-items:center}
+.fs-bar .input{flex:1 1 auto;min-height:38px}
+.fs-res{margin-top:9px;max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.fs-sec{font-size:10.5px;font-weight:800;color:var(--muted);padding:6px 2px 2px}
+.fs-sec.ai{color:#b4551f}
+.fs-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fffdfa;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;cursor:pointer}
+.fs-row:hover{border-color:#f0c9a9;background:#fff8f2}
+.fs-row .fr-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.fs-row .fr-main b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.fs-row .fr-main i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
+.fs-row .fr-kcal{font-size:13px;font-weight:800;color:var(--accent-deep);white-space:nowrap}
+.fs-row .fr-kcal small{font-size:9.5px;font-weight:750;color:var(--muted);margin-left:1px}
+.fs-plus{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#2f7c60;background:#e7f4ee;border-radius:99px;padding:3px 7px;white-space:nowrap}
+.fs-empty{font-size:11.5px;font-weight:650;color:var(--muted);padding:10px 4px;line-height:1.6}
+.fs-loading{font-size:11.5px;font-weight:750;color:#b4551f;padding:8px 4px}
+.food-row.ai-row{color:#b4551f;font-weight:800;font-size:11.5px;justify-content:flex-start;background:#fff8f1;border-top:1px dashed #f0d5bf}
+.food-row.ai-row:hover{background:#fdefe4}
+.nt-burn{color:#c2543f;font-weight:750;white-space:nowrap}
+@media (max-width:520px){
+  .net-grid{gap:5px}
+  .net-cell{padding:7px}
+  .net-cell b{font-size:16px}
+  .net-cell span{font-size:9.5px}
+  .wk-hint{display:none}
+  .fs-plus{display:none}
+  .fs-res{max-height:40vh}
+}
 
 </style>
 </head>
@@ -932,7 +993,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
       <div class="brand-mark" data-icon="checkBold"></div>
       <div class="brand-text">
         <strong>나의 플래너</strong>
-        <span>월간 · 주간 · 일간 · 루틴 · 식단</span>
+        <span>월간 · 주간 · 일간 · 루틴 · 식단 · 운동</span>
       </div>
     </div>
     <nav class="nav" aria-label="주요 화면">
@@ -941,7 +1002,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
       <button type="button" class="nav-item" data-nav="daily"><span class="ico" data-icon="listCheck"></span><span>일간 체크리스트</span><span class="nav-count" id="nav-count-daily">0</span></button>
       <button type="button" class="nav-item" data-nav="later"><span class="ico" data-icon="layers"></span><span>월말 · 다음 달</span><span class="nav-count" id="nav-count-later">0</span></button>
       <button type="button" class="nav-item" data-nav="routines"><span class="nav-emo" aria-hidden="true">✅</span><span>하루 루틴</span><span class="nav-count" id="nav-count-routines">0</span></button>
-      <button type="button" class="nav-item" data-nav="meals"><span class="nav-emo" aria-hidden="true">🍽️</span><span>식단 기록</span></button>
+      <button type="button" class="nav-item" data-nav="meals"><span class="nav-emo" aria-hidden="true">🍽️</span><span>식단 · 운동</span></button>
       <button type="button" class="nav-item" data-nav="weather"><span class="nav-emo" aria-hidden="true">🌤️</span><span>날씨 · 주식</span></button>
     </nav>
     <div class="side-spacer"></div>
@@ -990,7 +1051,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
     <button type="button" data-nav="daily"><span class="ico" data-icon="listCheck"></span><span>일간</span></button>
     <button type="button" data-nav="later"><span class="ico" data-icon="layers"></span><span>다음 달</span></button>
     <button type="button" data-nav="routines"><span class="ico" aria-hidden="true">✅</span><span>루틴</span></button>
-    <button type="button" data-nav="meals"><span class="ico" aria-hidden="true">🍽️</span><span>식단</span></button>
+    <button type="button" data-nav="meals"><span class="ico" aria-hidden="true">🍽️</span><span>식단·운동</span></button>
     <button type="button" data-nav="weather"><span class="ico" aria-hidden="true">🌤️</span><span>날씨</span></button>
   </nav>
 
@@ -1225,7 +1286,202 @@ var FOOD_DB = [
   { n:'호두 30g', c:'간식', k:200, cb:4, p:4, f:19 },
   { n:'믹스넛 30g', c:'간식', k:180, cb:6, p:5, f:15 },
   { n:'프로틴바 1개', c:'간식', k:200, cb:20, p:20, f:6 },
-  { n:'에너지바 1개', c:'간식', k:180, cb:25, p:4, f:8 }
+  { n:'에너지바 1개', c:'간식', k:180, cb:25, p:4, f:8 },
+  /* ---- 소스 · 양념 ---- */
+  { n:'땅콩버터 1큰술', c:'소스', k:90, cb:3, p:4, f:8 },
+  { n:'땅콩버터 100g', c:'소스', k:588, cb:20, p:25, f:50 },
+  { n:'딸기잼 1큰술', c:'소스', k:50, cb:13, p:0, f:0 },
+  { n:'마요네즈 1큰술', c:'소스', k:90, cb:0.5, p:0.2, f:10 },
+  { n:'케첩 1큰술', c:'소스', k:15, cb:4, p:0.2, f:0 },
+  { n:'고추장 1큰술', c:'소스', k:40, cb:9, p:1, f:0.3 },
+  { n:'된장 1큰술', c:'소스', k:35, cb:5, p:2, f:1 },
+  { n:'간장 1큰술', c:'소스', k:10, cb:1, p:1, f:0 },
+  { n:'참기름 1큰술', c:'소스', k:120, cb:0, p:0, f:13.5 },
+  { n:'올리브오일 1큰술', c:'소스', k:120, cb:0, p:0, f:13.5 },
+  { n:'허니머스터드 1큰술', c:'소스', k:45, cb:6, p:0.3, f:2 },
+  { n:'발사믹드레싱 1큰술', c:'소스', k:20, cb:3, p:0.2, f:0.5 },
+  { n:'오리엔탈드레싱 1큰술', c:'소스', k:45, cb:3, p:0.3, f:3.5 },
+  { n:'스리라차 1큰술', c:'소스', k:15, cb:3, p:0.2, f:0.2 },
+  { n:'매운소스 1큰술', c:'소스', k:15, cb:3, p:0.2, f:0.1 },
+  { n:'꿀 1큰술', c:'소스', k:65, cb:17, p:0, f:0 },
+  { n:'시럽 1큰술', c:'소스', k:55, cb:14, p:0, f:0 },
+  { n:'설탕 1큰술', c:'소스', k:50, cb:13, p:0, f:0 },
+  { n:'버터 1큰술', c:'소스', k:100, cb:0, p:0, f:11 },
+  { n:'마가린 1큰술', c:'소스', k:95, cb:0, p:0, f:10.5 },
+  /* ---- 유제품 ---- */
+  { n:'그릭요거트 150g', c:'유제품', k:130, cb:6, p:15, f:5 },
+  { n:'무가당그릭요거트 100g', c:'유제품', k:59, cb:3.6, p:10, f:0.4 },
+  { n:'스카이르 100g', c:'유제품', k:65, cb:4, p:11, f:0.2 },
+  { n:'저지방요거트 1컵', c:'유제품', k:90, cb:12, p:6, f:2 },
+  { n:'크림치즈 1큰술', c:'유제품', k:50, cb:1, p:1, f:5 },
+  { n:'체다치즈 1장', c:'유제품', k:70, cb:0.5, p:4, f:6 },
+  { n:'파마산치즈 1큰술', c:'유제품', k:22, cb:0.2, p:1.4, f:1.4 },
+  { n:'리코타치즈 30g', c:'유제품', k:50, cb:1, p:3.5, f:4 },
+  { n:'생크림 100ml', c:'유제품', k:340, cb:3, p:2, f:35 },
+  { n:'휘핑크림 1큰술', c:'유제품', k:50, cb:0.5, p:0.3, f:5 },
+  /* ---- 단백질 · 다이어트 ---- */
+  { n:'닭가슴살 소시지 1개', c:'단백질', k:50, cb:1, p:8, f:1.5 },
+  { n:'닭가슴살 스테이크 100g', c:'단백질', k:110, cb:2, p:23, f:1.5 },
+  { n:'닭가슴살 볶음 100g', c:'단백질', k:130, cb:3, p:22, f:4 },
+  { n:'훈제닭가슴살 100g', c:'단백질', k:120, cb:1, p:24, f:2 },
+  { n:'프로틴쉐이크 1잔', c:'단백질', k:120, cb:3, p:22, f:2 },
+  { n:'프로틴파우더 1스쿱', c:'단백질', k:110, cb:2, p:21, f:1.5 },
+  { n:'저당프로틴바 1개', c:'단백질', k:160, cb:12, p:20, f:4 },
+  { n:'두부면 1인분', c:'단백질', k:45, cb:2, p:5, f:2 },
+  { n:'곤약 1인분', c:'단백질', k:15, cb:3, p:0.5, f:0 },
+  { n:'곤약볶이 1인분', c:'단백질', k:220, cb:40, p:5, f:5 },
+  { n:'두부샐러드 1인분', c:'샐러드', k:210, cb:10, p:14, f:13 },
+  { n:'콩자반 1인분', c:'반찬', k:120, cb:12, p:6, f:5 },
+  { n:'삶은콩 100g', c:'단백질', k:130, cb:20, p:10, f:2 },
+  { n:'병아리콩 100g', c:'단백질', k:120, cb:20, p:7, f:2 },
+  { n:'렌틸콩 100g', c:'단백질', k:116, cb:20, p:9, f:0.4 },
+  { n:'검은콩 1큰술', c:'단백질', k:35, cb:5, p:2, f:0.5 },
+  /* ---- 시리얼 · 오트밀 ---- */
+  { n:'오트밀 40g', c:'시리얼', k:150, cb:27, p:5, f:3 },
+  { n:'오트밀죽 1그릇', c:'시리얼', k:160, cb:28, p:5, f:3 },
+  { n:'오버나이트오트밀 1컵', c:'시리얼', k:250, cb:35, p:10, f:7 },
+  { n:'그래놀라 40g', c:'시리얼', k:180, cb:28, p:4, f:6 },
+  { n:'뮤즐리 40g', c:'시리얼', k:160, cb:28, p:4, f:5 },
+  { n:'콘플레이크 30g', c:'시리얼', k:110, cb:25, p:2, f:0.3 },
+  { n:'시리얼 30g', c:'시리얼', k:115, cb:26, p:2, f:1 },
+  { n:'현미누룽지 1개', c:'시리얼', k:110, cb:23, p:2, f:0.5 },
+  /* ---- 음료 ---- */
+  { n:'아몬드브리즈 190ml', c:'음료', k:45, cb:1, p:1, f:3.5 },
+  { n:'오트밀크 200ml', c:'음료', k:90, cb:10, p:2, f:5 },
+  { n:'검은콩두유 190ml', c:'음료', k:100, cb:7, p:5, f:5 },
+  { n:'초코우유 200ml', c:'음료', k:150, cb:22, p:5, f:4 },
+  { n:'딸기우유 200ml', c:'음료', k:160, cb:22, p:4, f:4 },
+  { n:'바나나우유 200ml', c:'음료', k:180, cb:26, p:5, f:5 },
+  { n:'요구르트 1병', c:'음료', k:80, cb:15, p:1, f:1 },
+  { n:'미숫가루 1잔', c:'음료', k:140, cb:28, p:4, f:1 },
+  { n:'쌀음료 1팩', c:'음료', k:120, cb:26, p:2, f:1 },
+  { n:'아이스아메리카노 1잔', c:'음료', k:5, cb:1, p:0, f:0 },
+  { n:'에스프레소 1잔', c:'음료', k:3, cb:0.5, p:0, f:0 },
+  { n:'헤이즐넛라떼 1잔', c:'음료', k:210, cb:28, p:7, f:8 },
+  { n:'아인슈페너 1잔', c:'음료', k:220, cb:20, p:6, f:12 },
+  { n:'밀크티 1잔', c:'음료', k:250, cb:40, p:6, f:8 },
+  { n:'버블티 1잔', c:'음료', k:350, cb:60, p:5, f:11 },
+  { n:'레몬에이드 1잔', c:'음료', k:120, cb:31, p:0, f:0 },
+  { n:'자몽주스 1잔', c:'음료', k:100, cb:23, p:1, f:0 },
+  { n:'토마토주스 1잔', c:'음료', k:45, cb:9, p:2, f:0 },
+  { n:'사과주스 1잔', c:'음료', k:115, cb:28, p:0, f:0 },
+  { n:'포도주스 1잔', c:'음료', k:150, cb:38, p:1, f:0 },
+  { n:'스포츠음료 1병', c:'음료', k:130, cb:34, p:0, f:0 },
+  { n:'에너지드링크 1캔', c:'음료', k:110, cb:28, p:0, f:0 },
+  /* ---- 밥 · 면 추가 ---- */
+  { n:'오곡밥 1공기', c:'밥', k:320, cb:66, p:8, f:2 },
+  { n:'흑미밥 1공기', c:'밥', k:315, cb:67, p:6, f:1 },
+  { n:'귀리밥 1공기', c:'밥', k:310, cb:64, p:7, f:2 },
+  { n:'곤드레밥 1공기', c:'밥', k:340, cb:66, p:8, f:4 },
+  { n:'계란볶음밥 1인분', c:'밥', k:540, cb:78, p:16, f:17 },
+  { n:'김치참치볶음밥 1인분', c:'밥', k:570, cb:82, p:18, f:18 },
+  { n:'새우리조또 1인분', c:'밥', k:480, cb:65, p:18, f:15 },
+  { n:'콩나물밥 1공기', c:'밥', k:340, cb:64, p:9, f:4 },
+  { n:'메밀국수 1그릇', c:'면', k:380, cb:72, p:13, f:3 },
+  { n:'소바 1그릇', c:'면', k:350, cb:68, p:14, f:2 },
+  { n:'비빔국수 1그릇', c:'면', k:480, cb:85, p:14, f:9 },
+  { n:'열무국수 1그릇', c:'면', k:400, cb:75, p:12, f:6 },
+  { n:'수제비 1그릇', c:'면', k:420, cb:78, p:12, f:6 },
+  { n:'라볶이 1인분', c:'분식', k:600, cb:95, p:14, f:18 },
+  { n:'쫄볶이 1인분', c:'분식', k:520, cb:90, p:12, f:13 },
+  { n:'마라탕 1인분', c:'외식', k:700, cb:60, p:30, f:38 },
+  { n:'마라샹궈 1인분', c:'외식', k:800, cb:45, p:35, f:52 },
+  /* ---- 고기 · 생선 추가 ---- */
+  { n:'삼겹살구이 100g', c:'고기', k:330, cb:0, p:17, f:29 },
+  { n:'차돌박이 100g', c:'고기', k:380, cb:0, p:15, f:35 },
+  { n:'소갈비찜 1인분', c:'고기', k:520, cb:20, p:35, f:33 },
+  { n:'돼지불고기 1인분', c:'고기', k:420, cb:18, p:30, f:24 },
+  { n:'양갈비 150g', c:'고기', k:400, cb:2, p:32, f:29 },
+  { n:'오리고기 100g', c:'고기', k:300, cb:0, p:19, f:25 },
+  { n:'닭날개구이 3개', c:'고기', k:240, cb:1, p:21, f:17 },
+  { n:'치킨텐더 3개', c:'고기', k:250, cb:15, p:20, f:12 },
+  { n:'연어구이 100g', c:'생선', k:200, cb:0, p:22, f:12 },
+  { n:'연어회 100g', c:'생선', k:180, cb:0, p:20, f:10 },
+  { n:'고등어구이 1토막', c:'생선', k:180, cb:0, p:20, f:11 },
+  { n:'갈치구이 1토막', c:'생선', k:150, cb:0, p:18, f:8 },
+  { n:'조기구이 1마리', c:'생선', k:130, cb:0, p:20, f:5 },
+  { n:'참치캔 1개', c:'생선', k:130, cb:0, p:28, f:1 },
+  { n:'새우구이 100g', c:'생선', k:100, cb:1, p:20, f:1.5 },
+  { n:'오징어볶음 1인분', c:'생선', k:250, cb:15, p:25, f:10 },
+  { n:'낙지볶음 1인분', c:'생선', k:260, cb:18, p:24, f:9 },
+  { n:'조개구이 100g', c:'생선', k:90, cb:3, p:14, f:2 },
+  { n:'굴 100g', c:'생선', k:80, cb:4, p:10, f:2 },
+  { n:'훈제연어 50g', c:'생선', k:90, cb:0, p:11, f:5 },
+  { n:'멸치 10g', c:'생선', k:25, cb:0, p:3, f:1 },
+  { n:'명란젓 1큰술', c:'생선', k:20, cb:1, p:3, f:0.5 },
+  /* ---- 채소 · 반찬 ---- */
+  { n:'브로콜리 100g', c:'채소', k:34, cb:7, p:2.8, f:0.4 },
+  { n:'상추 100g', c:'채소', k:15, cb:2, p:1.4, f:0.2 },
+  { n:'깻잎 10장', c:'채소', k:20, cb:3, p:2, f:0.3 },
+  { n:'오이 1개', c:'채소', k:15, cb:3, p:0.7, f:0.1 },
+  { n:'당근 1개', c:'채소', k:30, cb:7, p:0.7, f:0.2 },
+  { n:'파프리카 1개', c:'채소', k:30, cb:7, p:1, f:0.2 },
+  { n:'양배추 100g', c:'채소', k:25, cb:6, p:1.3, f:0.1 },
+  { n:'양파 1개', c:'채소', k:40, cb:9, p:1, f:0.1 },
+  { n:'고구마 1개', c:'채소', k:130, cb:30, p:1.6, f:0.2 },
+  { n:'감자 1개', c:'채소', k:110, cb:25, p:2.5, f:0.1 },
+  { n:'단호박 100g', c:'채소', k:70, cb:17, p:1.3, f:0.2 },
+  { n:'옥수수 1개', c:'채소', k:120, cb:25, p:4, f:1.5 },
+  { n:'미역 100g', c:'채소', k:15, cb:3, p:1, f:0.2 },
+  { n:'김 1봉', c:'채소', k:30, cb:2, p:2, f:2 },
+  { n:'나물무침 1인분', c:'반찬', k:60, cb:6, p:3, f:3 },
+  { n:'장아찌 1인분', c:'반찬', k:40, cb:8, p:1, f:0.3 },
+  { n:'두부조림 1인분', c:'반찬', k:150, cb:6, p:10, f:10 },
+  { n:'계란장조림 2개', c:'반찬', k:90, cb:2, p:8, f:5 },
+  /* ---- 과일 추가 ---- */
+  { n:'청포도 100g', c:'과일', k:60, cb:16, p:0.6, f:0.2 },
+  { n:'복숭아 1개', c:'과일', k:60, cb:15, p:1, f:0.3 },
+  { n:'자두 1개', c:'과일', k:30, cb:8, p:0.4, f:0.1 },
+  { n:'체리 10알', c:'과일', k:50, cb:12, p:1, f:0.1 },
+  { n:'파인애플 100g', c:'과일', k:50, cb:13, p:0.5, f:0.1 },
+  { n:'멜론 100g', c:'과일', k:34, cb:8, p:0.8, f:0.2 },
+  { n:'무화과 1개', c:'과일', k:40, cb:10, p:0.4, f:0.1 },
+  { n:'레몬 1개', c:'과일', k:20, cb:6, p:0.7, f:0.2 },
+  { n:'건포도 30g', c:'과일', k:90, cb:24, p:0.9, f:0.1 },
+  { n:'크랜베리 30g', c:'과일', k:90, cb:22, p:0, f:0.2 },
+  /* ---- 간식 · 디저트 ---- */
+  { n:'젤라또 1스쿱', c:'간식', k:130, cb:18, p:3, f:5 },
+  { n:'빙수 1그릇', c:'간식', k:350, cb:75, p:6, f:5 },
+  { n:'찰떡아이스 1개', c:'간식', k:200, cb:35, p:4, f:6 },
+  { n:'초콜릿칩쿠키 1개', c:'간식', k:120, cb:16, p:1.5, f:6 },
+  { n:'티라미수 1조각', c:'간식', k:280, cb:25, p:5, f:18 },
+  { n:'마들렌 1개', c:'간식', k:150, cb:17, p:2.5, f:8 },
+  { n:'휘낭시에 1개', c:'간식', k:140, cb:15, p:2, f:8 },
+  { n:'파운드케이크 1조각', c:'간식', k:250, cb:28, p:3, f:14 },
+  { n:'카놀레 1개', c:'간식', k:180, cb:20, p:3, f:10 },
+  { n:'소보로빵 1개', c:'빵', k:280, cb:42, p:5, f:10 },
+  { n:'크림도넛 1개', c:'빵', k:300, cb:38, p:4, f:15 },
+  { n:'츄러스 1개', c:'간식', k:200, cb:28, p:2, f:10 },
+  { n:'와플 1개', c:'간식', k:250, cb:32, p:6, f:11 },
+  { n:'팬케이크 1장', c:'간식', k:90, cb:15, p:2, f:2.5 },
+  { n:'프렌치토스트 1조각', c:'간식', k:200, cb:22, p:7, f:9 },
+  { n:'시나몬롤 1개', c:'빵', k:280, cb:40, p:4, f:11 },
+  { n:'크래커 5장', c:'간식', k:80, cb:12, p:1.5, f:3 },
+  { n:'쌀과자 1봉', c:'간식', k:110, cb:23, p:2, f:1 },
+  { n:'감자튀김 1봉', c:'간식', k:330, cb:43, p:4, f:16 },
+  { n:'치즈볼 3개', c:'간식', k:200, cb:18, p:5, f:12 },
+  { n:'만두 5개', c:'간식', k:300, cb:38, p:12, f:10 },
+  { n:'군고구마 1개', c:'간식', k:140, cb:32, p:2, f:0.3 },
+  { n:'찐고구마 1개', c:'간식', k:120, cb:28, p:1.5, f:0.2 },
+  { n:'삶은감자 1개', c:'간식', k:90, cb:20, p:2, f:0.1 },
+  { n:'땅콩 30g', c:'간식', k:170, cb:6, p:7, f:14 },
+  { n:'캐슈넛 30g', c:'간식', k:160, cb:9, p:5, f:13 },
+  { n:'피스타치오 30g', c:'간식', k:170, cb:8, p:6, f:14 },
+  { n:'해바라기씨 20g', c:'간식', k:120, cb:4, p:4, f:10 },
+  { n:'치아씨드 1큰술', c:'간식', k:60, cb:5, p:2, f:4 },
+  /* ---- 외식 ---- */
+  { n:'서브웨이 샌드위치 1개', c:'외식', k:350, cb:45, p:18, f:10 },
+  { n:'치킨버거 1개', c:'외식', k:550, cb:45, p:25, f:30 },
+  { n:'불고기버거 1개', c:'외식', k:500, cb:48, p:22, f:24 },
+  { n:'피자 1조각', c:'외식', k:280, cb:30, p:12, f:12 },
+  { n:'케밥 1개', c:'외식', k:600, cb:50, p:28, f:32 },
+  { n:'타코 1개', c:'외식', k:200, cb:20, p:8, f:10 },
+  { n:'월남쌈 1인분', c:'외식', k:300, cb:40, p:15, f:8 },
+  /* ---- 주류 ---- */
+  { n:'소주 1잔', c:'주류', k:60, cb:0, p:0, f:0 },
+  { n:'맥주 500ml', c:'주류', k:210, cb:16, p:2, f:0 },
+  { n:'와인 1잔', c:'주류', k:120, cb:3, p:0, f:0 },
+  { n:'하이볼 1잔', c:'주류', k:150, cb:10, p:0, f:0 }
 ];
 FOOD_DB.forEach(function(it, i){ it.id = i; });
 
@@ -1261,6 +1517,215 @@ function foodSearch(q, limit){
   var res = [];
   for(var j=0;j<out.length && res.length < (limit || 6);j++) res.push(out[j].it);
   return res;
+}
+
+/* 분량·단위를 떼고 이름만 남겨 '땅콩버터' 같은 짧은 입력도 DB에서 찾습니다 */
+function foodBaseKey(s){
+  var t = foodKey(String(s === null || s === undefined ? '' : s).replace(/[\d.\/]/g, ''));
+  for(var i=0;i<6;i++){
+    var n = t.replace(/(인분|공기|대접|그릇|조각|마리|슬라이스|스쿱|큰술|작은술|스푼|장|개|봉|줄|팩|병|캔|잔|알|컵|회|쪽|kg|ml|g|l)$/, '');
+    if(n === t) break;
+    t = n;
+  }
+  return t;
+}
+function foodQtyOf(s){
+  var t = String(s === null || s === undefined ? '' : s).toLowerCase().replace(/\s+/g, '');
+  var m = t.match(/(\d+(?:\.\d+)?)([a-z가-힣]+)$/);
+  if(!m) return { base:t, num:0, unit:'' };
+  return { base:t.slice(0, m.index), num:Number(m[1]) || 0, unit:m[2] };
+}
+/* '땅콩버터 2큰술'처럼 분량만 다르면 두 배로 환산해요 */
+function foodRatio(q, dbName){
+  var a = foodQtyOf(q), b = foodQtyOf(dbName);
+  if(!a.num || !b.num || a.unit !== b.unit) return 1;
+  var r = a.num / b.num;
+  return (r > 0 && r <= 20) ? r : 1;
+}
+function foodBestMatch(q){
+  var k = foodKey(q);
+  if(!k) return null;
+  var keys = foodKeys();
+  for(var i=0;i<FOOD_DB.length;i++){ if(keys[i].name === k) return { it:FOOD_DB[i], ratio:1 }; }
+  var qb = foodBaseKey(q);
+  if(qb && qb.length >= 2){
+    for(var j=0;j<FOOD_DB.length;j++){
+      if(foodBaseKey(FOOD_DB[j].n) === qb) return { it:FOOD_DB[j], ratio:foodRatio(q, FOOD_DB[j].n) };
+    }
+  }
+  if(k.length >= 2){
+    var hit = null, hitLen = 999;
+    for(var m=0;m<FOOD_DB.length;m++){
+      if(keys[m].name.indexOf(k) === 0 && keys[m].name.length < hitLen){ hit = FOOD_DB[m]; hitLen = keys[m].name.length; }
+    }
+    if(hit) return { it:hit, ratio:1 };
+  }
+  return null;
+}
+function foodMatchNut(hit){
+  if(!hit || !hit.it) return null;
+  var r = hit.ratio || 1;
+  return { kcal:Math.round(hit.it.k * r), carb:round1(hit.it.cb * r), protein:round1(hit.it.p * r), fat:round1(hit.it.f * r) };
+}
+
+/* ---------------- 운동 DB (MET 계수) ----------------
+   소모 칼로리 = MET × 체중(kg) × (분/60) × 1.05
+   rep: 횟수로 적었을 때 분당 횟수 (예: 스쿼트 20회/분) */
+var WORKOUT_DB = [
+  { n:'걷기(보통 4km/h)', met:3.5, c:'유산소' },
+  { n:'빠르게 걷기(6km/h)', met:5.0, c:'유산소' },
+  { n:'아주 빠르게 걷기(7km/h)', met:6.3, c:'유산소' },
+  { n:'반려견 산책', met:3.3, c:'유산소' },
+  { n:'계단 오르기', met:8.0, c:'유산소' },
+  { n:'계단 내려가기', met:3.5, c:'유산소' },
+  { n:'가벼운 조깅(8km/h)', met:8.3, c:'유산소' },
+  { n:'러닝(10km/h)', met:9.8, c:'유산소' },
+  { n:'러닝(12km/h)', met:11.8, c:'유산소' },
+  { n:'트레드밀 걷기', met:3.8, c:'유산소' },
+  { n:'실내 자전거(가볍게)', met:5.5, c:'유산소' },
+  { n:'실내 자전거(보통)', met:7.0, c:'유산소' },
+  { n:'실내 자전거(힘들게)', met:10.0, c:'유산소' },
+  { n:'자전거 타기(16km/h)', met:6.8, c:'유산소' },
+  { n:'산악 자전거', met:8.5, c:'유산소' },
+  { n:'수영(자유형 가볍게)', met:6.0, c:'유산소' },
+  { n:'수영(자유형 보통)', met:8.3, c:'유산소' },
+  { n:'수영(평영)', met:10.3, c:'유산소' },
+  { n:'아쿠아로빅', met:5.5, c:'유산소' },
+  { n:'등산', met:6.5, c:'유산소' },
+  { n:'트레킹', met:5.3, c:'유산소' },
+  { n:'줄넘기', met:11.0, c:'유산소' },
+  { n:'인라인 스케이트', met:7.0, c:'유산소' },
+  { n:'스키', met:7.0, c:'스포츠' },
+  { n:'스노보드', met:5.3, c:'스포츠' },
+  { n:'스쿼트', met:5.0, c:'근력', rep:20 },
+  { n:'런지', met:5.0, c:'근력', rep:20 },
+  { n:'팔굽혀펴기', met:8.0, c:'근력', rep:20 },
+  { n:'플랭크', met:3.8, c:'근력' },
+  { n:'윗몸일으키기', met:4.5, c:'근력', rep:20 },
+  { n:'버피', met:10.0, c:'근력', rep:12 },
+  { n:'케틀벨 운동', met:8.0, c:'근력' },
+  { n:'근력운동(보통)', met:3.5, c:'근력' },
+  { n:'근력운동(힘들게)', met:6.0, c:'근력' },
+  { n:'웨이트 트레이닝', met:5.0, c:'근력' },
+  { n:'서킷 트레이닝', met:8.0, c:'근력' },
+  { n:'홈트레이닝', met:4.0, c:'근력' },
+  { n:'요가', met:2.5, c:'유연성' },
+  { n:'파워 요가', met:4.0, c:'유연성' },
+  { n:'필라테스', met:3.0, c:'유연성' },
+  { n:'스트레칭', met:2.3, c:'유연성' },
+  { n:'폼롤러', met:2.3, c:'유연성' },
+  { n:'배드민턴', met:5.5, c:'스포츠' },
+  { n:'탁구', met:4.0, c:'스포츠' },
+  { n:'테니스', met:7.3, c:'스포츠' },
+  { n:'골프(스윙 연습)', met:3.0, c:'스포츠' },
+  { n:'골프(카트 라운딩)', met:4.3, c:'스포츠' },
+  { n:'골프(걷기 라운딩)', met:4.8, c:'스포츠' },
+  { n:'볼링', met:3.0, c:'스포츠' },
+  { n:'축구', met:7.0, c:'스포츠' },
+  { n:'농구', met:6.5, c:'스포츠' },
+  { n:'야구', met:5.0, c:'스포츠' },
+  { n:'배구', met:4.0, c:'스포츠' },
+  { n:'댄스', met:5.0, c:'스포츠' },
+  { n:'줌바', met:6.5, c:'스포츠' },
+  { n:'에어로빅', met:7.3, c:'스포츠' },
+  { n:'복싱', met:7.8, c:'스포츠' },
+  { n:'킥복싱', met:10.0, c:'스포츠' },
+  { n:'클라이밍', met:8.0, c:'스포츠' },
+  { n:'집안일(청소)', met:3.3, c:'생활' },
+  { n:'빨래·정리', met:2.5, c:'생활' },
+  { n:'요리', met:2.5, c:'생활' },
+  { n:'장보기', met:2.3, c:'생활' },
+  { n:'마당일·원예', met:3.8, c:'생활' },
+  { n:'아이와 놀기', met:4.0, c:'생활' },
+  { n:'세차', met:3.0, c:'생활' }
+];
+WORKOUT_DB.forEach(function(it, i){ it.id = i; });
+var WORKOUT_CHIPS = [
+  { t:'반려견 산책 30분', n:'반려견 산책', min:30 },
+  { t:'걷기 30분', n:'걷기(보통 4km/h)', min:30 },
+  { t:'스쿼트 100개', n:'스쿼트', reps:100 },
+  { t:'스트레칭 15분', n:'스트레칭', min:15 },
+  { t:'실내 자전거 30분', n:'실내 자전거(보통)', min:30 }
+];
+function workoutKey(s){
+  return String(s === null || s === undefined ? '' : s).toLowerCase().replace(/[\s·,\-_/()\[\]'"%]/g, '');
+}
+var WORKOUT_KEYS = null;
+function workoutKeys(){
+  if(WORKOUT_KEYS) return WORKOUT_KEYS;
+  WORKOUT_KEYS = WORKOUT_DB.map(function(it){ return { name:workoutKey(it.n), all:workoutKey(it.n + ' ' + (it.c || '')) }; });
+  return WORKOUT_KEYS;
+}
+function workoutSearch(q, limit){
+  var k = workoutKey(q);
+  if(!k) return [];
+  var keys = workoutKeys();
+  var out = [];
+  for(var i=0;i<keys.length;i++){
+    var e = keys[i];
+    var pos = e.name.indexOf(k);
+    var score;
+    if(pos === 0) score = 0;
+    else if(pos > 0) score = 1 + Math.min(pos, 9) / 100;
+    else if(e.all.indexOf(k) >= 0) score = 3;
+    else continue;
+    out.push({ it:WORKOUT_DB[i], score:score, len:e.name.length });
+  }
+  out.sort(function(a, b){ return a.score - b.score || a.len - b.len; });
+  var res = [];
+  for(var j=0;j<out.length && res.length < (limit || 6);j++) res.push(out[j].it);
+  return res;
+}
+function workoutBaseKey(s){
+  var t = workoutKey(String(s === null || s === undefined ? '' : s).replace(/[\d.]/g, ''));
+  for(var i=0;i<6;i++){
+    var n = t.replace(/(분간|분|시간|개|회|세트|번|바퀴|km|미터|m)$/, '');
+    if(n === t) break;
+    t = n;
+  }
+  return t;
+}
+function workoutBestMatch(q){
+  var k = workoutKey(q);
+  if(!k) return null;
+  var keys = workoutKeys();
+  for(var i=0;i<WORKOUT_DB.length;i++){ if(keys[i].name === k) return WORKOUT_DB[i]; }
+  var qb = workoutBaseKey(q);
+  if(qb && qb.length >= 2){
+    for(var j=0;j<WORKOUT_DB.length;j++){
+      if(workoutBaseKey(WORKOUT_DB[j].n) === qb) return WORKOUT_DB[j];
+    }
+    var hit = null, hitLen = 999;
+    for(var m=0;m<WORKOUT_DB.length;m++){
+      if(keys[m].name.indexOf(qb) === 0 && keys[m].name.length < hitLen){ hit = WORKOUT_DB[m]; hitLen = keys[m].name.length; }
+    }
+    if(hit) return hit;
+  }
+  return null;
+}
+/* '1시간', '30분', '스쿼트 100개'에서 시간(분)을 읽어요 */
+function workoutMinutesFromText(s, wo){
+  var t = String(s === null || s === undefined ? '' : s).replace(/\s+/g, '');
+  var h = t.match(/(\d+(?:\.\d+)?)시간/);
+  var m = t.match(/(\d+(?:\.\d+)?)분/);
+  if(h) return Math.max(1, Math.round(Number(h[1]) * 60 + (m ? Number(m[1]) : 0)));
+  if(m) return Math.max(1, Math.round(Number(m[1])));
+  var r = t.match(/(\d+)개|(\d+)회/);
+  if(r){
+    var n = Number(r[1] || r[2]) || 0;
+    var per = (wo && wo.rep) ? wo.rep : 20;
+    if(n > 0) return Math.max(1, Math.round(n / per));
+  }
+  return 0;
+}
+function workoutWeight(){
+  var w = state.goals ? Number(state.goals.weightKg) : 0;
+  return (isFinite(w) && w >= 30 && w <= 250) ? w : 60;
+}
+function workoutKcal(met, minutes, kg){
+  var m = Number(met) || 0, t = Number(minutes) || 0;
+  if(m <= 0 || t <= 0) return 0;
+  return Math.round(m * (kg || workoutWeight()) * (t / 60) * 1.05);
 }
 
 var MEAL_PRESETS = [
@@ -1409,6 +1874,7 @@ function writeStore(){
       routines: state.routines,
       routineLogs: state.routineLogs,
       meals: state.meals,
+      workouts: state.workouts,
       goals: state.goals,
       prefs: state.prefs,
       ui: state.ui
@@ -1512,6 +1978,26 @@ function normMealItem(it){
 
 /* 한 끼 기록 = items(음식 여러 개) + 메모·기분.
    예전 기록(음식 1개)은 menu·영양 숫자를 항목 하나로 옮겨 읽습니다. */
+/* 운동 기록 = { id, date, name, minutes, kcal, memo, createdAt } */
+function normWorkout(w){
+  if(!w || typeof w !== 'object') return null;
+  var date = isDateKey(w.date) ? String(w.date) : null;
+  var name = typeof w.name === 'string' ? w.name.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+  if(!date || !name) return null;
+  var minutes = Math.round(Math.min(numOr0(w.minutes), 1440));
+  var kcal = Math.round(Math.min(numOr0(w.kcal), 10000));
+  return {
+    id: (typeof w.id === 'string' && w.id) ? w.id : uid(),
+    date: date,
+    name: name,
+    minutes: minutes,
+    kcal: kcal,
+    met: round1(Math.min(numOr0(w.met), 30)),
+    memo: typeof w.memo === 'string' ? w.memo.slice(0, 120) : '',
+    createdAt: Number(w.createdAt) || 0
+  };
+}
+
 function normMeal(m){
   if(!m || typeof m !== 'object') return null;
   var date = isDateKey(m.date) ? String(m.date) : null;
@@ -1546,7 +2032,7 @@ function normMeal(m){
 }
 
 function defaultGoals(){
-  return { kcal:DEFAULT_GOALS.kcal, carb:DEFAULT_GOALS.carb, protein:DEFAULT_GOALS.protein, fat:DEFAULT_GOALS.fat };
+  return { kcal:DEFAULT_GOALS.kcal, carb:DEFAULT_GOALS.carb, protein:DEFAULT_GOALS.protein, fat:DEFAULT_GOALS.fat, weightKg:60 };
 }
 
 function normGoals(g){
@@ -1557,6 +2043,8 @@ function normGoals(g){
     var cap = n.key === 'kcal' ? 9000 : 1500;
     if(isFinite(v) && v >= 0 && v <= cap) out[n.key] = round1(v);
   });
+  var w = Number(g.weightKg);
+  if(isFinite(w) && w >= 30 && w <= 250) out.weightKg = Math.round(w * 10) / 10;
   return out;
 }
 
@@ -1588,7 +2076,7 @@ function normPrefs(p){
 
 function makeSeed(){
   /* 공개용 빌드: 기본 데이터 없음 (Google 드라이브/GitHub에서 불러옵니다) */
-  return { tasks: [], later: [], notes: [], routines: [], routineLogs: {}, meals: [] };
+  return { tasks: [], later: [], notes: [], routines: [], routineLogs: {}, meals: [], workouts: [] };
 }
 
 /* =====================================================================
@@ -1612,6 +2100,7 @@ var state = {
   routines: [],
   routineLogs: {},
   meals: [],
+  workouts: [],
   goals: defaultGoals(),
   prefs: defaultPrefs(),
   savedAt: null,
@@ -1648,6 +2137,7 @@ function hydrate(data){
   state.routines = (Array.isArray(data.routines) ? data.routines : []).map(normRoutine).filter(Boolean);
   state.routineLogs = normRoutineLogs(data.routineLogs);
   state.meals = (Array.isArray(data.meals) ? data.meals : []).map(normMeal).filter(Boolean);
+  state.workouts = (Array.isArray(data.workouts) ? data.workouts : []).map(normWorkout).filter(Boolean);
   state.goals = normGoals(data.goals);
   state.prefs = normPrefs(data.prefs);
 
@@ -2046,8 +2536,8 @@ function renderTopbar(){
     t.textContent = '하루 루틴';
     s.textContent = '매일의 습관을 원터치로 체크하고, 월별 달성률로 이어가는지 확인하세요';
   } else if(state.ui.view === 'meals'){
-    t.textContent = '식단 기록';
-    s.textContent = '끼니별 메뉴와 칼로리·탄단지를 적고, 하루 목표와 비교해 보세요';
+    t.textContent = '식단 · 운동 기록';
+    s.textContent = '음식은 검색·자동계산으로 칼로리와 탄단지를 채우고, 운동 소모 칼로리까지 함께 기록하세요';
   } else if(state.ui.view === 'weather'){
     t.textContent = '날씨 · 주식';
     s.textContent = '실시간 날씨와 관심 종목 시세를 한 화면에서 확인하세요';
@@ -3044,6 +3534,7 @@ function exportBackup(){
     routines: state.routines,
     routineLogs: state.routineLogs,
     meals: state.meals,
+    workouts: state.workouts,
     goals: state.goals,
     prefs: state.prefs
   };
@@ -3098,7 +3589,7 @@ function exportBackup(){
 
 function normalizeBackup(obj){
   if(!obj || typeof obj !== 'object') return null;
-  var has = Array.isArray(obj.tasks) || Array.isArray(obj.later) || Array.isArray(obj.notes) || Array.isArray(obj.routines) || Array.isArray(obj.meals);
+  var has = Array.isArray(obj.tasks) || Array.isArray(obj.later) || Array.isArray(obj.notes) || Array.isArray(obj.routines) || Array.isArray(obj.meals) || Array.isArray(obj.workouts);
   if(!has) return null;
   return {
     tasks: (Array.isArray(obj.tasks) ? obj.tasks : []).map(normTask).filter(Boolean),
@@ -3107,6 +3598,7 @@ function normalizeBackup(obj){
     routines: Array.isArray(obj.routines) ? obj.routines.map(normRoutine).filter(Boolean) : null,
     routineLogs: (obj.routineLogs && typeof obj.routineLogs === 'object') ? normRoutineLogs(obj.routineLogs) : null,
     meals: Array.isArray(obj.meals) ? obj.meals.map(normMeal).filter(Boolean) : null,
+    workouts: Array.isArray(obj.workouts) ? obj.workouts.map(normWorkout).filter(Boolean) : null,
     goals: (obj.goals && typeof obj.goals === 'object') ? normGoals(obj.goals) : null,
     prefs: (obj.prefs && typeof obj.prefs === 'object') ? normPrefs(obj.prefs) : null,
     ai: (obj.ai && typeof obj.ai === 'object' && typeof obj.ai.geminiKey === 'string' && obj.ai.geminiKey.trim())
@@ -3143,6 +3635,7 @@ function importFromFile(file){
       if(data.routines) state.routines = data.routines;
       if(data.routineLogs) state.routineLogs = data.routineLogs;
       if(data.meals) state.meals = data.meals;
+      if(data.workouts) state.workouts = data.workouts;
       if(data.goals) state.goals = data.goals;
       if(data.prefs) state.prefs = data.prefs;
       if(data.ai) aiAdoptBlock(data.ai);
@@ -3678,7 +4171,7 @@ function syncPayload(){
     savedAt: state.savedAt || new Date().toISOString(),
     tasks: state.tasks, later: state.later, notes: state.notes,
     routines: state.routines, routineLogs: state.routineLogs,
-    meals: state.meals, goals: state.goals, prefs: state.prefs
+    meals: state.meals, workouts: state.workouts, goals: state.goals, prefs: state.prefs
   };
   var a = aiSyncBlock();
   if(a) p.ai = a;
@@ -3694,6 +4187,7 @@ function applyRemote(data, sha){
   if(n.routines) state.routines = n.routines;
   if(n.routineLogs) state.routineLogs = n.routineLogs;
   if(n.meals) state.meals = n.meals;
+  if(n.workouts) state.workouts = n.workouts;
   if(n.goals) state.goals = n.goals;
   if(n.prefs) state.prefs = n.prefs;
   if(n.ai) aiAdoptBlock(n.ai);
@@ -4631,6 +5125,12 @@ document.addEventListener('click', function(e){
   }
 
   /* 식단 */
+  var foodAiBtn = closestOf(el, '[data-food-ai]');
+  if(foodAiBtn){
+    var foodAiForm = closestOf(foodAiBtn, 'form[data-meal-slot]');
+    if(foodAiForm){ hideFoodSuggest(foodAiForm); aiTextCalc(foodAiForm); }
+    return;
+  }
   var foodPickBtn = closestOf(el, '[data-food-idx]');
   if(foodPickBtn){
     var foodForm = closestOf(foodPickBtn, 'form[data-meal-slot]');
@@ -4699,6 +5199,59 @@ document.addEventListener('click', function(e){
   if(closestOf(el, '[data-meal-clear]')){
     var clearForm = closestOf(el, 'form[data-meal-slot]');
     if(clearForm) clearMealNut(clearForm);
+    return;
+  }
+  if(closestOf(el, '[data-meal-search]')){ openFoodSearchModal(aiSlotByTime(new Date())); return; }
+  var itemCalcBtn = closestOf(el, '[data-meal-item-calc]');
+  if(itemCalcBtn){
+    calcMealItem(itemCalcBtn.getAttribute('data-meal-item-meal'), itemCalcBtn.getAttribute('data-meal-item-calc'));
+    return;
+  }
+  var fsSlotBtn = closestOf(el, '[data-fs-slot]');
+  if(fsSlotBtn){
+    fsState.slot = fsSlotBtn.getAttribute('data-fs-slot');
+    var slotsBox = document.getElementById('fs-slots');
+    if(slotsBox) slotsBox.innerHTML = fsSlotButtonsHTML();
+    fsRender();
+    return;
+  }
+  var fsAddBtn = closestOf(el, '[data-fs-add]');
+  if(fsAddBtn){
+    var fsParts = String(fsAddBtn.getAttribute('data-fs-add')).split(':');
+    fsAdd(fsParts[0], Number(fsParts[1]) || 0);
+    return;
+  }
+  var wIdx = closestOf(el, '[data-workout-idx]');
+  if(wIdx){
+    var wForm = closestOf(wIdx, 'form[data-workout-form]');
+    var woPick = WORKOUT_DB[Number(wIdx.getAttribute('data-workout-idx'))];
+    if(wForm && woPick) applyWorkoutPick(wForm, woPick);
+    return;
+  }
+  var wChip = closestOf(el, '[data-workout-chip]');
+  if(wChip){
+    var wChipForm = closestOf(wChip, 'form[data-workout-form]');
+    var chip = WORKOUT_CHIPS[Number(wChip.getAttribute('data-workout-chip'))] || null;
+    if(wChipForm && chip){
+      var woChip = workoutBestMatch(chip.n);
+      var minChip = chip.min || (woChip && chip.reps ? Math.max(1, Math.round(chip.reps / (woChip.rep || 20))) : 30);
+      applyWorkoutPick(wChipForm, woChip || { n:chip.n, met:0 }, minChip);
+      var chipName = wChipForm.elements.namedItem('wname');
+      if(chipName && (chip.reps || !woChip)) chipName.value = chip.t;
+      showToast(chip.t + ' 기준으로 채웠어요 · ＋운동 추가를 누르세요');
+    }
+    return;
+  }
+  var wAiBtn = closestOf(el, '[data-workout-aicalc]');
+  if(wAiBtn){
+    var wAiForm = closestOf(wAiBtn, 'form[data-workout-form]');
+    if(wAiForm) aiWorkoutCalcForm(wAiForm);
+    return;
+  }
+  var wDelBtn = closestOf(el, '[data-workout-del]');
+  if(wDelBtn){
+    var goneW = removeWorkout(wDelBtn.getAttribute('data-workout-del'));
+    if(goneW){ saveData(); render(); showToast('🔥 ' + esc(goneW.name) + ' 기록을 지웠어요'); }
     return;
   }
   var goalRatio = closestOf(el, '[data-goal-ratio]');
@@ -4838,6 +5391,11 @@ document.addEventListener('submit', function(e){
     submitMealForm(form);
     return;
   }
+  if(form.hasAttribute && form.hasAttribute('data-workout-form')){
+    e.preventDefault();
+    submitWorkoutForm(form);
+    return;
+  }
   if(!form.id) return;
   if(form.id === 'task-form'){ e.preventDefault(); submitTaskForm(form); }
   else if(form.id === 'later-form'){ e.preventDefault(); submitLaterForm(form); }
@@ -4855,6 +5413,15 @@ document.addEventListener('input', function(e){
   if(e.target && e.target.name === 'menu' && e.target.form && e.target.form.getAttribute &&
      e.target.form.getAttribute('data-meal-slot')){
     showFoodSuggest(e.target.form, e.target.value);
+  }
+  var wf = e.target && e.target.form;
+  if(wf && wf.hasAttribute && wf.hasAttribute('data-workout-form')){
+    if(e.target.name === 'wkcal'){
+      e.target.setAttribute('data-manual', '1');
+    } else if(e.target.name === 'wname'){
+      showWorkoutSuggest(wf, e.target.value);
+    }
+    if(e.target.name === 'wname' || e.target.name === 'wmin') recalcWorkoutForm(wf);
   }
   var gf = e.target && e.target.form;
   if(gf && gf.id === 'goal-form') updateGoalNote();
@@ -4908,6 +5475,27 @@ document.addEventListener('keydown', function(e){
       if(e.key === 'Escape'){
         e.preventDefault();
         hideFoodSuggest(sugInput.form);
+        return;
+      }
+    }
+  }
+  var wkInput = (e.target && e.target.name === 'wname' && e.target.form) ? e.target : null;
+  if(wkInput){
+    var wkBox = wkInput.form.querySelector('[data-workout-sug]');
+    if(wkBox && !wkBox.hidden){
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        workoutSuggestMove(wkInput.form, e.key === 'ArrowDown' ? 1 : -1);
+        return;
+      }
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        workoutSuggestChoose(wkInput.form);
+        return;
+      }
+      if(e.key === 'Escape'){
+        e.preventDefault();
+        hideWorkoutSuggest(wkInput.form);
         return;
       }
     }
@@ -5400,14 +5988,17 @@ function mealItemHTML(it, mealId){
   if(numOr0(it.protein) > 0) nut.push('단 ' + fmtQty(it.protein, 1) + 'g');
   if(numOr0(it.fat) > 0) nut.push('지 ' + fmtQty(it.fat, 1) + 'g');
   var name = it.name || '이름 없는 음식';
+  var noNut = numOr0(it.kcal) <= 0;
+  var pending = !!bgPending[it.id];
   return '<div class="mitem" data-meal-item="' + esc(it.id) + '">' +
     '<div class="mitem-txt">' +
       '<b>' + esc(name) + '</b>' +
       (nut.length
         ? '<span>' + esc(nut.join(' · ')) + '</span>'
-        : '<span class="mitem-nonut">영양 숫자 없음</span>') +
+        : '<span class="mitem-nonut">' + (pending ? '◌ 계산 중…' : '영양 숫자 없음') + '</span>') +
     '</div>' +
     '<div class="mitem-btns">' +
+      (noNut ? '<button type="button" class="mitem-calc" data-meal-item-calc="' + esc(it.id) + '" data-meal-item-meal="' + esc(mealId) + '" title="내장 DB · AI로 칼로리와 탄단지를 계산해요">' + (pending ? '◌' : '⚡ 계산') + '</button>' : '') +
       '<button type="button" class="icon-btn" data-meal-item-edit="' + esc(it.id) + '" data-meal-item-meal="' + esc(mealId) + '" aria-label="' + esc(name) + ' 수정" title="수정">' + icon('pencil') + '</button>' +
       '<button type="button" class="icon-btn del" data-meal-item-del="' + esc(it.id) + '" data-meal-item-meal="' + esc(mealId) + '" aria-label="' + esc(name) + ' 삭제" title="삭제">' + icon('x') + '</button>' +
     '</div>' +
@@ -5462,13 +6053,15 @@ function goalBoxHTML(){
   var g = state.goals;
   var macroKcal = Math.round(g.carb * 4 + g.protein * 4 + g.fat * 9);
   return '<details class="goal-box">' +
-    '<summary>🎯 하루 목표 바꾸기 <span class="gs">' + fmtKcal(g.kcal) + ' kcal · 탄 ' + fmtQty(g.carb,1) + 'g · 단 ' + fmtQty(g.protein,1) + 'g · 지 ' + fmtQty(g.fat,1) + 'g</span></summary>' +
+    '<summary>🎯 하루 목표 바꾸기 <span class="gs">' + fmtKcal(g.kcal) + ' kcal · 탄 ' + fmtQty(g.carb,1) + 'g · 단 ' + fmtQty(g.protein,1) + 'g · 지 ' + fmtQty(g.fat,1) + 'g' +
+      (g.weightKg ? ' · 체중 ' + fmtQty(g.weightKg,1) + 'kg' : '') + '</span></summary>' +
     '<form class="goal-body" id="goal-form" autocomplete="off">' +
       '<div class="goal-grid">' +
         '<label class="goal-f"><span>칼로리(kcal)</span><input class="input" type="number" name="kcal" min="0" max="9000" step="10" inputmode="numeric" value="' + fmtQty(g.kcal,0) + '"></label>' +
         '<label class="goal-f"><span>탄수화물(g)</span><input class="input" type="number" name="carb" min="0" max="1500" step="1" inputmode="decimal" value="' + fmtQty(g.carb,1) + '"></label>' +
         '<label class="goal-f"><span>단백질(g)</span><input class="input" type="number" name="protein" min="0" max="1500" step="1" inputmode="decimal" value="' + fmtQty(g.protein,1) + '"></label>' +
         '<label class="goal-f"><span>지방(g)</span><input class="input" type="number" name="fat" min="0" max="1500" step="1" inputmode="decimal" value="' + fmtQty(g.fat,1) + '"></label>' +
+        '<label class="goal-f"><span>체중(kg) <em>운동 계산</em></span><input class="input" type="number" name="weightKg" min="30" max="250" step="0.5" inputmode="decimal" value="' + fmtQty(g.weightKg || 60, 1) + '"></label>' +
       '</div>' +
       '<div class="goal-ratios">' + GOAL_RATIOS.map(function(r, i){
         return '<button type="button" class="goal-ratio" data-goal-ratio="' + i + '">' + r.name + '</button>';
@@ -5523,17 +6116,19 @@ function nutSummaryHTML(date, count){
       '<span class="hint">이 날 ' + count + '/4끼 · 이번 달 ' + daysCount + '일 · ' + monthMeals + '건</span>' +
     '</div>' +
     '<div class="nut-rows">' + rows + '</div>' +
-    '<div class="nut-foot">목표의 80~115%면 <b>적정</b>, 80% 미만은 <b>부족</b>, 115% 초과는 <b>과다</b>로 표시해요. 종합 판정은 칼로리 기준이고, 숫자를 비워 둔 기록은 합계에서 0으로 처리해요.</div>' +
+    '<div class="nut-foot">목표의 80~115%면 <b>적정</b>, 80% 미만은 <b>부족</b>, 115% 초과는 <b>과다</b>로 표시해요. 종합 판정은 섭취 칼로리 기준이고, 운동 소모는 위의 순 칼로리에 반영돼요. 숫자를 비워 둔 기록은 합계에서 0으로 처리해요.</div>' +
     goalBoxHTML() +
   '</section>';
 }
 function nutTableHTML(dates, foot){
-  var head = '<thead><tr><th>날짜</th><th>칼로리</th><th>탄수화물</th><th>단백질</th><th>지방</th><th>판정</th></tr></thead>';
+  var head = '<thead><tr><th>날짜</th><th>칼로리</th><th>탄수화물</th><th>단백질</th><th>지방</th><th>운동</th><th>판정</th></tr></thead>';
   var rows = dates.map(function(dk){
     var dd = fromKey(dk);
     var day = dayNut(dk);
     var hasNut = hasNutData(day.total);
-    var st = hasNut ? nutStatus(day.total.kcal, state.goals.kcal) : 'none';
+    var burn = workoutBurned(dk);
+    var net = Math.round(day.total.kcal - burn);
+    var st = (hasNut || burn > 0) ? nutStatus(net, state.goals.kcal) : 'none';
     var cls = (dk === todayKey() ? 'today' : '') + (dk === state.ui.mealDate ? ' sel' : '');
     return '<tr' + (cls ? ' class="' + cls.replace(/^\s+/, '') + '"' : '') + '>' +
       '<td><button type="button" class="nt-date" data-meal-goto="' + dk + '">' + (dd.getMonth()+1) + '/' + dd.getDate() + '<i>' + WD[dd.getDay()] + '</i></button></td>' +
@@ -5541,6 +6136,7 @@ function nutTableHTML(dates, foot){
       '<td>' + (hasNut ? fmtQty(day.total.carb, 1) + 'g' : '<span class="nt-na">—</span>') + '</td>' +
       '<td>' + (hasNut ? fmtQty(day.total.protein, 1) + 'g' : '<span class="nt-na">—</span>') + '</td>' +
       '<td>' + (hasNut ? fmtQty(day.total.fat, 1) + 'g' : '<span class="nt-na">—</span>') + '</td>' +
+      '<td class="nt-burn">' + (burn > 0 ? '-' + fmtKcal(burn) : '<span class="nt-na">—</span>') + '</td>' +
       '<td>' + nutBadge(st) + '</td>' +
     '</tr>';
   }).join('');
@@ -5564,7 +6160,7 @@ function weekNutHTML(date){
   return '<section class="card nt-card">' +
     '<div class="nt-subhead"><h2>최근 7일 영양 요약</h2><span class="hint">' + fullLabel(dates[6]) + ' ~ ' + fullLabel(dates[0]) + '</span></div>' +
     nutTableHTML(dates) +
-    '<div class="nt-sub">날짜를 누르면 그 날 식단으로 이동해요 · 단위 kcal · g · 판정은 칼로리 기준</div>' +
+    '<div class="nt-sub">날짜를 누르면 그 날 식단으로 이동해요 · 단위 kcal · g · 판정은 순 칼로리(섭취 − 운동) 기준</div>' +
     '<div class="nt-subhead"><h2>최근 7일 메뉴</h2></div>' +
     '<div class="mr-list">' + menuRows + '</div>' +
   '</section>';
@@ -5581,20 +6177,22 @@ function monthNutHTML(date){
   list.sort();
   list.reverse();
 
-  var sum = { kcal:0, carb:0, protein:0, fat:0 };
+  var sum = { kcal:0, carb:0, protein:0, fat:0, burn:0 };
   var nutDays = 0;
   each(list, function(dk){
     var t = dayNut(dk).total;
     if(!hasNutData(t)) return;
     nutDays++;
-    for(var k in sum){ if(sum.hasOwnProperty(k)) sum[k] += t[k]; }
+    for(var k in sum){ if(sum.hasOwnProperty(k) && k !== 'burn') sum[k] += t[k]; }
   });
+  each(list, function(dk){ sum.burn += workoutBurned(dk); });
   var n = list.length;
   var avg = {
     kcal: nutDays ? Math.round(sum.kcal / nutDays) : 0,
     carb: nutDays ? round1(sum.carb / nutDays) : 0,
     protein: nutDays ? round1(sum.protein / nutDays) : 0,
-    fat: nutDays ? round1(sum.fat / nutDays) : 0
+    fat: nutDays ? round1(sum.fat / nutDays) : 0,
+    burn: nutDays ? Math.round(sum.burn / nutDays) : 0
   };
   var summary = monthLabel(mk) + ' · ' + (!n
     ? '기록 없음'
@@ -5602,7 +6200,7 @@ function monthNutHTML(date){
         ? ' · 영양 ' + nutDays + '일 · 하루 평균 ' + fmtKcal(avg.kcal) + ' kcal · ' + NUT_LABEL[nutStatus(avg.kcal, state.goals.kcal)]
         : ' · 영양 숫자 없음')));
   var foot = nutDays
-    ? '<tr><td>평균</td><td>' + fmtKcal(avg.kcal) + '</td><td>' + fmtQty(avg.carb, 1) + 'g</td><td>' + fmtQty(avg.protein, 1) + 'g</td><td>' + fmtQty(avg.fat, 1) + 'g</td><td>' + nutBadge(nutStatus(avg.kcal, state.goals.kcal)) + '</td></tr>'
+    ? '<tr><td>평균</td><td>' + fmtKcal(avg.kcal) + '</td><td>' + fmtQty(avg.carb, 1) + 'g</td><td>' + fmtQty(avg.protein, 1) + 'g</td><td>' + fmtQty(avg.fat, 1) + 'g</td><td class="nt-burn">' + (avg.burn > 0 ? '-' + fmtKcal(avg.burn) : '—') + '</td><td>' + nutBadge(nutStatus(avg.kcal - avg.burn, state.goals.kcal)) + '</td></tr>'
     : '';
   return '<details class="card det-card">' +
     '<summary>📅 이번 달 일별 요약 <span class="sm">' + summary + '</span></summary>' +
@@ -5619,7 +6217,7 @@ function viewMeals(){
 
   return '' +
     '<div class="view-head">' +
-      '<div><h1 class="view-title">식단 기록 <span class="vw">' + fullLabel(date) + ' ' + WD[d.getDay()] + '요일</span>' + (date === todayKey() ? '<span class="pill today">오늘</span>' : dateBadge(date)) + '</h1></div>' +
+      '<div><h1 class="view-title">식단 · 운동 <span class="vw">' + fullLabel(date) + ' ' + WD[d.getDay()] + '요일</span>' + (date === todayKey() ? '<span class="pill today">오늘</span>' : dateBadge(date)) + '</h1></div>' +
       '<div class="day-tools">' +
         '<div class="seg">' +
           '<button type="button" class="icon-btn" data-meal-shift="-1" aria-label="이전 날">' + icon('chevronLeft') + '</button>' +
@@ -5627,14 +6225,434 @@ function viewMeals(){
           '<button type="button" class="icon-btn" data-meal-shift="1" aria-label="다음 날">' + icon('chevronRight') + '</button>' +
         '</div>' +
         '<button type="button" class="btn ghost sm" data-meal-today>오늘</button>' +
+        '<button type="button" class="btn ghost sm" data-meal-search>🔍 칼로리 · 영양성분 검색</button>' +
       '</div>' +
     '</div>' +
     aiCardHTML() +
+    netSummaryHTML(date) +
     nutSummaryHTML(date, list.length) +
     '<div class="meal-grid">' + slots + '</div>' +
+    workoutSectionHTML(date) +
     weekNutHTML(date) +
     monthNutHTML(date);
 }
+/* ---------------- 하루 섭취 · 소모 · 순 칼로리 ---------------- */
+var bgPending = {};   /* AI가 계산 중인 음식·운동 id */
+
+function workoutsOn(date){
+  return state.workouts.filter(function(w){ return w.date === date; }).sort(function(a, b){ return (a.createdAt || 0) - (b.createdAt || 0); });
+}
+function workoutBurned(date){
+  var t = 0;
+  each(workoutsOn(date), function(w){ t += numOr0(w.kcal); });
+  return Math.round(t);
+}
+function findWorkout(id){
+  for(var i=0;i<state.workouts.length;i++){ if(state.workouts[i].id === id) return state.workouts[i]; }
+  return null;
+}
+function addWorkout(date, data){
+  if(!isDateKey(date)) return null;
+  var d = data || {};
+  var wo = workoutBestMatch(d.name);
+  var minutes = numOr0(d.minutes) || workoutMinutesFromText(d.name, wo) || 30;
+  var w = normWorkout({
+    id: uid(), date: date, name: d.name, minutes: minutes,
+    kcal: numOr0(d.kcal), met: numOr0(d.met) || (wo ? wo.met : 0),
+    memo: d.memo, createdAt: Date.now()
+  });
+  if(!w) return null;
+  state.workouts.push(w);
+  return w;
+}
+function removeWorkout(id){
+  var w = findWorkout(id);
+  if(!w) return null;
+  state.workouts = state.workouts.filter(function(x){ return x.id !== id; });
+  return w;
+}
+function dayNet(date){
+  var intake = dayNut(date).total.kcal;
+  var burn = workoutBurned(date);
+  return { intake:intake, burn:burn, net:Math.round(intake - burn) };
+}
+function netSummaryHTML(date){
+  var n = dayNet(date);
+  var g = state.goals;
+  var any = n.intake > 0 || n.burn > 0;
+  var st = any ? nutStatus(n.net, g.kcal) : 'none';
+  var remain = Math.round(numOr0(g.kcal) - n.net);
+  return '<section class="card net-card">' +
+    '<div class="net-grid">' +
+      '<div class="net-cell"><span>🍽️ 총 섭취</span><b>' + fmtKcal(n.intake) + '<small>kcal</small></b></div>' +
+      '<div class="net-cell burn"><span>🔥 운동 소모</span><b>' + (n.burn > 0 ? '-' : '') + fmtKcal(n.burn) + '<small>kcal</small></b></div>' +
+      '<div class="net-cell sum"><span>➖ 순 칼로리</span><b>' + fmtKcal(n.net) + '<small>kcal</small></b>' +
+        (any ? '<i class="nb ' + st + '">' + NUT_LABEL[st] + '</i>' : '<i class="nb none">기록 없음</i>') + '</div>' +
+    '</div>' +
+    '<div class="net-foot">목표 ' + fmtKcal(g.kcal) + 'kcal · ' +
+      (remain >= 0 ? '남은 ' + fmtKcal(remain) + 'kcal' : fmtKcal(-remain) + 'kcal 초과') +
+      ' · 순 칼로리 = 총 섭취 − 운동 소모</div>' +
+  '</section>';
+}
+
+/* ---------------- 운동 기록 화면 ---------------- */
+function workoutSugBox(form){ return form ? form.querySelector('[data-workout-sug]') : null; }
+function hideWorkoutSuggest(form){
+  var box = workoutSugBox(form);
+  if(!box) return;
+  box.hidden = true;
+  box.innerHTML = '';
+}
+function workoutSugRowHTML(wo, i){
+  return '<button type="button" class="food-row' + (i === 0 ? ' hi' : '') + '" data-workout-idx="' + wo.id + '">' +
+    '<span class="fr-main"><b>' + esc(wo.n) + '</b><i>MET ' + wo.met + ' · ' + esc(wo.c) + '</i></span>' +
+    '<span class="fr-kcal">' + fmtKcal(workoutKcal(wo.met, 30)) + '<small>kcal/30분</small></span>' +
+  '</button>';
+}
+function showWorkoutSuggest(form, q){
+  var box = workoutSugBox(form);
+  if(!box) return;
+  var text = String(q === null || q === undefined ? '' : q).trim();
+  if(!text){ hideWorkoutSuggest(form); return; }
+  var list = workoutSearch(text, 6);
+  if(!list.length){ hideWorkoutSuggest(form); return; }
+  box.innerHTML = list.map(workoutSugRowHTML).join('') +
+    '<div class="food-sug-foot">운동 ' + WORKOUT_DB.length + '종 · 누르면 시간·소모 칼로리가 채워져요</div>';
+  box.hidden = false;
+}
+function workoutSugRows(form){
+  var box = workoutSugBox(form);
+  return (box && !box.hidden) ? box.querySelectorAll('[data-workout-idx]') : null;
+}
+function workoutSuggestMove(form, dir){
+  var rows = workoutSugRows(form);
+  if(!rows || !rows.length) return;
+  var cur = -1;
+  for(var i=0;i<rows.length;i++){ if(rows[i].className.indexOf('hi') >= 0) cur = i; }
+  var next = cur < 0 ? (dir > 0 ? 0 : rows.length - 1) : (cur + dir + rows.length) % rows.length;
+  for(var j=0;j<rows.length;j++){ rows[j].className = 'food-row' + (j === next ? ' hi' : ''); }
+}
+function workoutSuggestChoose(form){
+  var rows = workoutSugRows(form);
+  if(!rows || !rows.length) return;
+  var pick = null;
+  for(var i=0;i<rows.length;i++){ if(rows[i].className.indexOf('hi') >= 0) pick = rows[i]; }
+  if(!pick) pick = rows[0];
+  var wo = WORKOUT_DB[Number(pick.getAttribute('data-workout-idx'))];
+  if(wo) applyWorkoutPick(form, wo);
+}
+function applyWorkoutPick(form, wo, minutes){
+  if(!form || !wo || !form.elements) return;
+  var nameEl = form.elements.namedItem('wname');
+  var minEl = form.elements.namedItem('wmin');
+  var kcalEl = form.elements.namedItem('wkcal');
+  if(nameEl) nameEl.value = wo.n;
+  var t = Number(minutes) || workoutMinutesFromText(nameEl ? nameEl.value : '', wo) ||
+    numOr0(minEl ? minEl.value : 0) || 30;
+  if(minEl) minEl.value = String(t);
+  if(kcalEl){ kcalEl.value = String(workoutKcal(wo.met, t)); kcalEl.removeAttribute('data-manual'); }
+  hideWorkoutSuggest(form);
+}
+/* 이름·시간이 바뀌면 소모 칼로리를 다시 계산해 칸에 채워요 */
+function recalcWorkoutForm(form, force){
+  if(!form || !form.elements) return;
+  var nameEl = form.elements.namedItem('wname');
+  var minEl = form.elements.namedItem('wmin');
+  var kcalEl = form.elements.namedItem('wkcal');
+  if(!nameEl || !kcalEl) return;
+  var text = String(nameEl.value || '').trim();
+  if(!text) return;
+  var wo = workoutBestMatch(text);
+  if(!wo) return;
+  var minutes = numOr0(minEl ? minEl.value : 0) || workoutMinutesFromText(text, wo);
+  if(minEl && !numOr0(minEl.value) && minutes) minEl.value = String(minutes);
+  if(minutes <= 0) return;
+  if(force || kcalEl.getAttribute('data-manual') !== '1' || !numOr0(kcalEl.value)){
+    kcalEl.value = String(workoutKcal(wo.met, minutes));
+  }
+}
+function workoutItemHTML(w){
+  var pending = !!bgPending[w.id];
+  return '<div class="witem" data-workout-id="' + esc(w.id) + '">' +
+    '<div class="witem-txt"><b>' + esc(w.name) + '</b>' +
+      '<span>' + (numOr0(w.minutes) > 0 ? w.minutes + '분 · ' : '') +
+        (pending ? '◌ 소모 칼로리 계산 중…' : (numOr0(w.kcal) > 0 ? fmtKcal(w.kcal) + 'kcal 소모' : '소모 칼로리 없음')) +
+        (w.memo ? ' · ' + esc(w.memo) : '') + '</span></div>' +
+    '<div class="mitem-btns">' +
+      '<button type="button" class="icon-btn del" data-workout-del="' + esc(w.id) + '" aria-label="' + esc(w.name) + ' 삭제" title="삭제">' + icon('x') + '</button>' +
+    '</div>' +
+  '</div>';
+}
+function workoutSectionHTML(date){
+  var list = workoutsOn(date);
+  var burn = workoutBurned(date);
+  var chips = WORKOUT_CHIPS.map(function(c, i){
+    var wo = workoutBestMatch(c.n);
+    var min = c.min || (wo && c.reps ? Math.max(1, Math.round(c.reps / (wo.rep || 20))) : 30);
+    var tip = wo ? fmtKcal(workoutKcal(wo.met, min)) + 'kcal' : '';
+    return '<button type="button" class="mq-chip" data-workout-chip="' + i + '" title="' + esc(tip) + '">' + esc(c.t) + '</button>';
+  }).join('');
+  var rows = list.length ? list.map(workoutItemHTML).join('') :
+    '<div class="wk-empty">아직 기록한 운동이 없어요 · 아래에 적으면 소모 칼로리가 자동으로 계산돼요</div>';
+  return '<section class="card workout-card" id="workout-card">' +
+    '<div class="wk-head"><h2>🔥 운동 기록</h2>' +
+      '<span class="nb ' + (burn > 0 ? 'ok' : 'none') + '">' + (burn > 0 ? '소모 ' + fmtKcal(burn) + 'kcal' : '기록 없음') + '</span></div>' +
+    '<div class="meal-items wk-list">' + rows + '</div>' +
+    '<form class="wk-form" data-workout-form data-date="' + date + '" autocomplete="off">' +
+      '<div class="food-box">' +
+        '<input class="input food-input" name="wname" maxlength="120" placeholder="운동 이름 검색 (예: 반려견 산책, 스쿼트 100개)" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false">' +
+        '<div class="food-sug" data-workout-sug hidden></div>' +
+      '</div>' +
+      '<div class="wk-fields">' +
+        '<label class="nutf"><span>시간(분)</span><input type="number" name="wmin" min="0" max="1440" step="1" inputmode="numeric" placeholder="분" value=""></label>' +
+        '<label class="nutf"><span>소모 칼로리</span><input type="number" name="wkcal" min="0" max="10000" step="1" inputmode="numeric" placeholder="kcal" value=""></label>' +
+      '</div>' +
+      '<input class="input wk-memo" name="wmemo" maxlength="100" placeholder="메모 (선택)" value="">' +
+      '<div class="meal-quick" aria-label="자주 하는 운동">' + chips + '</div>' +
+      '<div class="meal-actions">' +
+        '<button type="submit" class="btn primary sm">＋ 운동 추가</button>' +
+        '<button type="button" class="btn ghost sm ai-calc" data-workout-aicalc title="적은 운동을 AI가 소모 칼로리로 계산해요">✨ AI 자동계산</button>' +
+        '<span class="wk-hint">체중 ' + fmtQty(workoutWeight(), 1) + 'kg 기준 · MET × 체중 × 시간</span>' +
+      '</div>' +
+    '</form>' +
+  '</section>';
+}
+function submitWorkoutForm(form){
+  var date = form.getAttribute('data-date') || state.ui.mealDate;
+  if(!isDateKey(date)) date = todayKey();
+  var nameEl = form.elements.namedItem('wname');
+  var minEl = form.elements.namedItem('wmin');
+  var kcalEl = form.elements.namedItem('wkcal');
+  var memoEl = form.elements.namedItem('wmemo');
+  var name = String(nameEl ? nameEl.value : '').replace(/\s+/g, ' ').trim();
+  if(!name){
+    showToast('한 운동을 먼저 적어 주세요 (예: 반려견 산책)');
+    if(nameEl) nameEl.focus();
+    return;
+  }
+  var wo = workoutBestMatch(name);
+  var minutes = numOr0(minEl ? minEl.value : 0) || workoutMinutesFromText(name, wo) || 30;
+  var kcal = numOr0(kcalEl ? kcalEl.value : 0);
+  if(!kcal && wo) kcal = workoutKcal(wo.met, minutes);
+  var w = addWorkout(date, { name:name, minutes:minutes, kcal:kcal, met:wo ? wo.met : 0, memo: memoEl ? memoEl.value : '' });
+  if(!w){ showToast('운동을 추가하지 못했어요 · 다시 시도해 주세요'); return; }
+  saveData();
+  render();
+  if(kcal > 0){
+    showToast('🔥 ' + esc(w.name) + ' ' + w.minutes + '분 · ' + fmtKcal(w.kcal) + 'kcal 소모로 기록했어요');
+  } else if(aiReady()){
+    showToast('운동을 추가했어요 · ✨ AI가 소모 칼로리를 계산 중이에요');
+    aiCalcWorkoutBg(w.id, w.name);
+  } else {
+    showToast('운동을 추가했어요 · 소모 칼로리를 못 채웠어요(내장 DB에 없는 운동)', 'AI 설정', function(){ openAiSettingsModal(); });
+  }
+}
+function aiCalcWorkoutBg(id, name){
+  if(!aiReady()) return;
+  bgPending[id] = 1;
+  render();
+  aiWorkoutAnalyze(name, ai.key).then(function(res){
+    var w = findWorkout(id);
+    delete bgPending[id];
+    if(!w){ render(); return; }
+    w.kcal = Math.round(res.kcal);
+    if(res.met) w.met = res.met;
+    if(!numOr0(w.minutes) && res.minutes) w.minutes = res.minutes;
+    saveData();
+    render();
+    showToast('✨ ' + esc(w.name) + ' ' + fmtKcal(w.kcal) + 'kcal로 계산했어요');
+  }).catch(function(err){
+    delete bgPending[id];
+    render();
+    showToast(aiErrorText(err));
+  });
+}
+function aiWorkoutCalcForm(form){
+  if(!form || !form.elements) return;
+  if(aiWorkout.busy){ showToast('AI가 계산 중이에요 · 조금만 기다려 주세요'); return; }
+  var nameEl = form.elements.namedItem('wname');
+  var text = String(nameEl ? nameEl.value : '').replace(/\s+/g, ' ').trim();
+  if(!text){
+    showToast('운동을 먼저 적어 주세요 (예: 스쿼트 100개)');
+    if(nameEl) nameEl.focus();
+    return;
+  }
+  if(!aiReady()){
+    showToast('AI 자동계산은 AI 연결이 필요해요 · AI 연결 설정에서 Gemini 키를 넣어 주세요', 'AI 설정', function(){ openAiSettingsModal(); });
+    return;
+  }
+  var btn = form.querySelector('[data-workout-aicalc]');
+  var label = btn ? btn.innerHTML : '';
+  aiWorkout.busy = true;
+  if(btn){ btn.disabled = true; btn.innerHTML = '✨ 계산 중…'; }
+  hideWorkoutSuggest(form);
+  aiWorkoutAnalyze(text, ai.key).then(function(res){
+    aiWorkout.busy = false;
+    if(btn){ btn.disabled = false; btn.innerHTML = label; }
+    if(nameEl) nameEl.value = res.name;
+    var minEl = form.elements.namedItem('wmin');
+    var kcalEl = form.elements.namedItem('wkcal');
+    if(minEl) minEl.value = String(res.minutes || 30);
+    if(kcalEl){ kcalEl.value = String(res.kcal); kcalEl.setAttribute('data-manual', '1'); }
+    showToast('✨ ' + esc(res.name) + ' ' + fmtKcal(res.kcal) + 'kcal로 계산했어요 · ＋운동 추가를 누르세요');
+  }).catch(function(err){
+    aiWorkout.busy = false;
+    if(btn){ btn.disabled = false; btn.innerHTML = label; }
+    var k = err && err.kind;
+    if(k === 'key') showToast(aiErrorText(err), 'AI 설정', function(){ openAiSettingsModal(); });
+    else showToast(aiErrorText(err));
+  });
+}
+
+/* ---------------- 음식 하나만 다시 계산 (⚡ 계산) ---------------- */
+function calcMealItem(mealId, itemId){
+  var m = findMeal(mealId);
+  var it = m ? findMealItem(m, itemId) : null;
+  if(!it) return;
+  if(bgPending[it.id]){ showToast('계산 중이에요 · 조금만 기다려 주세요'); return; }
+  if(!it.name || it.name === '직접 입력'){ showToast('음식 이름을 먼저 적어 주세요 · 수정 버튼으로 이름을 넣을 수 있어요'); return; }
+  var nut = foodMatchNut(foodBestMatch(it.name));
+  if(nut){
+    it.kcal = nut.kcal; it.carb = nut.carb; it.protein = nut.protein; it.fat = nut.fat;
+    mealDerive(m);
+    saveData();
+    render();
+    showToast('⚡ ' + esc(it.name) + ' → ' + fmtKcal(nut.kcal) + 'kcal로 계산했어요');
+    return;
+  }
+  if(!aiReady()){
+    showToast('내장 DB에 없는 음식이에요 · AI 연결 설정에서 Gemini 키를 넣으면 자동 계산돼요', 'AI 설정', function(){ openAiSettingsModal(); });
+    return;
+  }
+  aiCalcMealItemBg(mealId, it.id, it.name);
+}
+function aiCalcMealItemBg(mealId, itemId, name){
+  if(!aiReady()) return;
+  bgPending[itemId] = 1;
+  render();
+  aiTextAnalyze(name, ai.key).then(function(list){
+    var m = findMeal(mealId);
+    var it = m ? findMealItem(m, itemId) : null;
+    delete bgPending[itemId];
+    if(!it || !list || !list.length){ render(); return; }
+    var one = list[0];
+    it.kcal = Math.round(one.kcal);
+    it.carb = one.carb; it.protein = one.protein; it.fat = one.fat;
+    mealDerive(m);
+    saveData();
+    render();
+    showToast('✨ ' + esc(it.name) + ' ' + fmtKcal(it.kcal) + 'kcal로 계산했어요');
+  }).catch(function(err){
+    delete bgPending[itemId];
+    render();
+    showToast(aiErrorText(err));
+  });
+}
+
+/* ---------------- 칼로리 · 영양성분 검색 모달 ---------------- */
+var fsState = { slot:'', date:'', q:'', db:[], ai:[], aiBusy:false };
+function fsRowHTML(it, kind, idx){
+  return '<button type="button" class="fs-row" data-fs-add="' + kind + ':' + idx + '">' +
+    '<span class="fr-main"><b>' + esc(it.n) + '</b>' +
+      '<i>탄 ' + fmtQty(it.cb, 1) + 'g · 단 ' + fmtQty(it.p, 1) + 'g · 지 ' + fmtQty(it.f, 1) + 'g</i></span>' +
+    '<span class="fr-kcal">' + fmtKcal(it.k) + '<small>kcal</small></span>' +
+    '<span class="fs-plus">＋ ' + esc(fsState.slot) + '</span>' +
+  '</button>';
+}
+function fsRender(){
+  var box = document.getElementById('fs-res');
+  if(!box) return;
+  var html = '';
+  if(fsState.aiBusy) html += '<div class="fs-loading">✨ AI가 칼로리·영양성분을 찾는 중…</div>';
+  if(fsState.db.length){
+    html += '<div class="fs-sec">내장 DB · ' + fsState.db.length + '건</div>' +
+      fsState.db.map(function(it, i){ return fsRowHTML(it, 'db', i); }).join('');
+  } else if(fsState.q){
+    html += '<div class="fs-empty">내장 DB에 <b>"' + esc(fsState.q) + '"</b>가 없어요 · 아래 <b>AI로 찾기</b>를 눌러 보세요</div>';
+  } else {
+    html += '<div class="fs-empty">음식 이름을 적으면 내장 음식 ' + FOOD_DB.length + '종에서 찾아 드려요.<br>예: 땅콩버터, 그릭요거트, 닭가슴살 소시지</div>';
+  }
+  if(fsState.ai.length){
+    html += '<div class="fs-sec ai">✨ AI 검색 결과</div>' +
+      fsState.ai.map(function(it, i){ return fsRowHTML(it, 'ai', i); }).join('');
+  }
+  box.innerHTML = html;
+}
+function fsLocalSearch(){
+  fsState.db = foodSearch(fsState.q, 12).map(function(it){
+    return { n:it.n, k:it.k, cb:it.cb, p:it.p, f:it.f };
+  });
+  fsRender();
+}
+function fsAiSearch(){
+  if(!fsState.q){ showToast('찾을 음식 이름을 먼저 적어 주세요'); return; }
+  if(!aiReady()){
+    showToast('AI 검색은 AI 연결이 필요해요 · AI 연결 설정에서 Gemini 키를 넣어 주세요', 'AI 설정', function(){ openAiSettingsModal(); });
+    return;
+  }
+  if(fsState.aiBusy) return;
+  fsState.aiBusy = true;
+  fsRender();
+  var btn = document.getElementById('fs-ai');
+  if(btn) btn.disabled = true;
+  aiTextAnalyze(fsState.q, ai.key).then(function(list){
+    fsState.aiBusy = false;
+    if(btn) btn.disabled = false;
+    fsState.ai = (list || []).map(function(x){ return { n:x.mealName, k:x.kcal, cb:x.carb, p:x.protein, f:x.fat }; });
+    fsRender();
+  }).catch(function(err){
+    fsState.aiBusy = false;
+    if(btn) btn.disabled = false;
+    fsRender();
+    var k = err && err.kind;
+    if(k === 'key') showToast(aiErrorText(err), 'AI 설정', function(){ openAiSettingsModal(); });
+    else showToast(aiErrorText(err));
+  });
+}
+function fsAdd(kind, idx){
+  var list = (kind === 'ai') ? fsState.ai : fsState.db;
+  var it = list[idx];
+  if(!it) return;
+  var added = addMealItem(fsState.date, fsState.slot,
+    { name:it.n, kcal:it.k, carb:it.cb, protein:it.p, fat:it.f });
+  if(!added){ showToast('추가하지 못했어요 · 다시 시도해 주세요'); return; }
+  saveData();
+  render();
+  showToast(MEAL_EMOJI[fsState.slot] + ' ' + fsState.slot + '에 ' + esc(it.n) + ' ' + fmtKcal(it.k) + 'kcal를 추가했어요');
+}
+function fsSlotButtonsHTML(){
+  return MEAL_SLOTS.map(function(s){
+    return '<button type="button" class="fs-slot' + (fsState.slot === s ? ' on' : '') + '" data-fs-slot="' + s + '">' +
+      MEAL_EMOJI[s] + ' ' + s + '</button>';
+  }).join('');
+}
+function openFoodSearchModal(slot){
+  fsState.slot = MEAL_SLOTS.indexOf(slot) >= 0 ? slot : aiSlotByTime(new Date());
+  fsState.date = state.ui.mealDate;
+  fsState.q = '';
+  fsState.db = [];
+  fsState.ai = [];
+  fsState.aiBusy = false;
+  modalOnClose = null;
+  showModal({
+    title: '🔍 칼로리 · 영양성분 검색',
+    subtitle: fullLabelWD(fsState.date) + ' · 찾은 음식을 끼니에 바로 추가해요',
+    body: '<div class="fs-slots" id="fs-slots">' + fsSlotButtonsHTML() + '</div>' +
+      '<div class="fs-bar">' +
+        '<input class="input" id="fs-q" placeholder="음식 이름 (예: 땅콩버터)" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+        '<button type="button" class="btn ghost sm" id="fs-ai">✨ AI로 찾기</button>' +
+      '</div>' +
+      '<div class="fs-res" id="fs-res"></div>' +
+      '<div class="ai-priv" style="margin-top:10px">내장 DB ' + FOOD_DB.length + '종을 먼저 찾고, 없으면 AI(Gemini)가 칼로리·탄단지를 계산해요. 숫자는 1인분 기준이에요.</div>',
+    footer: '<button type="button" class="btn ghost" data-close>닫기</button>'
+  });
+  fsRender();
+  var qEl = document.getElementById('fs-q');
+  if(qEl) qEl.addEventListener('input', function(){ fsState.q = String(qEl.value || '').trim(); fsLocalSearch(); });
+  var aiBtn = document.getElementById('fs-ai');
+  if(aiBtn) aiBtn.addEventListener('click', fsAiSearch);
+}
+
 function readNutField(form, key, cap){
   if(!form || !form.elements) return 0;
   var el = form.elements.namedItem(key);
@@ -5694,9 +6712,11 @@ function showFoodSuggest(form, q){
   var text = String(q === null || q === undefined ? '' : q).trim();
   if(!text){ hideFoodSuggest(form); return; }
   var list = foodSearch(text, 8);
-  if(!list.length){ hideFoodSuggest(form); return; }
   box.innerHTML = list.map(foodSugRowHTML).join('') +
-    '<div class="food-sug-foot">내장 음식 ' + FOOD_DB.length + '종 · 누르면 영양 숫자가 채워져요</div>';
+    '<button type="button" class="food-row ai-row" data-food-ai="1">🔍 “' + esc(text) + '” AI로 칼로리·영양성분 검색</button>' +
+    '<div class="food-sug-foot">' + (list.length
+      ? '내장 음식 ' + FOOD_DB.length + '종 · 누르면 영양 숫자가 채워져요'
+      : '내장 DB에 없어요 · AI로 찾아보세요') + '</div>';
   box.hidden = false;
   var inp = form.elements ? form.elements.namedItem('menu') : null;
   if(inp && inp.setAttribute) inp.setAttribute('aria-expanded', 'true');
@@ -5749,6 +6769,9 @@ document.addEventListener('click', function(e){
   each(document.querySelectorAll('[data-food-sug]'), function(b){
     if(!b.hidden){ b.hidden = true; b.innerHTML = ''; }
   });
+  each(document.querySelectorAll('[data-workout-sug]'), function(b){
+    if(!b.hidden){ b.hidden = true; b.innerHTML = ''; }
+  });
 });
 
 function submitMealForm(form){
@@ -5767,6 +6790,16 @@ function submitMealForm(form){
   };
   var m = mealOf(date, slot);
   var hasNut = (nut.kcal + nut.carb + nut.protein + nut.fat) > 0;
+
+  /* 숫자를 비우고 이름만 적었으면 내장 DB에서 먼저 찾아 자동으로 채웁니다 */
+  if(!hasNut && menu){
+    var nutHit = foodMatchNut(foodBestMatch(menu));
+    if(nutHit){
+      nut = nutHit;
+      hasNut = true;
+      each(NUTRIENTS, function(nu){ setFormNum(form, nu.key, nut[nu.key]); });
+    }
+  }
 
   /* 음식 없이 메모·기분만 고진 경우에는 그 두 가지만 저장해요 */
   if(!menu && !hasNut){
@@ -5791,12 +6824,18 @@ function submitMealForm(form){
   saveData();
   render();
   var tot = mealNut(added.meal);
+  if(!hasNut && aiReady()){
+    showToast(slot + '에 ' + esc(added.item.name) + '을 추가했어요 · ✨ AI가 칼로리를 계산 중이에요');
+    aiCalcMealItemBg(added.meal.id, added.item.id, added.item.name);
+    return;
+  }
   showToast(slot + '에 ' + esc(added.item.name) + ' 추가했어요' +
     (tot.kcal > 0 ? ' · ' + slot + ' 합계 ' + fmtKcal(tot.kcal) + 'kcal' : ''));
 }
 function submitGoalForm(form){
   var g = {};
   each(NUTRIENTS, function(nu){ g[nu.key] = readNutField(form, nu.key, nu.key === 'kcal' ? 9000 : 1500); });
+  g.weightKg = readNutField(form, 'weightKg', 250) || 60;
   if(g.kcal < 300){
     showToast('칼로리 목표는 300kcal 이상으로 넣어 주세요');
     return;
@@ -5804,7 +6843,7 @@ function submitGoalForm(form){
   state.goals = normGoals(g);
   saveData();
   render();
-  showToast('하루 목표를 저장했어요 · ' + fmtKcal(state.goals.kcal) + ' kcal');
+  showToast('하루 목표를 저장했어요 · ' + fmtKcal(state.goals.kcal) + ' kcal · 체중 ' + fmtQty(state.goals.weightKg,1) + 'kg');
 }
 function goalFormEl(){
   var f = document.getElementById('goal-form');
@@ -5838,6 +6877,7 @@ function resetGoalForm(){
   if(!f) return;
   var g = defaultGoals();
   each(NUTRIENTS, function(nu){ setFormNum(f, nu.key, g[nu.key]); });
+  setFormNum(f, 'weightKg', g.weightKg);
   updateGoalNote();
   showToast('기본 목표를 채웠어요 · 목표 저장을 눌러 주세요');
 }
@@ -6299,13 +7339,14 @@ var AI_TEXT_PROMPT = [
 
 var aiText = { busy:false, abort:null };
 
-function aiTextRequest(model, text, key, level){
+function aiTextRequest(model, text, key, level, prompt){
   var url = AI_API + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
   var cfg = (level === 0)
     ? { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 2048 }
     : { responseMimeType: 'application/json', maxOutputTokens: 2048 };
+  var body = prompt ? prompt : (AI_TEXT_PROMPT + '\n\n음식 기록: ' + text);
   var payload = {
-    contents: [{ role: 'user', parts: [{ text: AI_TEXT_PROMPT + '\n\n음식 기록: ' + text }] }],
+    contents: [{ role: 'user', parts: [{ text: body }] }],
     generationConfig: cfg
   };
   if(!window.fetch) return Promise.reject(aiErr('network'));
@@ -6394,6 +7435,64 @@ function aiTextAnalyze(text, key){
       var list = aiTextParse(raw);
       if(ai.model !== model){ ai.model = model; aiSave(); }
       return list;
+    }).catch(function(e){
+      lastErr = e;
+      var k = e && e.kind;
+      if(k === 'request' && level < 1){ level++; return step(); }
+      if(k === 'server' && e.status === 503){ mi++; level = 0; return step(); }
+      if(k === 'model' || k === 'request'){ mi++; level = 0; return step(); }
+      throw e;
+    });
+  }
+  return step();
+}
+
+/* ---------------- 운동 AI (소모 칼로리) ---------------- */
+var aiWorkout = { busy:false };
+function aiWorkoutPrompt(kg){
+  return [
+    '너는 운동 소모 칼로리를 계산하는 도우미야. 사용자가 적은 운동을 표준 MET(대사당량) 값으로 계산해.',
+    '설명·인사말·마크다운 없이 아래 형식의 JSON 객체 하나만 답해.',
+    '{"name":"운동명 (한국어, 30자 이내)","minutes":30,"met":3.5,"kcal":110,"note":"계산 근거 한 문장 (30자 이내)"}',
+    '규칙',
+    '- 체중은 ' + kg + 'kg으로 계산해: kcal = MET × ' + kg + ' × (분/60) × 1.05',
+    '- "스쿼트 100개", "윗몸일으키기 30회"처럼 횟수로 적었으면 1분에 20회 기준으로 시간을 환산해.',
+    '- 시간을 안 적었으면 30분으로 보고 계산해.',
+    '- kcal와 met는 숫자로 적어.',
+    '- 운동이 아니거나 알아볼 수 없으면 kcal를 0으로 두고 note에 이유를 적어.'
+  ].join('\n');
+}
+function aiWorkoutParse(raw){
+  var s = String(raw === undefined || raw === null ? '' : raw).trim();
+  if(!s) throw aiErr('format');
+  s = s.replace(/^```[a-zA-Z]*\s*/, '').replace(/```\s*$/, '').trim();
+  var i = s.indexOf('{'), j = s.lastIndexOf('}');
+  if(i >= 0 && j > i) s = s.slice(i, j + 1);
+  var o = null;
+  try { o = JSON.parse(s); } catch(e){ throw aiErr('format'); }
+  if(!o || typeof o !== 'object') throw aiErr('format');
+  var name = String(o.name || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  var minutes = Math.round(Math.min(numOr0(o.minutes), 1440));
+  var met = Math.round(numOr0(o.met) * 10) / 10;
+  var kcal = Math.round(Math.min(numOr0(o.kcal), 10000));
+  if(!kcal && met && minutes) kcal = workoutKcal(met, minutes);
+  if(!name || !kcal) throw aiErr('nofood');
+  return { name:name, minutes:minutes || 30, kcal:kcal, met:met, note:String(o.note || '').slice(0, 80) };
+}
+function aiWorkoutAnalyze(text, key){
+  var models = [];
+  var first = ai.model || AI_DEFAULT_MODEL;
+  models.push(first);
+  for(var i=0;i<AI_MODELS.length;i++){ if(AI_MODELS[i] !== first) models.push(AI_MODELS[i]); }
+  var prompt = aiWorkoutPrompt(workoutWeight()) + '\n\n운동 기록: ' + text;
+  var mi = 0, level = 0, lastErr = null;
+  function step(){
+    if(mi >= models.length) return Promise.reject(lastErr || aiErr('http'));
+    var model = models[mi];
+    return aiTextRequest(model, text, key, level, prompt).then(function(raw){
+      var res = aiWorkoutParse(raw);
+      if(ai.model !== model){ ai.model = model; aiSave(); }
+      return res;
     }).catch(function(e){
       lastErr = e;
       var k = e && e.kind;
