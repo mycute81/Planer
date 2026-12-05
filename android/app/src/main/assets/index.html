@@ -1700,6 +1700,12 @@ function workoutBestMatch(q){
       if(keys[m].name.indexOf(qb) === 0 && keys[m].name.length < hitLen){ hit = WORKOUT_DB[m]; hitLen = keys[m].name.length; }
     }
     if(hit) return hit;
+    /* 이름 중간에 들어 있어도 찾기 (예: '산책' → '반려견 산책') */
+    var mid = null, midLen = 999;
+    for(var n=0;n<WORKOUT_DB.length;n++){
+      if(keys[n].name.indexOf(qb) > 0 && keys[n].name.length < midLen){ mid = WORKOUT_DB[n]; midLen = keys[n].name.length; }
+    }
+    if(mid) return mid;
   }
   return null;
 }
@@ -6286,7 +6292,7 @@ function netSummaryHTML(date){
     '<div class="net-grid">' +
       '<div class="net-cell"><span>🍽️ 총 섭취</span><b>' + fmtKcal(n.intake) + '<small>kcal</small></b></div>' +
       '<div class="net-cell burn"><span>🔥 운동 소모</span><b>' + (n.burn > 0 ? '-' : '') + fmtKcal(n.burn) + '<small>kcal</small></b></div>' +
-      '<div class="net-cell sum"><span>➖ 순 칼로리</span><b>' + fmtKcal(n.net) + '<small>kcal</small></b>' +
+      '<div class="net-cell sum"><span>➖ 순 칼로리</span><b>' + (n.net < 0 ? '-' : '') + fmtKcal(n.net) + '<small>kcal</small></b>' +
         (any ? '<i class="nb ' + st + '">' + NUT_LABEL[st] + '</i>' : '<i class="nb none">기록 없음</i>') + '</div>' +
     '</div>' +
     '<div class="net-foot">목표 ' + fmtKcal(g.kcal) + 'kcal · ' +
