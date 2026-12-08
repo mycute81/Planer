@@ -10052,7 +10052,12 @@ function periodToday(date){
     if(cycles[i].start <= key && cycles[i].end >= key) curCycle = cycles[i];
   }
   var dday = next ? daysBetween(next.start, key) : 0;
-  var ovu = next ? shiftKey(next.start, (p.cycle || 28) - 14) : '';
+  var ovu = '';
+  for(var oc=0; oc<cycles.length; oc++){
+    var ov = shiftKey(cycles[oc].start, (p.cycle || 28) - 14);
+    if(ov >= key){ ovu = ov; break; }
+  }
+  if(!ovu && cycles.length) ovu = shiftKey(cycles[cycles.length-1].start, (p.cycle || 28) - 14);
   var last = null;
   for(var j=0;j<cycles.length;j++){ if(cycles[j].start <= key && !cycles[j].predicted) last = cycles[j]; }
   return { phase:phase, next:next, current:curCycle, dday:dday, ovu:ovu, last:last };
