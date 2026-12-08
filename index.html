@@ -1256,6 +1256,23 @@ var DEFAULT_PLACE_NAME = '부산 정관'; // BUILD_FLAG_PLACE
 var CATS = ['업무','개인','여행','집안일'];
 var CAT_ICON = {'업무':'💼','개인':'🌿','여행':'✈️','집안일':'🏠'};
 var WD = ['일','월','화','수','목','금','토'];
+/* 다이어트 확장 상수 — hydrate()보다 먼저 정의되어야 합니다(기존 저장 내용을 읽을 때 사용) */
+var CUP_ML = 250;
+var ACTIVITY_LEVELS = [
+  { key:'sed',    name:'거의 안 움직여요', mult:1.2,   note:'사무·재택 위주' },
+  { key:'light',  name:'가볍게 움직여요', mult:1.375, note:'주 1~2회 운동' },
+  { key:'normal', name:'보통',            mult:1.55,  note:'주 3~5회 운동' },
+  { key:'active', name:'활동적',           mult:1.725, note:'거의 매일 운동' },
+  { key:'very',   name:'아주 활동적',       mult:1.9,   note:'하루 2번·몸 쓰는 일' }
+];
+var POOP_STATES = ['쾌변','보통','변비','설사'];
+var DIARY_CONDS = [ ['good','😊 좋음'], ['ok','😐 보통'], ['tired','😫 피곤'], ['sick','🤒 아픔'] ];
+var BMI_BANDS = [
+  { key:'low',    label:'저체중', max:18.5 },
+  { key:'normal', label:'정상',   max:23 },
+  { key:'over',   label:'과체중', max:25 },
+  { key:'obese',  label:'비만',   max:99 }
+];
 
 /* 루틴 · 식단 · 날씨/주식 기본값 (개인정보 없음) */
 var MEAL_SLOTS = ['아침','점심','저녁','간식'];
@@ -9214,24 +9231,10 @@ function removeWatch(symbol){
      예전 데이터에 새 필드가 없어도 그대로 동작합니다.
    ===================================================================== */
 var CUP_ML = 250;
-var ACTIVITY_LEVELS = [
-  { key:'sed',    name:'거의 안 움직여요', mult:1.2,   note:'사무·재택 위주' },
-  { key:'light',  name:'가볍게 움직여요', mult:1.375, note:'주 1~2회 운동' },
-  { key:'normal', name:'보통',            mult:1.55,  note:'주 3~5회 운동' },
-  { key:'active', name:'활동적',           mult:1.725, note:'거의 매일 운동' },
-  { key:'very',   name:'아주 활동적',       mult:1.9,   note:'하루 2번·몸 쓰는 일' }
-];
-var POOP_STATES = ['쾌변','보통','변비','설사'];
-var DIARY_CONDS = [ ['good','😊 좋음'], ['ok','😐 보통'], ['tired','😫 피곤'], ['sick','🤒 아픔'] ];
-var BMI_BANDS = [
-  { key:'low',    label:'저체중', max:18.5 },
-  { key:'normal', label:'정상',   max:23 },
-  { key:'over',   label:'과체중', max:25 },
-  { key:'obese',  label:'비만',   max:99 }
-];
 function activityByKey(k){
-  for(var i=0;i<ACTIVITY_LEVELS.length;i++){ if(ACTIVITY_LEVELS[i].key === k) return ACTIVITY_LEVELS[i]; }
-  return ACTIVITY_LEVELS[2];
+  var list = ACTIVITY_LEVELS || [];
+  for(var i=0;i<list.length;i++){ if(list[i].key === k) return list[i]; }
+  return list[2] || { key:'normal', name:'보통', mult:1.55, note:'' };
 }
 function bmiOf(kg, cm){
   var h = numOr0(cm);
@@ -9275,8 +9278,7 @@ function normDaily(o){
     if(water > 0) e.water = Math.min(water, 12000);
     var poop = Math.round(numOr0(v.poop));
     if(poop > 0) e.poop = Math.min(poop, 20);
-    if(POOP_STATES.indexOf(v.poopState) >= 0) e.poopState = v.poopState;
-    if(typeof v.memo === 'string' && v.memo.trim()) e.memo = v.memo.slice(0, 600);
+    if(POOP_STATES.indexOf(v.poopState) >= 0) e.poopState = v.poopState;    if(typeof v.memo === 'string' && v.memo.trim()) e.memo = v.memo.slice(0, 600);
     if(typeof v.cond === 'string' && v.cond) e.cond = v.cond.slice(0, 12);
     if(e.water || e.poop || e.poopState || e.memo || e.cond) out[k] = e;
   }
