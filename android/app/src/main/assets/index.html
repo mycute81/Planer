@@ -1015,6 +1015,69 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .dt-goalbar span{position:absolute;top:-2px;left:100%;width:2px;height:13px;background:#b9ab9b}
 .dt-quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:1px}
 
+/* 내 신체정보 · 다신 스타일 칼로리 처방 */
+.body-card{border-color:#f3d6bf;background:linear-gradient(168deg,#fffaf5 0%,#fff 46%)}
+.body-card.flash{box-shadow:0 0 0 3px #ffd9c0,0 10px 30px rgba(212,82,31,.14)}
+.bd-form{display:flex;flex-direction:column;gap:7px}
+.bd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bd-grid .goal-f .input{text-align:right}
+.bd-key .input{border-color:#eeb287;background:#fffaf4;font-weight:800}
+.bd-period{display:flex;align-items:center;gap:3px;min-width:0}
+.bd-period .input{flex:1 1 auto;min-width:0}
+.bd-unit{border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;font-weight:800;border-radius:8px;padding:6px 7px;line-height:1;flex:0 0 auto}
+.bd-unit.on{background:var(--accent-soft);border-color:#f6c3a6;color:var(--accent-deep)}
+.bd-hint{font-size:10.5px;font-weight:750;color:var(--muted);line-height:1.6}
+.bd-hint b{color:var(--accent-deep);font-weight:800}
+.bd-report{border:1px solid #f6dcc8;background:linear-gradient(170deg,#fff8f2,#fffdfb);border-radius:13px;padding:10px 11px;display:flex;flex-direction:column;gap:10px}
+.bd-sec{display:flex;flex-direction:column;gap:6px}
+.bd-sec-h{font-size:11px;font-weight:800;color:#a4765a;letter-spacing:-.01em;display:flex;align-items:center;gap:4px}
+.bd-sec-h i{margin-left:auto;font-style:normal;font-size:10px;font-weight:750;color:var(--muted)}
+.bd-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bd-tile{border:1px solid var(--line-2);background:#fff;border-radius:11px;padding:7px 9px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.bd-tile>span{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.bd-tile>b{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.bd-tile>b small{font-size:9.5px;font-weight:750;color:var(--muted);margin-left:2px}
+.bd-tile>i{font-style:normal;font-size:9.5px;font-weight:750;color:var(--muted);line-height:1.35}
+.bd-tile.hl{background:#fff4ec;border-color:#f6cfb6}
+.bd-tile.hl>b{color:var(--accent-deep)}
+.bd-band{align-self:flex-start;font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:2px 7px;background:#f4efe8;color:#8c8175;margin-top:1px}
+.bd-rows{display:flex;flex-direction:column}
+.bd-row{display:flex;align-items:baseline;gap:6px;padding:4.5px 1px;border-bottom:1px dashed var(--line-2);font-size:11.5px;font-weight:750;color:var(--ink-2)}
+.bd-row:last-child{border-bottom:0}
+.bd-row>span{flex:0 0 auto;color:var(--muted);font-weight:800;font-size:10.5px}
+.bd-row>b{font-size:12.5px;font-weight:800;color:var(--ink);margin-left:auto;white-space:nowrap}
+.bd-row>b.hl{color:var(--accent-deep)}
+.bd-row>i{font-style:normal;font-size:10px;font-weight:750;color:var(--muted);white-space:nowrap;min-width:62px;text-align:right}
+.bd-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.bd-macro{border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.bd-macro>span{font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.bd-macro>b{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.bd-macro>b small{font-size:9px;font-weight:750;color:var(--muted);margin-left:1px}
+.bd-macro>i{font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted)}
+.bd-mbar{height:5px;border-radius:99px;background:#f3ede5;overflow:hidden}
+.bd-mbar>i{display:block;height:100%;border-radius:99px}
+.bd-warn{font-size:10.5px;font-weight:800;color:#b4551f;background:#fdefe4;border:1px solid #f6d9c2;border-radius:9px;padding:6px 8px;line-height:1.55}
+.bd-warn.ok{color:#2f7c60;background:#e9f5ef;border-color:#c9e6d7}
+.bd-empty{display:flex;flex-direction:column;gap:5px}
+.bd-empty-h{font-size:11.5px;font-weight:800;color:#a4765a}
+.bd-check{display:flex;align-items:center;gap:7px;border:1px dashed #edcdb5;background:#fff;border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:800;color:#8a7c6f}
+.bd-check b{width:17px;height:17px;border-radius:50%;background:#f4ece3;color:#a99a8b;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.bd-check i{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;color:var(--accent-deep)}
+.bd-check.done{border-style:solid;border-color:#c9e6d7;background:#f4fbf7;color:#2f7c60}
+.bd-check.done b{background:#3f9678;color:#fff}
+.bd-empty-sub{font-size:10px;font-weight:750;color:var(--muted);line-height:1.55}
+.bd-banner{background:linear-gradient(160deg,#fff4ea,#fffaf6);border-color:#f6d2b4;gap:8px}
+.bd-banner-t{display:flex;flex-direction:column;gap:3px}
+.bd-banner-t b{font-size:12.5px;font-weight:800;color:var(--accent-deep);letter-spacing:-.01em}
+.bd-banner-t span{font-size:10.5px;font-weight:750;color:#8a7c6f;line-height:1.55}
+.bd-banner .mini-btn{background:#fff;border-color:#f3c6a6;color:var(--accent-deep);font-size:12px;padding:7px 10px}
+.bd-formula{font-size:10px;font-weight:700;color:var(--muted);line-height:1.7}
+.bd-formula summary{font-size:10.5px;font-weight:800;color:var(--muted);cursor:pointer}
+.bd-formula div{margin-top:4px}
+.wt-badge.link{cursor:pointer;border:1px dashed #e6cfbc;background:#fff8f0;color:#a45a1e}
+.wt-info{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;font-weight:750;color:var(--muted)}
+.wt-info b{color:var(--ink-2);font-weight:800}
+
 /* 탄단지 밸런스 */
 .bl-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bl-modes{margin-left:auto;display:flex;gap:2px;background:#f4efe8;border-radius:99px;padding:2px}
@@ -1060,6 +1123,7 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .wt-badge.low{background:#eef2fb;color:#3f62a8}
 .wt-badge.normal{background:#e7f4ee;color:#2f7c60}
 .wt-badge.over{background:#fdf3e2;color:#a4731c}
+.wt-badge.pre{background:#fdede2;color:#c1622a}
 .wt-badge.obese{background:#fdece9;color:#bf4530}
 .wt-chart{background:#fffdfa;border:1px solid var(--line-2);border-radius:12px;padding:6px 4px 2px;max-width:540px;margin-left:auto;margin-right:auto;width:100%}
 .wt-chart svg{width:100%;height:auto;display:block}
@@ -1130,30 +1194,19 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .qty-row input{width:56px;min-height:26px;text-align:right;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 5px;background:#fff}
 .qty-in{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--muted)}
 .blist{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto}
-.gp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-@media (max-width:520px){.gp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .brow{display:flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:10px;padding:6px 8px;background:#fffdfa}
 .brow .t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
 .brow .t b{font-size:12.5px;font-weight:800;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .brow .t span{font-size:10.5px;font-weight:750;color:var(--muted)}
-.gp-preview{margin-top:11px;border:1px solid #f6d6c0;background:linear-gradient(160deg,#fff8f2,#fffdfb);border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:7px}
-.gp-bmi{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:800;color:var(--ink-2)}
-.gp-bmi b{font-size:22px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
-.gp-bmi .band{font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px}
-.gp-line{font-size:11.5px;font-weight:750;color:var(--ink-2);line-height:1.6}
-.gp-line b{font-weight:800;color:var(--accent-deep)}
-.gp-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.gp-macro{border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:6px 7px;text-align:center}
-.gp-macro span{display:block;font-size:9.5px;font-weight:800;color:var(--muted)}
-.gp-macro b{font-size:13px;font-weight:800}
-.gp-warn{font-size:10.5px;font-weight:800;color:#b4551f;background:#fdefe4;border-radius:8px;padding:5px 8px;line-height:1.5}
 .wk-gauge{display:flex;align-items:center;gap:7px}
 .wk-gauge .bar{flex:1 1 auto;height:9px;border-radius:99px;background:#f3ede5;overflow:hidden}
 .wk-gauge .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f0a08c,#d4521f)}
 .wk-gauge .pct{font-size:10.5px;font-weight:800;color:#b4551f;white-space:nowrap}
 @media (max-width:560px){
   .life-grid{gap:7px}
+  .bd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bd-tile>b{font-size:16px}
   .wt-form{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dt-kpi b{font-size:15px}
   .dtcal-cell{min-height:31px;font-size:10px}
@@ -1268,10 +1321,11 @@ var ACTIVITY_LEVELS = [
 var POOP_STATES = ['쾌변','보통','변비','설사'];
 var DIARY_CONDS = [ ['good','😊 좋음'], ['ok','😐 보통'], ['tired','😫 피곤'], ['sick','🤒 아픔'] ];
 var BMI_BANDS = [
-  { key:'low',    label:'저체중', max:18.5 },
-  { key:'normal', label:'정상',   max:23 },
-  { key:'over',   label:'과체중', max:25 },
-  { key:'obese',  label:'비만',   max:99 }
+  { key:'low',    label:'저체중',      max:18.5 },
+  { key:'normal', label:'정상',        max:23 },
+  { key:'over',   label:'과체중',      max:25 },
+  { key:'pre',    label:'비만전단계',  max:30 },
+  { key:'obese',  label:'비만',        max:99 }
 ];
 
 /* 루틴 · 식단 · 날씨/주식 기본값 (개인정보 없음) */
@@ -2358,7 +2412,8 @@ function defaultUI(){
     balMode: 'pct',
     wtRange: '30',
     periodMonth: monthOf(todayKey()),
-    periodMode: 'start'
+    periodMode: 'start',
+    dietPeriodUnit: 'week'
   };
 }
 
@@ -2407,10 +2462,11 @@ function hydrate(data){
   var wtRange = (ui.wtRange === '7' || ui.wtRange === '30' || ui.wtRange === 'all') ? ui.wtRange : '30';
   var pMonth = isMonthKey(ui.periodMonth) ? String(ui.periodMonth) : monthOf(todayKey());
   var pMode = ui.periodMode === 'end' ? 'end' : 'start';
+  var periodUnit = ui.dietPeriodUnit === 'day' ? 'day' : 'week';
 
   state.savedAt = typeof data.savedAt === 'string' ? data.savedAt : null;
   state.ui = { view:view, selectedDate:sel, cal:cal, laterMonth:lm, routineDate:rDate, routineMonth:rMonth, routineSel:rSel, mealDate:mDate,
-    dietMonth:dMonth, balMode:balMode, wtRange:wtRange, periodMonth:pMonth, periodMode:pMode };
+    dietMonth:dMonth, balMode:balMode, wtRange:wtRange, periodMonth:pMonth, periodMode:pMode, dietPeriodUnit:periodUnit };
 }
 
 var seededNow = false;
@@ -5712,6 +5768,7 @@ document.addEventListener('input', function(e){
   }
   var gf = e.target && e.target.form;
   if(gf && gf.id === 'goal-form') updateGoalNote();
+  if(gf && gf.id === 'body-form') refreshBodyReport(gf);
 });
 
 document.addEventListener('change', function(e){
@@ -5741,6 +5798,9 @@ document.addEventListener('change', function(e){
   if(e.target && e.target.id === 'market-preset'){
     var symEl = document.getElementById('market-symbol');
     if(symEl && e.target.value) symEl.value = e.target.value;
+  }
+  if(e.target && e.target.form && e.target.form.id === 'body-form'){
+    saveBodyProfile(e.target.form);
   }
 });
 
@@ -6536,8 +6596,10 @@ function viewMeals(){
         '<button type="button" class="btn ghost sm" data-meal-search>🔍 칼로리 · 영양성분 검색</button>' +
       '</div>' +
     '</div>' +
+    bodySetupBannerHTML() +
     aiCardHTML() +
     dietDashHTML(date) +
+    bodyCardHTML() +
     lifeCardHTML(date) +
     '<div class="meal-grid">' + slots + '</div>' +
     workoutSectionHTML(date) +
@@ -6730,7 +6792,7 @@ function workoutSectionHTML(date){
     ? '<div class="wk-gauge"><span class="dt-sub" style="flex:0 0 auto">운동 목표 ' + fmtKcal(burnGoal) + 'kcal</span>' +
         '<span class="bar"><i style="width:' + Math.min(100, pct) + '%"></i></span>' +
         '<span class="pct">' + pct + '% · ' + fmtKcal(burn) + 'kcal</span></div>'
-    : '<div class="wk-gauge"><span class="dt-sub">목표 운동 칼로리를 정하려면 🎯 목표 · 칼로리 처방을 눌러 주세요</span></div>';
+    : '<div class="wk-gauge"><span class="dt-sub">목표 운동 칼로리를 정하려면 <b>🎯 내 신체정보 · 칼로리 처방</b>에서 계산해 보세요</span></div>';
   return '<section class="card workout-card" id="workout-card">' +
     '<div class="wk-head"><h2>🔥 운동 기록</h2>' +
       '<span class="nb ' + (burn > 0 ? 'ok' : 'none') + '">' + (burn > 0 ? '소모 ' + fmtKcal(burn) + 'kcal' : '기록 없음') + '</span></div>' +
@@ -9249,7 +9311,7 @@ function bmiBand(bmi){
 
 /* ---------- 정규화 (예전 데이터가 없어도 안전) ---------- */
 function defaultProfile(){
-  return { sex:'여', age:0, heightCm:0, currentKg:0, targetKg:0, weeks:12, activity:'normal', prescribed:false, startKg:0, updatedAt:0 };
+  return { sex:'여', age:0, heightCm:0, currentKg:0, targetKg:0, weeks:12, periodDays:84, activity:'normal', prescribed:false, startKg:0, updatedAt:0 };
 }
 function normProfile(p){
   var out = defaultProfile();
@@ -9260,7 +9322,11 @@ function normProfile(p){
   var cw = round1(numOr0(p.currentKg)); if(cw >= 25 && cw <= 300) out.currentKg = cw;
   var tw = round1(numOr0(p.targetKg)); if(tw >= 25 && tw <= 300) out.targetKg = tw;
   var sw = round1(numOr0(p.startKg)); if(sw >= 25 && sw <= 300) out.startKg = sw;
-  var w = Math.round(numOr0(p.weeks)); out.weeks = (w >= 1 && w <= 104) ? w : 12;
+  var w = Math.round(numOr0(p.weeks)); if(!(w >= 1 && w <= 104)) w = 12;
+  var pd = Math.round(numOr0(p.periodDays));
+  if(!(pd >= 7 && pd <= 728)) pd = w * 7;
+  out.periodDays = pd;
+  out.weeks = Math.max(1, Math.min(104, Math.round(pd / 7)));
   out.activity = activityByKey(p.activity).key;
   out.prescribed = p.prescribed === true;
   out.updatedAt = Number(p.updatedAt) || 0;
@@ -9476,45 +9542,72 @@ function currentKgFor(){
   return (w && w.kg) ? w.kg : (numOr0(state.profile.currentKg) || numOr0(state.goals.weightKg) || 60);
 }
 
-/* ---------- 칼로리 처방 ---------- */
+/* ---------- 칼로리 처방 (다신 스타일 상세 계산) ---------- */
+var BAND_TONE = { low:'#3f62a8', normal:'#2f7c60', over:'#a4731c', pre:'#c1622a', obese:'#bf4530' };
+function bodyCurrentKg(){
+  var v = numOr0(state.profile.currentKg);
+  if(v > 0) return v;
+  var w = latestWeight();
+  return (w && w.kg) ? w.kg : 0;
+}
 function prescribe(prof){
   var p = prof || state.profile || defaultProfile();
-  var kg = numOr0(p.currentKg) || currentKgFor();
+  var kg = numOr0(p.currentKg);
+  if(!(kg > 0)){ var lw = latestWeight(); kg = (lw && lw.kg) ? lw.kg : 0; }
   var h = numOr0(p.heightCm);
-  var age = numOr0(p.age) || 40;
+  if(!(h >= 100 && h <= 250)) h = 0;
+  if(!(kg >= 25 && kg <= 300)) kg = 0;
+  var ageKnown = numOr0(p.age) > 0;
+  var age = ageKnown ? Math.round(numOr0(p.age)) : 40;
   var sex = p.sex === '남' ? '남' : '여';
   var act = activityByKey(p.activity);
   var bmi = bmiOf(kg, h);
-  var bmr = (h > 0) ? (10*kg + 6.25*h - 5*age + (sex === '남' ? 5 : -161)) : 0;
+  var band = bmiBand(bmi);
+  var bmr = (h > 0 && kg > 0) ? (10*kg + 6.25*h - 5*age + (sex === '남' ? 5 : -161)) : 0;
   var tdee = bmr > 0 ? bmr * act.mult : 0;
+  var stdKg = h > 0 ? round1(Math.pow(h/100, 2) * (sex === '남' ? 22 : 21)) : 0;
+  var nimMin = h > 0 ? round1(Math.pow(h/100, 2) * 18.5) : 0;
+  var nimMax = h > 0 ? round1(Math.pow(h/100, 2) * 22.9) : 0;
   var target = numOr0(p.targetKg);
+  if(!(target >= 25 && target <= 300)) target = 0;
   var diff = (target > 0 && kg > 0) ? round1(kg - target) : 0;
-  var weeks = numOr0(p.weeks) || 12;
-  var days = weeks * 7;
-  var needKcal = diff * 7700;
-  var wantDaily = days > 0 ? needKcal / days : 0;
+  var pd = Math.round(numOr0(p.periodDays));
+  if(!(pd >= 7 && pd <= 728)) pd = Math.max(7, Math.min(728, Math.round((numOr0(p.weeks) || 12) * 7)));
+  var weeks = round1(pd / 7);
+  var needKcal = Math.round(diff * 7700);
+  var wantDaily = needKcal > 0 ? needKcal / pd : 0;
   var minKcal = (sex === '남') ? 1500 : 1200;
-  var maxDef = tdee > 0 ? Math.max(0, tdee - minKcal) : 0;
-  var deficit = Math.max(0, Math.min(wantDaily, maxDef, 1000));
-  var kcal = tdee > 0 ? Math.round((tdee - deficit) / 10) * 10 : DEFAULT_GOALS.kcal;
+  var capByMin = tdee > 0 ? Math.max(0, tdee - minKcal) : 1000;
+  var deficit = Math.round(Math.max(0, Math.min(wantDaily, capByMin, 1000)));
+  var kcal = tdee > 0 ? Math.floor((tdee - deficit) / 10) * 10 : DEFAULT_GOALS.kcal;
   if(kcal < minKcal) kcal = minKcal;
   var tw = target > 0 ? target : kg;
-  var protein = Math.round(tw * 1.6);
+  var protein = Math.max(40, Math.round(tw * 1.6));
   var fat = Math.round(kcal * 0.25 / 9);
   var carb = Math.max(50, Math.round((kcal - protein*4 - fat*9) / 4));
-  var burnKcal = Math.round(Math.max(150, Math.min(600, (deficit || 300) * 0.4)) / 10) * 10;
-  var waterMl = Math.round(((kg > 0 ? kg : 60) * 35) / 100) * 100;
-  var weeksNeed = (deficit > 0 && needKcal > 0) ? Math.ceil(needKcal / deficit / 7) : 0;
+  var macroK = carb*4 + protein*4 + fat*9;
+  var carbPct = Math.round(carb*4 / macroK * 100);
+  var proteinPct = Math.round(protein*4 / macroK * 100);
+  var fatPct = Math.max(0, 100 - carbPct - proteinPct);
+  var burnKcal = deficit > 0 ? Math.round(Math.max(150, Math.min(500, deficit * 0.4)) / 10) * 10 : 200;
+  var waterMl = Math.round(Math.max(1200, Math.min(4000, (kg > 0 ? kg : 60) * 35)) / 100) * 100;
+  var weeklyLoss = round1(deficit * 7 / 7700);
+  var weeksNeed = (needKcal > 0 && deficit > 0) ? Math.ceil(needKcal / deficit / 7) : 0;
+  var endKey = shiftKey(todayKey(), pd);
+  var tooFast = (diff > 0 && wantDaily > 1000);
+  var underMin = (diff > 0 && capByMin > 0 && wantDaily > capByMin + 1);
   return {
-    kg: kg, target: target, diff: diff, weeks: weeks,
-    bmi: bmi, band: bmiBand(bmi),
-    bmr: Math.round(bmr), tdee: Math.round(tdee),
-    kcal: kcal, carb: carb, protein: protein, fat: fat,
-    burnKcal: burnKcal, waterMl: waterMl,
-    dailyDef: Math.round(deficit), wantDaily: Math.round(wantDaily),
-    needKcal: Math.round(needKcal), weeksNeed: weeksNeed,
-    tooFast: (wantDaily > 0 && deficit > 0 && wantDaily > deficit + 1) || (wantDaily > 1000),
-    maintain: diff <= 0
+    sex:sex, age:age, ageKnown:ageKnown, heightCm:h, kg:kg, target:target, diff:diff,
+    weeks:weeks, days:pd, endKey:endKey, endLabel:fullLabel(endKey),
+    bmi:bmi, band:band, stdKg:stdKg, nimMin:nimMin, nimMax:nimMax,
+    bmr:Math.round(bmr), tdee:Math.round(tdee), actName:act.name, actMult:act.mult,
+    kcal:kcal, carb:carb, protein:protein, fat:fat,
+    carbPct:carbPct, proteinPct:proteinPct, fatPct:fatPct,
+    burnKcal:burnKcal, waterMl:waterMl,
+    dailyDef:deficit, wantDaily:Math.round(wantDaily), needKcal:needKcal,
+    weeklyLoss:weeklyLoss, weeksNeed:weeksNeed,
+    tooFast:tooFast, underMin:underMin, maintain:diff <= 0,
+    lowBmi:(bmi > 0 && bmi < 18.5), minKcal:minKcal, capByMin:Math.round(capByMin)
   };
 }
 
@@ -9616,7 +9709,7 @@ function dietDashHTML(date){
     '</div>' +
     macroBalanceHTML(date) +
     '<div class="dt-quick">' +
-      '<button type="button" class="mini-btn" data-gp-open="1">🎯 목표 · 칼로리 처방</button>' +
+      '<button type="button" class="mini-btn" data-gp-open="1">🎯 신체정보 · 칼로리 처방</button>' +
       '<button type="button" class="mini-btn" data-meal-yesterday="1">🍱 어제 식단 불러오기</button>' +
       '<button type="button" class="mini-btn" data-workout-yesterday="1">🏃 어제 운동 불러오기</button>' +
       '<button type="button" class="mini-btn" data-food-manage="1">★ 자주 먹는 음식 · 내 음식</button>' +
@@ -9878,6 +9971,7 @@ function weightCardHTML(date){
   var rng = weightRange();
   var pts = weightPoints(rng);
   var goalKg = numOr0(state.profile.targetKg);
+  var wtPr = prescribe();
   var rows = [];
   var recent = state.weights.slice(-6).reverse();
   for(var i=0;i<recent.length;i++){
@@ -9895,7 +9989,7 @@ function weightCardHTML(date){
     '<div class="wt-top">' +
       '<span class="wt-big">' + fmtQty(kg, 1) + '<small>kg</small></span>' +
       (delta !== 0 ? '<span class="wt-delta ' + (delta < 0 ? 'down' : 'up') + '">' + (delta < 0 ? '▼' : '▲') + ' ' + fmtQty(Math.abs(delta), 1) + 'kg (시작 대비)</span>' : '') +
-      (bmi > 0 ? '<span class="wt-badge ' + band.key + '">BMI ' + fmtQty(bmi, 1) + ' · ' + band.label + '</span>' : '<span class="wt-badge">키를 넣으면 BMI가 나와요</span>') +
+      (bmi > 0 ? '<span class="wt-badge ' + band.key + '">BMI ' + fmtQty(bmi, 1) + ' · ' + band.label + '</span>' : '<button type="button" class="wt-badge link" data-body-focus="heightCm">키를 넣으면 BMI가 나와요 · 입력하기</button>') +
     '</div>' +
     (latest && (latest.muscle || latest.fatKg || latest.fatPct)
       ? '<div class="dt-sub">' +
@@ -9923,6 +10017,12 @@ function weightCardHTML(date){
       '</div>' +
     '</form>' +
     (rows.length ? '<div class="wt-list">' + rows.join('') + '</div>' : '') +
+    '<div class="wt-info">' +
+      '<span>키 <b>' + (bio > 0 ? fmtQty(bio, 1) + 'cm' : '미입력') + '</b></span>' +
+      '<span>목표 <b>' + (goalKg > 0 ? fmtQty(goalKg, 1) + 'kg' : '미설정') + '</b></span>' +
+      (wtPr.bmr > 0 ? '<span>기초대사량 <b>' + fmtKcal(wtPr.bmr) + 'kcal</b></span>' : '') +
+      '<button type="button" class="mini-btn" data-body-focus="' + (bio > 0 ? 'targetKg' : 'heightCm') + '" style="margin-left:auto">✏️ 신체정보 · 칼로리 처방</button>' +
+    '</div>' +
     '<div class="dt-sub">체중을 저장하면 운동 소모 칼로리 계산에도 이 체중이 쓰여요</div>' +
   '</section>';
 }
@@ -10103,112 +10203,281 @@ function periodCardHTML(date){
   '</section>';
 }
 
-/* ---------- 목표 · 칼로리 처방 모달 ---------- */
-function goalPlanPreviewHTML(pr){
-  var band = pr.band;
-  var tone = { low:'#3f62a8', normal:'#2f7c60', over:'#a4731c', obese:'#bf4530' }[band.key] || '#8c8175';
-  var lines = [];
-  if(pr.tdee > 0){
-    lines.push('기초대사량 <b>' + fmtKcal(pr.bmr) + 'kcal</b> · 하루 소비 <b>' + fmtKcal(pr.tdee) + 'kcal</b> (활동량 반영)');
-  }
-  if(pr.maintain){
-    lines.push('목표 체중이 지금과 같거나 높아요 · 지금 체중을 유지하는 칼로리로 잡았어요');
-  } else if(pr.diff > 0){
-    lines.push(pr.weeks + '주 동안 <b>' + fmtQty(pr.diff, 1) + 'kg</b> 감량 → 하루 <b>' + fmtKcal(pr.dailyDef) + 'kcal</b> 적게 먹기');
-  }
-  lines.push('하루 식사 <b>' + fmtKcal(pr.kcal) + 'kcal</b> · 운동 <b>' + fmtKcal(pr.burnKcal) + 'kcal</b> · 물 <b>' + pr.waterMl + 'ml</b>');
-  var warn = '';
-  if(pr.tooFast){
-    warn = '<div class="gp-warn">이 기간은 너무 빨라요 · 하루 ' + fmtKcal(pr.wantDaily) + 'kcal를 줄여야 해서 몸에 무리가 갈 수 있어요. ' +
-      (pr.weeksNeed ? '약 ' + pr.weeksNeed + '주(주 0.5~1kg)를 권해요.' : '주 0.5~1kg 감량을 권해요.') + '</div>';
-  } else if(pr.diff <= 0){
-    warn = '<div class="gp-warn">감량 목표가 없어 유지 칼로리로 계산했어요 · 목표 체중을 지금보다 낮게 넣으면 감량 처방이 나와요.</div>';
-  }
-  if(!pr.tdee){
-    warn = '<div class="gp-warn">키·나이를 넣으면 기초대사량과 하루 소비 칼로리까지 계산해 드려요 · 지금은 기본 목표값으로 보여요.</div>';
-  }
-  return '<div class="gp-bmi">BMI <b>' + (pr.bmi > 0 ? fmtQty(pr.bmi, 1) : '—') + '</b>' +
-      (pr.bmi > 0 ? '<span class="band" style="background:' + tone + '1a;color:' + tone + '">' + band.label + '</span>' : '') +
-      '<span style="margin-left:auto;font-weight:750;color:var(--muted)">' + (pr.kg > 0 ? fmtQty(pr.kg,1) + 'kg' : '') + (pr.target > 0 ? ' → ' + fmtQty(pr.target,1) + 'kg' : '') + '</span>' +
-    '</div>' +
-    lines.map(function(x){ return '<div class="gp-line">' + x + '</div>'; }).join('') +
-    '<div class="gp-macros">' +
-      '<div class="gp-macro"><span>탄수화물</span><b>' + pr.carb + 'g</b></div>' +
-      '<div class="gp-macro"><span>단백질</span><b>' + pr.protein + 'g</b></div>' +
-      '<div class="gp-macro"><span>지방</span><b>' + pr.fat + 'g</b></div>' +
-    '</div>' + warn;
+/* ---------- 내 신체정보 · 다신 스타일 칼로리 처방 카드 ---------- */
+function bodyUnit(){ return state.ui.dietPeriodUnit === 'day' ? 'day' : 'week'; }
+function bodyPeriodValue(p){
+  var pd = Math.round(numOr0(p.periodDays));
+  if(!(pd >= 7 && pd <= 728)) pd = Math.round((numOr0(p.weeks) || 12) * 7);
+  return bodyUnit() === 'day' ? pd : Math.round(pd / 7);
 }
-function goalPlanReadForm(form){
-  var v = function(n){ var el = form.elements.namedItem(n); return el ? el.value : ''; };
-  var p = {
+function bodyReadForm(form){
+  var v = function(n){ var el = (form && form.elements) ? form.elements.namedItem(n) : null; return el ? el.value : ''; };
+  var unit = bodyUnit();
+  var per = numOr0(v('period')) || (unit === 'day' ? 84 : 12);
+  var pd = unit === 'day' ? Math.round(per) : Math.round(per * 7);
+  pd = Math.max(7, Math.min(728, pd));
+  return {
     sex: v('sex') === '남' ? '남' : '여',
-    age: numOr0(v('age')),
-    heightCm: numOr0(v('heightCm')),
-    currentKg: numOr0(v('currentKg')),
-    targetKg: numOr0(v('targetKg')),
-    weeks: numOr0(v('weeks')) || 12,
-    activity: v('activity') || 'normal'
+    age: Math.round(numOr0(v('age'))),
+    heightCm: round1(numOr0(v('heightCm'))),
+    currentKg: round1(numOr0(v('currentKg'))) || bodyCurrentKg(),
+    targetKg: round1(numOr0(v('targetKg'))),
+    periodDays: pd,
+    weeks: Math.max(1, Math.round(pd / 7)),
+    activity: v('activity') || 'normal',
+    prescribed: state.profile.prescribed === true,
+    startKg: state.profile.startKg,
+    updatedAt: Date.now()
   };
-  return p;
 }
-function openGoalPlanModal(){
+function bdRow(label, value, note, hl){
+  return '<div class="bd-row"><span>' + label + '</span>' +
+    '<b class="' + (hl ? 'hl' : '') + '">' + value + '</b>' +
+    (note ? '<i>' + note + '</i>' : '') + '</div>';
+}
+function bodyMacroHTML(label, gram, pct, color){
+  return '<div class="bd-macro"><span>' + label + '</span>' +
+    '<b>' + gram + '<small>g</small></b>' +
+    '<i>' + pct + '% · ' + fmtKcal(gram * (label === '지방' ? 9 : 4)) + 'kcal</i>' +
+    '<div class="bd-mbar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%;background:' + color + '"></i></div>' +
+  '</div>';
+}
+function bodyWarnHTML(pr){
+  var list = [];
+  if(pr.lowBmi) list.push('지금 BMI는 저체중이에요 · 감량보다 지금 체중 유지와 근육량 늘리기를 권해요.');
+  if(pr.maintain) list.push('목표 체중이 지금과 같거나 높아 유지 칼로리로 계산했어요 · 목표를 더 낮게 넣으면 감량 처방이 나와요.');
+  if(pr.tooFast){
+    list.push('이 기간은 너무 빨라요 · 하루 ' + fmtKcal(pr.wantDaily) + 'kcal를 줄여야 해서 몸에 무리가 갈 수 있어요.' +
+      (pr.weeksNeed ? ' 약 ' + pr.weeksNeed + '주(주 0.5~1kg)를 권해요.' : ''));
+  } else if(pr.underMin){
+    list.push('기간이 짧아 최소 섭취 칼로리(' + fmtKcal(pr.minKcal) + 'kcal)보다 적게 먹어야 해요 · 권장 기간은 약 ' + pr.weeksNeed + '주예요.');
+  }
+  if(!pr.tooFast && pr.diff > 0 && pr.weeklyLoss > 1){
+    list.push('주 ' + fmtQty(pr.weeklyLoss, 1) + 'kg은 빠른 편이에요 · 주 0.5~1kg 속도를 권해요. 무리하면 근손실·요요가 올 수 있어요.');
+  }
+  if(!list.length) return '';
+  return '<div class="bd-warn">⚠️ ' + list.join(' ') + '</div>';
+}
+function bodyReportHTML(pr){
+  var tone = BAND_TONE[pr.band.key] || '#8c8175';
+  var out = '';
+  /* 아직 계산할 수 없을 때 — 무엇을 넣어야 하는지 먼저 안내 */
+  if(!(pr.heightCm > 0) || !(pr.kg > 0)){
+    return '<div class="bd-empty">' +
+      '<div class="bd-empty-h">📝 세 가지만 넣으면 아래에 처방이 바로 나와요</div>' +
+      '<div class="bd-check' + (pr.heightCm > 0 ? ' done' : '') + '"><b>' + (pr.heightCm > 0 ? '✓' : '1') + '</b> 키(cm)' + (pr.heightCm > 0 ? ' <i>' + fmtQty(pr.heightCm, 1) + 'cm</i>' : '') + '</div>' +
+      '<div class="bd-check' + (pr.kg > 0 ? ' done' : '') + '"><b>' + (pr.kg > 0 ? '✓' : '2') + '</b> 현재 체중(kg)' + (pr.kg > 0 ? ' <i>' + fmtQty(pr.kg, 1) + 'kg</i>' : '') + '</div>' +
+      '<div class="bd-check' + (pr.target > 0 ? ' done' : '') + '"><b>' + (pr.target > 0 ? '✓' : '3') + '</b> 목표 체중(kg) · 다이어트 기간' + (pr.target > 0 ? ' <i>' + fmtQty(pr.target, 1) + 'kg</i>' : '') + '</div>' +
+      '<div class="bd-empty-sub">나이·평소 활동량까지 넣으면 기초대사량과 하루 총 소비(TDEE)가 더 정확해져요.</div>' +
+    '</div>';
+  }
+  /* 체중 · 비만도 */
+  out += '<div class="bd-sec">' +
+      '<div class="bd-sec-h">📊 체중 · 비만도</div>' +
+      '<div class="bd-tiles">' +
+        '<div class="bd-tile"><span>BMI 지수</span>' +
+          '<b>' + (pr.bmi > 0 ? fmtQty(pr.bmi, 1) : '—') + '</b>' +
+          '<i class="bd-band"' + (pr.bmi > 0 ? ' style="background:' + tone + '1a;color:' + tone + '"' : '') + '>' +
+            (pr.bmi > 0 ? pr.band.label : '키를 넣어 주세요') + '</i>' +
+        '</div>' +
+        '<div class="bd-tile"><span>표준 체중</span>' +
+          '<b>' + (pr.stdKg > 0 ? fmtQty(pr.stdKg, 1) : '—') + '<small>kg</small></b>' +
+          '<i>' + (pr.nimMin > 0 ? '정상 ' + fmtQty(pr.nimMin, 1) + '~' + fmtQty(pr.nimMax, 1) + 'kg' : (pr.sex === '남' ? '키²×22 기준' : '키²×21 기준')) + '</i>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  /* 에너지 대사 */
+  out += '<div class="bd-sec">' +
+      '<div class="bd-sec-h">🔥 에너지 대사 <i>' + (pr.ageKnown ? '만 ' + pr.age + '세 · ' + (pr.sex === '남' ? '남성' : '여성') : '나이를 넣으면 더 정확해요') + '</i></div>' +
+      '<div class="bd-tiles">' +
+        '<div class="bd-tile"><span>기초대사량 BMR</span>' +
+          '<b>' + (pr.bmr > 0 ? fmtKcal(pr.bmr) : '—') + '<small>kcal</small></b>' +
+          '<i>가만히 있어도 쓰는 칼로리</i>' +
+        '</div>' +
+        '<div class="bd-tile"><span>하루 총 소비 TDEE</span>' +
+          '<b>' + (pr.tdee > 0 ? fmtKcal(pr.tdee) : '—') + '<small>kcal</small></b>' +
+          '<i>' + esc(pr.actName) + ' ×' + pr.actMult + '</i>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  /* 감량 계획 */
+  out += '<div class="bd-sec">' +
+      '<div class="bd-sec-h">🎯 감량 계획 <i>' + (pr.weeks === Math.round(pr.weeks) ? Math.round(pr.weeks) : pr.weeks) + '주 · ' + pr.days + '일</i></div>' +
+      '<div class="bd-rows">' +
+        bdRow('목표 체중', fmtQty(pr.kg, 1) + 'kg → ' + (pr.target > 0 ? fmtQty(pr.target, 1) + 'kg' : '미설정'),
+          pr.diff > 0 ? '-' + fmtQty(pr.diff, 1) + 'kg' : (pr.diff < 0 ? '+' + fmtQty(-pr.diff, 1) + 'kg' : '유지'), true) +
+        bdRow(pr.diff > 0 ? '목표 달성 예상일' : '목표 기간 종료일', pr.endLabel, pr.days + '일 뒤') +
+        bdRow('하루 적자 목표', (pr.dailyDef > 0 ? '-' : '') + fmtKcal(pr.dailyDef) + 'kcal',
+          pr.weeklyLoss > 0 ? '주 ' + fmtQty(pr.weeklyLoss, 1) + 'kg' : '유지') +
+        bdRow('필요 총 감량 열량', pr.needKcal > 0 ? fmtKcal(pr.needKcal) + 'kcal' : '—', '1kg=7,700kcal') +
+      '</div>' +
+    '</div>';
+  /* 하루 처방 */
+  out += '<div class="bd-sec">' +
+      '<div class="bd-sec-h">🍽️ 하루 처방 <i>' + (pr.tdee > 0 ? 'TDEE ' + fmtKcal(pr.tdee) + 'kcal 기준' : '기본값으로 계산') + '</i></div>' +
+      '<div class="bd-tiles">' +
+        '<div class="bd-tile hl"><span>하루 섭취 칼로리</span><b>' + fmtKcal(pr.kcal) + '<small>kcal</small></b><i>식사 목표</i></div>' +
+        '<div class="bd-tile hl"><span>하루 운동 소모</span><b>' + fmtKcal(pr.burnKcal) + '<small>kcal</small></b><i>운동 목표</i></div>' +
+      '</div>' +
+      '<div class="bd-macros">' +
+        bodyMacroHTML('탄수화물', pr.carb, pr.carbPct, '#e8a13c') +
+        bodyMacroHTML('단백질', pr.protein, pr.proteinPct, '#3f9678') +
+        bodyMacroHTML('지방', pr.fat, pr.fatPct, '#c2543f') +
+      '</div>' +
+      '<div class="bd-rows">' +
+        bdRow('물 권장량', fmtKcal(pr.waterMl) + 'ml', '체중 × 35ml') +
+        bdRow('단백질 기준', '목표체중 × 1.6g', fmtQty(pr.target > 0 ? pr.target : pr.kg, 1) + 'kg 기준') +
+      '</div>' +
+    '</div>';
+  out += bodyWarnHTML(pr);
+  out += '<details class="bd-formula"><summary>계산식 보기</summary><div>' +
+      'BMI = 체중 ÷ (키 m)² · 표준체중 = 키 m² × ' + (pr.sex === '남' ? '22' : '21') + '<br>' +
+      '기초대사량 = 10×체중 + 6.25×키 − 5×나이 ' + (pr.sex === '남' ? '+ 5' : '− 161') + ' (Mifflin-St Jeor)<br>' +
+      '하루 총 소비 = 기초대사량 × 활동량 계수 ' + pr.actMult + ' (' + esc(pr.actName) + ')<br>' +
+      '하루 적자 = (현재 − 목표) × 7,700kcal ÷ 다이어트 일수<br>' +
+      '단백질 = 목표체중 × 1.6g · 지방 = 섭취 칼로리의 25% · 탄수화물 = 나머지<br>' +
+      '물 = 체중 × 35ml · 하루 ' + fmtKcal(pr.minKcal) + 'kcal 아래로는 내려가지 않게 맞춰요' +
+    '</div></details>';
+  return out;
+}
+function bodyHintHTML(pr){
+  if(!(pr.heightCm > 0)) return '키(cm)를 넣으면 BMI · 기초대사량 · 하루 섭취 칼로리가 바로 계산돼요.';
+  if(pr.maintain) return '목표 체중을 지금보다 낮게 넣으면 다이어트 기간에 맞춘 하루 섭취·운동 칼로리를 계산해 드려요.';
+  return '목표 달성 예상일 <b>' + pr.endLabel + '</b> · ' + (pr.weeks === Math.round(pr.weeks) ? Math.round(pr.weeks) : pr.weeks) + '주 동안 ' + fmtQty(pr.diff, 1) + 'kg 감량';
+}
+function bodyFooterText(pr){
+  if(!(pr.heightCm > 0 && pr.kg > 0)) return '적용을 누르면 하루 목표(식사·운동 칼로리 · 탄단지 · 물)가 한 번에 바뀌어요.';
+  var g = state.goals;
+  var applied = (numOr0(g.kcal) === pr.kcal && numOr0(g.burnKcal) === pr.burnKcal && numOr0(g.carb) === pr.carb && numOr0(g.protein) === pr.protein);
+  if(applied) return '✅ 지금 하루 목표에 이 처방이 적용돼 있어요 · 식사 ' + fmtKcal(pr.kcal) + 'kcal · 운동 ' + fmtKcal(pr.burnKcal) + 'kcal · 물 ' + fmtKcal(pr.waterMl) + 'ml';
+  return '적용하면 하루 목표(식사 ' + fmtKcal(pr.kcal) + 'kcal · 운동 ' + fmtKcal(pr.burnKcal) + 'kcal · 탄단지 · 물 ' + fmtKcal(pr.waterMl) + 'ml)가 한 번에 바뀌어요. 나중에 숫자를 직접 고쳐도 됩니다.';
+}
+function bodySetupBannerHTML(){
+  if(numOr0(state.profile.heightCm) > 0) return '';
+  return '<section class="card dt-card bd-banner">' +
+    '<div class="bd-banner-t"><b>🎯 키·목표 체중을 넣으면 하루 칼로리 처방을 받을 수 있어요</b>' +
+      '<span>이 화면에 키·나이·목표 체중을 직접 넣는 칸을 새로 만들었어요 · 기초대사량과 하루 섭취·운동 칼로리까지 계산해 드려요</span></div>' +
+    '<button type="button" class="mini-btn wide" data-gp-open="1">키 · 나이 · 목표 입력하기</button>' +
+  '</section>';
+}
+function bodyCardHTML(){
   var p = state.profile;
-  var kg = currentKgFor();
+  var kg = bodyCurrentKg();
+  var unit = bodyUnit();
+  var periodVal = bodyPeriodValue(p);
+  var pr = prescribe(p);
   var actOpts = ACTIVITY_LEVELS.map(function(a){
     return '<option value="' + a.key + '"' + (activityByKey(p.activity).key === a.key ? ' selected' : '') + '>' + a.name + ' · ' + a.note + '</option>';
   }).join('');
-  var body = '<div class="ai-priv" style="margin-bottom:11px">키·체중·목표를 넣으면 BMI와 하루 식사·운동 칼로리, 탄단지를 계산해요. 계산값은 저장한 뒤에도 직접 고칠 수 있어요.</div>' +
-    '<form id="goalplan-form" autocomplete="off">' +
-      '<div class="gp-grid">' +
-        '<label class="goal-f"><span>성별</span><select class="input" name="sex"><option value="여"' + (p.sex !== '남' ? ' selected' : '') + '>여성</option><option value="남"' + (p.sex === '남' ? ' selected' : '') + '>남성</option></select></label>' +
-        '<label class="goal-f"><span>나이(세)</span><input class="input" type="number" name="age" min="10" max="100" step="1" inputmode="numeric" value="' + (p.age || '') + '" placeholder="예: 44"></label>' +
-        '<label class="goal-f"><span>키(cm)</span><input class="input" type="number" name="heightCm" min="100" max="250" step="0.1" inputmode="decimal" value="' + (p.heightCm ? fmtQty(p.heightCm,1) : '') + '" placeholder="예: 162"></label>' +
-        '<label class="goal-f"><span>현재 체중(kg)</span><input class="input" type="number" name="currentKg" min="25" max="300" step="0.1" inputmode="decimal" value="' + (kg ? fmtQty(kg,1) : '') + '" placeholder="예: 58.4"></label>' +
-        '<label class="goal-f"><span>목표 체중(kg)</span><input class="input" type="number" name="targetKg" min="25" max="300" step="0.1" inputmode="decimal" value="' + (p.targetKg ? fmtQty(p.targetKg,1) : '') + '" placeholder="예: 53"></label>' +
-        '<label class="goal-f"><span>목표 기간(주)</span><input class="input" type="number" name="weeks" min="1" max="104" step="1" inputmode="numeric" value="' + (p.weeks || 12) + '"></label>' +
+  return '<section class="card dt-card body-card" id="body-card">' +
+    '<div class="dt-h2">🎯 내 신체정보 · 칼로리 처방 <span class="dt-sub" id="bd-sub">' + (pr.heightCm > 0 ? '키 ' + fmtQty(pr.heightCm, 1) + 'cm 기준' : '키를 넣으면 계산돼요') + '</span></div>' +
+    '<form id="body-form" class="bd-form" autocomplete="off">' +
+      '<div class="bd-grid">' +
+        '<label class="goal-f"><span>성별</span><select class="input" name="sex">' +
+          '<option value="여"' + (p.sex !== '남' ? ' selected' : '') + '>여성</option>' +
+          '<option value="남"' + (p.sex === '남' ? ' selected' : '') + '>남성</option>' +
+        '</select></label>' +
+        '<label class="goal-f"><span>만 나이(세)</span><input class="input" type="number" name="age" min="10" max="100" step="1" inputmode="numeric" value="' + (p.age || '') + '" placeholder="예: 44"></label>' +
+        '<label class="goal-f bd-key"><span>키(cm) *</span><input class="input" type="number" name="heightCm" min="100" max="250" step="0.1" inputmode="decimal" value="' + (p.heightCm ? fmtQty(p.heightCm, 1) : '') + '" placeholder="예: 162"></label>' +
+        '<label class="goal-f"><span>현재 체중(kg)</span><input class="input" type="number" name="currentKg" min="25" max="300" step="0.1" inputmode="decimal" value="' + (kg ? fmtQty(kg, 1) : '') + '" placeholder="예: 58.4"></label>' +
+        '<label class="goal-f"><span>목표 체중(kg)</span><input class="input" type="number" name="targetKg" min="25" max="300" step="0.1" inputmode="decimal" value="' + (p.targetKg ? fmtQty(p.targetKg, 1) : '') + '" placeholder="예: 53"></label>' +
+        '<div class="goal-f"><span>다이어트 기간</span><span class="bd-period">' +
+          '<input class="input" type="number" name="period" min="1" max="' + (unit === 'day' ? 728 : 104) + '" step="1" inputmode="numeric" value="' + periodVal + '">' +
+          '<button type="button" class="bd-unit' + (unit === 'week' ? ' on' : '') + '" data-body-unit="week">주</button>' +
+          '<button type="button" class="bd-unit' + (unit === 'day' ? ' on' : '') + '" data-body-unit="day">일</button>' +
+        '</span></div>' +
       '</div>' +
-      '<label class="goal-f" style="margin-top:6px"><span>활동량</span><select class="input" name="activity">' + actOpts + '</select></label>' +
-      '<div class="gp-preview" id="gp-preview">' + goalPlanPreviewHTML(prescribe(goalPlanReadForm({ elements:{ namedItem:function(){ return null; } } }))) + '</div>' +
-    '</form>';
-  modalOnClose = null;
-  showModal({
-    title: '🎯 목표 설정 · 칼로리 처방',
-    subtitle: 'BMI · 하루 식사 칼로리 · 운동 칼로리 · 탄단지를 계산해요',
-    body: body,
-    footer: '<button type="button" class="btn ghost" data-close>닫기</button>' +
-      '<button type="button" class="btn primary" id="gp-apply">이 값으로 목표 저장</button>'
-  });
-  var form = document.getElementById('goalplan-form');
-  function refresh(){
-    var box = document.getElementById('gp-preview');
-    if(!form || !box) return;
-    box.innerHTML = goalPlanPreviewHTML(prescribe(goalPlanReadForm(form)));
+      '<label class="goal-f"><span>평소 활동량</span><select class="input" name="activity">' + actOpts + '</select></label>' +
+    '</form>' +
+    '<div class="bd-hint" id="bd-hint">' + bodyHintHTML(pr) + '</div>' +
+    '<div class="bd-report" id="body-preview">' + bodyReportHTML(pr) + '</div>' +
+    '<div class="wbtns">' +
+      '<button type="button" class="btn primary sm" style="width:100%" data-body-apply="1">이 처방대로 하루 목표 적용하기</button>' +
+    '</div>' +
+    '<div class="dt-sub" id="bd-foot">' + bodyFooterText(pr) + '</div>' +
+  '</section>';
+}
+function refreshBodyReport(form){
+  if(!form) form = document.getElementById('body-form');
+  var box = document.getElementById('body-preview');
+  var hint = document.getElementById('bd-hint');
+  if(!form || !box) return;
+  var pr = prescribe(bodyReadForm(form));
+  box.innerHTML = bodyReportHTML(pr);
+  if(hint) hint.innerHTML = bodyHintHTML(pr);
+  var sub = document.getElementById('bd-sub');
+  if(sub) sub.textContent = pr.heightCm > 0 ? '키 ' + fmtQty(pr.heightCm, 1) + 'cm 기준' : '키를 넣으면 계산돼요';
+  var foot = document.getElementById('bd-foot');
+  if(foot) foot.textContent = bodyFooterText(pr);
+}
+function saveBodyProfile(form){
+  if(!form) return null;
+  var prof = bodyReadForm(form);
+  state.profile = normProfile(prof);
+  state.profile.updatedAt = Date.now();
+  saveData();
+  return state.profile;
+}
+function applyBodyPrescription(){
+  var form = document.getElementById('body-form');
+  if(!form){ showToast('신체정보 입력 칸을 찾지 못했어요 · 화면을 새로고침해 주세요'); return; }
+  var prof = bodyReadForm(form);
+  if(!(prof.heightCm > 0)){ showToast('키(cm)를 넣어 주세요 · 키가 있어야 기초대사량과 칼로리를 계산할 수 있어요'); focusBodyCard('heightCm'); return; }
+  if(!(prof.heightCm >= 100 && prof.heightCm <= 250)){ showToast('키(cm)를 100~250 사이로 넣어 주세요'); focusBodyCard('heightCm'); return; }
+  if(!(prof.currentKg > 0)){ showToast('현재 체중을 넣어 주세요'); focusBodyCard('currentKg'); return; }
+  var pr = prescribe(prof);
+  prof.prescribed = true;
+  prof.updatedAt = Date.now();
+  if(!prof.startKg) prof.startKg = prof.currentKg;
+  state.profile = normProfile(prof);
+  state.goals.kcal = pr.kcal;
+  state.goals.carb = pr.carb;
+  state.goals.protein = pr.protein;
+  state.goals.fat = pr.fat;
+  state.goals.burnKcal = pr.burnKcal;
+  state.goals.waterMl = pr.waterMl;
+  state.goals.weightKg = prof.currentKg;
+  saveData();
+  render();
+  showToast('하루 목표에 적용했어요 · 식사 ' + fmtKcal(pr.kcal) + 'kcal · 운동 ' + fmtKcal(pr.burnKcal) + 'kcal · 물 ' + fmtKcal(pr.waterMl) + 'ml');
+}
+function setBodyUnit(u){
+  var next = u === 'day' ? 'day' : 'week';
+  var prev = bodyUnit();
+  if(next === prev) return;
+  var form = document.getElementById('body-form');
+  var el = form ? form.elements.namedItem('period') : null;
+  var cur = numOr0(el ? el.value : 0) || bodyPeriodValue(state.profile);
+  var pd = prev === 'day' ? cur : cur * 7;
+  state.ui.dietPeriodUnit = next;
+  writeStore();
+  if(el){
+    el.value = String(next === 'day' ? Math.max(1, Math.round(pd)) : Math.max(1, Math.round(pd / 7)));
+    el.max = next === 'day' ? '728' : '104';
   }
-  if(form) form.addEventListener('input', refresh);
-  if(form) form.addEventListener('change', refresh);
-  refresh();
-  var apply = document.getElementById('gp-apply');
-  if(apply) apply.addEventListener('click', function(){
-    if(!form) return;
-    var prof = goalPlanReadForm(form);
-    if(!(prof.currentKg > 0)){ showToast('현재 체중을 넣어 주세요'); return; }
-    var pr = prescribe(prof);
-    prof.prescribed = true;
-    prof.updatedAt = Date.now();
-    if(!prof.startKg) prof.startKg = prof.currentKg;
-    state.profile = normProfile(prof);
-    state.goals.kcal = pr.kcal;
-    state.goals.carb = pr.carb;
-    state.goals.protein = pr.protein;
-    state.goals.fat = pr.fat;
-    state.goals.burnKcal = pr.burnKcal;
-    state.goals.waterMl = pr.waterMl;
-    state.goals.weightKg = prof.currentKg;
-    saveData();
-    render();
-    closeModal();
-    showToast('목표를 저장했어요 · 하루 ' + fmtKcal(pr.kcal) + 'kcal · 운동 ' + fmtKcal(pr.burnKcal) + 'kcal');
-  });
+  var btns = document.querySelectorAll('[data-body-unit]');
+  for(var i=0;i<btns.length;i++){
+    var on = btns[i].getAttribute('data-body-unit') === next;
+    btns[i].className = 'bd-unit' + (on ? ' on' : '');
+  }
+  saveBodyProfile(form);
+  refreshBodyReport(form);
+}
+function focusBodyCard(field){
+  var card = document.getElementById('body-card');
+  if(!card) return;
+  try { card.scrollIntoView({ behavior:'smooth', block:'center' }); }
+  catch(e){ try { card.scrollIntoView(); } catch(e2){} }
+  card.classList.add('flash');
+  window.setTimeout(function(){ card.classList.remove('flash'); }, 1800);
+  if(field){
+    var el = card.querySelector('[name="' + field + '"]');
+    if(el && el.focus){
+      window.setTimeout(function(){
+        try { el.focus({ preventScroll:true }); } catch(e){ try { el.focus(); } catch(e2){} }
+      }, 300);
+    }
+  }
 }
 
 /* ---------- 생리 달력 모달 ---------- */
@@ -10591,7 +10860,10 @@ function dietClickListener(e){
     render();
     return;
   }
-  if(hit('[data-gp-open]')){ openGoalPlanModal(); return; }
+  if(hit('[data-gp-open]')){ focusBodyCard('heightCm'); return; }
+  if((b = hit('[data-body-focus]'))){ focusBodyCard(b.getAttribute('data-body-focus') || 'heightCm'); return; }
+  if(hit('[data-body-apply]')){ applyBodyPrescription(); return; }
+  if((b = hit('[data-body-unit]'))){ setBodyUnit(b.getAttribute('data-body-unit')); return; }
   if(hit('[data-meal-yesterday]')){ copyYesterdayMeals(state.ui.mealDate); return; }
   if(hit('[data-workout-yesterday]')){ copyYesterdayWorkouts(state.ui.mealDate); return; }
   if(hit('[data-food-manage]')){ openFoodsModal(); return; }
@@ -10964,7 +11236,9 @@ window.__planner = {
   addWater: addWater,
   periodMarks: periodMarks,
   periodCycles: periodCycles,
-  openGoalPlanModal: openGoalPlanModal,
+  openBodyForm: focusBodyCard,
+  bodyCardHTML: bodyCardHTML,
+  applyBodyPrescription: applyBodyPrescription,
   openFoodsModal: openFoodsModal,
   openPeriodModal: openPeriodModal,
   setMealFormQty: setMealFormQty,
