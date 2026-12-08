@@ -1130,6 +1130,9 @@ mark{background:#ffe3c4;color:inherit;border-radius:4px;padding:0 1px}
 .qty-row input{width:56px;min-height:26px;text-align:right;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 5px;background:#fff}
 .qty-in{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;color:var(--muted)}
 .blist{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto}
+.gp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media (max-width:520px){.gp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .brow{display:flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:10px;padding:6px 8px;background:#fffdfa}
 .brow .t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
 .brow .t b{font-size:12.5px;font-weight:800;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
@@ -2359,6 +2362,8 @@ function hydrate(data){
   state.period = normPeriod(data.period);
   state.foods = normFoods(data.foods);
   state.favWorkouts = (Array.isArray(data.favWorkouts) ? data.favWorkouts : []).map(normFavWorkout).filter(Boolean);
+  if(!Array.isArray(data.foods)) seedFoodsFromHistory();
+  if(!Array.isArray(data.favWorkouts)) seedWorkoutsFromHistory();
   if(!state.profile.currentKg && state.weights.length) state.profile.currentKg = state.weights[state.weights.length-1].kg;
 
   /* 개인용 빌드: 예전 저장 내용(루틴 없음)에는 기본 루틴을 한 번 채워 준다 */
@@ -2809,7 +2814,9 @@ function renderSidebar(){
   var cdiet = document.getElementById('nav-count-diet');
   if(cdiet){
     var dv = dayVerdict(tk);
-    cdiet.textContent = dv === 'success' ? '✓' : (dv === 'fail' ? '✕' : (dv === 'move' ? '·' : ''));
+    var dTxt = dv === 'success' ? '✓' : (dv === 'fail' ? '✕' : (dv === 'move' ? '·' : ''));
+    cdiet.textContent = dTxt;
+    cdiet.style.display = dTxt ? '' : 'none';
     if(dv === 'success') cdiet.classList.add('all'); else cdiet.classList.remove('all');
   }
 
@@ -6314,7 +6321,7 @@ function mealSlotHTML(slot, date){
       '<button type="button" class="mini-btn" data-qty="1">1인분</button>' +
       '<button type="button" class="mini-btn" data-qty="1.5">1.5인분</button>' +
       '<button type="button" class="mini-btn" data-qty="2">2인분</button>' +
-      '<span class="qty-in">직접 <input type="number" name="qty" min="0.1" max="20" step="0.5" inputmode="decimal" value="1"> 인분</span>' +
+      '<span class="qty-in">직접 <input type="number" name="qty" min="0.1" max="20" step="0.1" inputmode="decimal" value="1"> 인분</span>' +
     '</div>' +
     '<div class="meal-quick" aria-label="자주 먹는 음식 빠른 채우기">' + chips +
       '<button type="button" class="mq-chip clr" data-food-manage="1">＋ 내 음식</button>' +
@@ -7270,7 +7277,7 @@ function openMealItemModal(mealId, itemId){
         '<button type="button" class="mini-btn" data-mitem-qty="1">1인분</button>' +
         '<button type="button" class="mini-btn" data-mitem-qty="1.5">1.5인분</button>' +
         '<button type="button" class="mini-btn" data-mitem-qty="2">2인분</button>' +
-        '<span class="qty-in">직접 <input type="number" id="mitem-qty" min="0.1" max="20" step="0.5" inputmode="decimal" value="' + fmtQty(curQty, 2) + '"> 인분</span>' +
+        '<span class="qty-in">직접 <input type="number" id="mitem-qty" min="0.1" max="20" step="0.1" inputmode="decimal" value="' + fmtQty(curQty, 2) + '"> 인분</span>' +
       '</div>' +
       '<div class="ai-priv" style="margin-top:8px">이 음식만 고칩니다 · 분량을 바꾸면 칼로리·탄단지가 비례해서 다시 계산돼요.</div>',
     footer: '<button type="button" class="btn ghost" id="mitem-fav">★ 자주 먹는 음식</button>' +
@@ -10145,7 +10152,7 @@ function openGoalPlanModal(){
   }).join('');
   var body = '<div class="ai-priv" style="margin-bottom:11px">키·체중·목표를 넣으면 BMI와 하루 식사·운동 칼로리, 탄단지를 계산해요. 계산값은 저장한 뒤에도 직접 고칠 수 있어요.</div>' +
     '<form id="goalplan-form" autocomplete="off">' +
-      '<div class="goal-grid">' +
+      '<div class="gp-grid">' +
         '<label class="goal-f"><span>성별</span><select class="input" name="sex"><option value="여"' + (p.sex !== '남' ? ' selected' : '') + '>여성</option><option value="남"' + (p.sex === '남' ? ' selected' : '') + '>남성</option></select></label>' +
         '<label class="goal-f"><span>나이(세)</span><input class="input" type="number" name="age" min="10" max="100" step="1" inputmode="numeric" value="' + (p.age || '') + '" placeholder="예: 44"></label>' +
         '<label class="goal-f"><span>키(cm)</span><input class="input" type="number" name="heightCm" min="100" max="250" step="0.1" inputmode="decimal" value="' + (p.heightCm ? fmtQty(p.heightCm,1) : '') + '" placeholder="예: 162"></label>' +
@@ -10244,7 +10251,7 @@ function openPeriodModal(){
     '</div>' +
     '<div class="pd-cal" id="period-cal">' + periodMonthHTML(mk) + '</div>' +
     '<div class="dtcal-legend" style="margin-top:6px"><span class="p">🩸 생리</span><span class="b">🫧 가임기</span><span class="g">✨ 황금기</span></div>' +
-    '<div class="goal-grid" style="margin-top:10px">' +
+    '<div class="pd-grid" style="margin-top:10px">' +
       '<label class="goal-f"><span>생리 주기(일)</span><input class="input" type="number" id="period-cycle" min="20" max="45" step="1" value="' + (p.cycle || 28) + '"></label>' +
       '<label class="goal-f"><span>생리 기간(일)</span><input class="input" type="number" id="period-length" min="2" max="10" step="1" value="' + (p.length || 5) + '"></label>' +
     '</div>' +
@@ -10296,6 +10303,46 @@ function periodToggleDate(key){
 }
 
 /* ---------- 자주 먹는 음식 · 내 음식 모달 ---------- */
+/* 지난 기록에서 '자주 먹는 음식 · 자주 하는 운동'을 처음 한 번 채워 둡니다
+   (새 버전을 처음 열었을 때부터 즐겨찾기가 바로 쓸 수 있게) */
+function seedFoodsFromHistory(){
+  var counts = {}, last = {};
+  each(state.meals, function(m){
+    each(mealItems(m), function(it){
+      var n = String(it.name || '').trim();
+      if(!n) return;
+      counts[n] = (counts[n] || 0) + 1;
+      last[n] = { kcal:it.kcal, carb:it.carb, protein:it.protein, fat:it.fat, at:it.at || m.createdAt || 0 };
+    });
+  });
+  var names = [];
+  for(var k in counts){ if(counts.hasOwnProperty(k)) names.push(k); }
+  names.sort(function(a, b){ return counts[b] - counts[a]; });
+  names = names.slice(0, 60);
+  for(var i=0;i<names.length;i++){
+    var d = last[names[i]];
+    var f = normFood({ name:names[i], kcal:d.kcal, carb:d.carb, protein:d.protein, fat:d.fat, used:counts[names[i]], at:d.at });
+    if(f) state.foods.push(f);
+  }
+}
+function seedWorkoutsFromHistory(){
+  var counts = {}, last = {};
+  each(state.workouts, function(w){
+    var n = String(w.name || '').trim();
+    if(!n) return;
+    counts[n] = (counts[n] || 0) + 1;
+    last[n] = { met:w.met, minutes:w.minutes, at:w.createdAt || 0 };
+  });
+  var names = [];
+  for(var k in counts){ if(counts.hasOwnProperty(k)) names.push(k); }
+  names.sort(function(a, b){ return counts[b] - counts[a]; });
+  names = names.slice(0, 30);
+  for(var i=0;i<names.length;i++){
+    var d = last[names[i]];
+    var nw = normFavWorkout({ name:names[i], met:d.met, minutes:d.minutes, used:counts[names[i]], at:d.at });
+    if(nw) state.favWorkouts.push(nw);
+  }
+}
 function favFoods(limit){
   var list = [];
   for(var i=0;i<state.foods.length;i++){
@@ -10326,8 +10373,7 @@ function foodUpsert(data){
   if(state.foods.length > 200) state.foods = state.foods.slice(state.foods.length - 200);
   return nf;
 }
-function favWorkoutList(limit){
-  var list = [];
+function favWorkoutList(limit){  var list = [];
   for(var i=0;i<state.favWorkouts.length;i++){
     var w = state.favWorkouts[i];
     if(w.fav || w.used >= 2) list.push(w);
