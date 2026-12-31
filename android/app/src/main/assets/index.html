@@ -109,6 +109,7 @@ svg{display:block}
 
 /* ============ 버튼 / 입력 ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:11px;font-size:13.5px;font-weight:700;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s,transform .1s;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:default;box-shadow:none}
 .btn svg{width:15px;height:15px;flex:0 0 auto}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(239,107,59,.24)}
@@ -150,6 +151,28 @@ select.input{cursor:pointer}
 .memo-item{background:rgba(255,255,255,.62);border:1px solid #f4e8cf;border-radius:12px;padding:11px 13px}
 .memo-item h4{margin:0 0 6px;font-size:12px;font-weight:800;color:#a8802e}
 .memo-item p{margin:0;font-size:12.5px;line-height:1.8;color:#6f6046;word-break:keep-all}
+.memo-empty-line{margin:0;font-size:12.5px;line-height:1.6;color:#8b7a5c;word-break:keep-all}
+
+/* ============ 매월 고정 업무 ============ */
+.rec-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.rec-bar-tip{font-size:11.5px;line-height:1.5;color:var(--muted)}
+.rec-badge{display:inline-flex;align-items:center;font-size:11px;line-height:1;padding:2px 5px;border-radius:99px;background:#fdf4dd;color:#8a6720;border:1px solid #f0e0bd;flex:0 0 auto}
+.rec-box{margin-top:11px;padding:10px 12px;border:1px solid #e6d3ad;border-radius:12px;background:#fffaf0}
+.rec-toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#8a6720;cursor:pointer}
+.rec-toggle input{width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto}
+.rec-opts{margin-top:10px}
+.rec-opts .hint{display:block;font-weight:600;margin:2px 0 8px}
+#recurring-form .hint{display:block;font-weight:600;margin:-2px 0 9px}
+.rec-list{margin-bottom:11px}
+.rec-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:9px;background:#fffdf8}
+.rec-row.off{opacity:.6}
+.rec-row-main{min-width:0;flex:1}
+.rec-row-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rec-row-top b{font-size:13.5px;font-weight:800;word-break:keep-all}
+.rec-row-meta{font-size:11.5px;color:#8a6720;margin-top:4px;line-height:1.5}
+.rec-row-note{margin:5px 0 0;font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap;word-break:keep-all}
+.rec-row-acts{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.rec-off{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:#eee7dd;color:#8f8475}
 
 /* ============ 카테고리 색 ============ */
 [data-cat="업무"]{--cat:#3f74c4;--cat-soft:#eef3fb;--cat-ink:#2f5c9e}
@@ -293,6 +316,8 @@ select.input{cursor:pointer}
 .me-head .me-title{flex:1;font-weight:700}
 .memo-edit textarea.input{min-height:78px;font-size:13px}
 #note-add{margin-bottom:6px}
+.notes-copy-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 11px;margin-bottom:11px;border:1px dashed #e6d3ad;border-radius:12px;background:#fffaf0}
+.notes-copy-bar .ncb-tip{font-size:11.5px;line-height:1.5;color:#8b7a5c;word-break:keep-all}
 
 /* ============ 동기화 ============ */
 .sync-dot{width:7px;height:7px;border-radius:50%;background:#c9c0b6;flex:0 0 auto;transition:background .2s}
@@ -949,6 +974,8 @@ function storeObject(){
     notes: state.notes,
     routines: state.routines,
     routineLogs: state.routineLogs,
+    recurringTasks: state.recurringTasks,
+    recurringLogs: state.recurringLogs,
     meals: state.meals,
     workouts: state.workouts,
     goals: state.goals,
@@ -986,7 +1013,7 @@ function normTask(t){
   var date = isDateKey(t.date) ? String(t.date) : null;
   var title = typeof t.title === 'string' ? t.title.trim() : '';
   if(!date || !title) return null;
-  return {
+  var out = {
     id: (typeof t.id === 'string' && t.id) ? t.id : uid(),
     date: date,
     title: title,
@@ -996,6 +1023,9 @@ function normTask(t){
     done: !!t.done,
     createdAt: Number(t.createdAt) || 0
   };
+  if(typeof t.recurringId === 'string' && t.recurringId){ out.recurringId = t.recurringId; }
+  if(isMonthKey(t.recurringMonth)){ out.recurringMonth = String(t.recurringMonth); }
+  return out;
 }
 
 function normLater(x){
@@ -1049,6 +1079,140 @@ function normRoutineLogs(o){
   return out;
 }
 
+function normRecurringRule(r){
+  if(!r || typeof r !== 'object') return null;
+  var title = typeof r.title === 'string' ? r.title.trim() : '';
+  if(!title) return null;
+  var mode = r.mode === 'last' ? 'last' : 'day';
+  var day = Math.floor(Number(r.day));
+  if(!isFinite(day) || day < 1) day = 1;
+  if(day > 31) day = 31;
+  var startMonth = isMonthKey(r.startMonth) ? String(r.startMonth) : monthOf(todayKey());
+  var skipped = [];
+  if(Array.isArray(r.skipped)){
+    each(r.skipped, function(x){
+      if(isMonthKey(x) && skipped.indexOf(String(x)) < 0) skipped.push(String(x));
+    });
+  }
+  var time = isHHMM(r.time) ? String(r.time) : (isHHMM(r.remind) ? String(r.remind) : '');
+  var note = typeof r.note === 'string' ? r.note : (typeof r.memo === 'string' ? r.memo : '');
+  return {
+    id: (typeof r.id === 'string' && r.id) ? r.id : uid(),
+    title: title.slice(0, 120),
+    category: CATS.indexOf(r.category) >= 0 ? r.category : '개인',
+    mode: mode,
+    day: day,
+    startMonth: startMonth,
+    time: time,
+    note: note.slice(0, 300),
+    active: r.active !== false,
+    skipped: skipped
+  };
+}
+
+function normRecurringLogs(o){
+  var out = {};
+  if(!o || typeof o !== 'object') return out;
+  for(var k in o){
+    if(!o.hasOwnProperty(k)) continue;
+    var parts = String(k).split('|');
+    if(parts.length !== 2 || !parts[0] || !isMonthKey(parts[1])) continue;
+    if(o[k]) out[parts[0] + '|' + parts[1]] = 1;
+  }
+  return out;
+}
+
+function daysInMonth(mk){
+  var p = String(mk).split('-');
+  return new Date(Number(p[0]), Number(p[1]), 0).getDate();
+}
+
+function recurringTargetDate(rule, mk){
+  var last = daysInMonth(mk);
+  var day = rule.mode === 'last' ? last : Math.min(Math.max(1, Number(rule.day) || 1), last);
+  return mk + '-' + pad2(day);
+}
+
+function findRecurringRule(id){
+  for(var i=0;i<state.recurringTasks.length;i++){
+    if(state.recurringTasks[i].id === id) return state.recurringTasks[i];
+  }
+  return null;
+}
+
+function recurringScheduleText(rule){
+  return rule.mode === 'last' ? '매월 말일' : ('매월 ' + rule.day + '일');
+}
+
+/* 매월 고정 업무: 해당 달(mk)에 아직 처리되지 않은 규칙만 할 일로 만든다.
+   한 번 만든 (규칙, 달)은 recurringLogs에 남겨 완료·삭제·날짜 변경 뒤에도 다시 생기지 않는다. */
+function ensureRecurringForMonth(mk){
+  if(!isMonthKey(mk)) return 0;
+  if(!Array.isArray(state.recurringTasks) || !state.recurringTasks.length) return 0;
+  if(!state.recurringLogs || typeof state.recurringLogs !== 'object') state.recurringLogs = {};
+  var added = 0, changed = false;
+  each(state.recurringTasks, function(rule){
+    if(!rule || rule.active === false) return;
+    if(mk < rule.startMonth) return;
+    if(rule.skipped && rule.skipped.indexOf(mk) >= 0) return;
+    var key = rule.id + '|' + mk;
+    if(state.recurringLogs[key]) return;
+    var exists = false;
+    for(var i=0;i<state.tasks.length;i++){
+      var t = state.tasks[i];
+      if(t.recurringId === rule.id && t.recurringMonth === mk){ exists = true; break; }
+    }
+    state.recurringLogs[key] = 1;
+    changed = true;
+    if(exists) return;
+    state.tasks.push({
+      id: uid(),
+      date: recurringTargetDate(rule, mk),
+      title: rule.title,
+      category: rule.category,
+      memo: rule.note || '',
+      remind: rule.time || '',
+      done: false,
+      createdAt: Date.now(),
+      recurringId: rule.id,
+      recurringMonth: mk
+    });
+    added++;
+  });
+  if(changed) saveData();
+  return added;
+}
+
+function ensureRecurringForView(){
+  var mk = null;
+  if(state.ui.view === 'calendar') mk = monthKeyOfCal();
+  else if(state.ui.view === 'daily') mk = monthOf(state.ui.selectedDate);
+  if(!mk) return 0;
+  return ensureRecurringForMonth(mk);
+}
+
+function attachRecurringToTask(t, recMode, recDay){
+  var mk = monthOf(t.date);
+  var rule = {
+    id: uid(),
+    title: t.title,
+    category: t.category,
+    mode: recMode === 'last' ? 'last' : 'day',
+    day: Math.min(31, Math.max(1, Number(recDay) || 1)),
+    startMonth: mk,
+    time: t.remind || '',
+    note: t.memo || '',
+    active: true,
+    skipped: []
+  };
+  state.recurringTasks.push(rule);
+  t.recurringId = rule.id;
+  t.recurringMonth = mk;
+  if(!state.recurringLogs || typeof state.recurringLogs !== 'object') state.recurringLogs = {};
+  state.recurringLogs[rule.id + '|' + mk] = 1;
+  return rule;
+}
+
 function normPrefs(p){
   var out = defaultPrefs();
   if(!p || typeof p !== 'object') return out;
@@ -1100,6 +1264,8 @@ var state = {
   notes: [],
   routines: [],
   routineLogs: {},
+  recurringTasks: [],
+  recurringLogs: {},
   meals: [],
   workouts: [],
   goals: null,
@@ -1142,6 +1308,8 @@ function hydrate(data){
   state.notes = (data.notes || []).map(normNote).filter(Boolean);
   state.routines = (Array.isArray(data.routines) ? data.routines : []).map(normRoutine).filter(Boolean);
   state.routineLogs = normRoutineLogs(data.routineLogs);
+  state.recurringTasks = (Array.isArray(data.recurringTasks) ? data.recurringTasks : []).map(normRecurringRule).filter(Boolean);
+  state.recurringLogs = normRecurringLogs(data.recurringLogs);
   /* 다이어트 화면은 앱에서 빼냈지만, 예전에 저장된 다이어트 기록(식단·운동·체중·물·
      프로필 등)은 값 하나도 잃지 않도록 그대로 보관했다가 다시 저장합니다.
      구글 드라이브 파일·다른 기기와의 동기화에서도 이 값들은 그대로 오갑니다. */
@@ -1390,7 +1558,7 @@ function searchRowHTML(kind, item, q){
   return '<div class="sr' + (done ? ' done' : '') + '" data-search-kind="' + kind + '" data-search-id="' + esc(item.id) + '" role="button" tabindex="0">' +
     left +
     '<div class="sr-main">' +
-      '<div class="sr-top"><span class="sr-title">' + markText(title, q) + '</span>' + badge + '</div>' +
+      '<div class="sr-top"><span class="sr-title">' + markText(title, q) + '</span>' + (!isNote && item.recurringId ? '<span class="rec-badge" title="매월 고정 업무">🔁</span>' : '') + badge + '</div>' +
       memoLine +
       '<div class="sr-meta"><span class="sr-date ' + dateCls + '">' + esc(dateLabel) + '</span></div>' +
     '</div>' +
@@ -1513,6 +1681,7 @@ function openSearchResult(kind, id){
    5. 화면 그리기
    ===================================================================== */
 function render(){
+  ensureRecurringForView();
   each(document.querySelectorAll('[data-nav]'), function(b){
     var on = b.getAttribute('data-nav') === state.ui.view;
     b.classList.toggle('active', on);
@@ -1680,6 +1849,7 @@ function viewCalendar(){
       '<div class="stat"><div class="stat-label">완료율</div><div class="stat-value">' + pct + '<small>%</small></div>' +
         '<div class="progress mini"><i style="width:' + pct + '%"></i></div></div>' +
     '</section>' +
+    recurringBarHTML() +
     notesHTML(mk) +
     '<section class="card cal-card">' +
       '<div class="cal-head">' +
@@ -1722,7 +1892,7 @@ function dayCellHTML(d, key, list, curMonth, today){
   if(total > 0){
     html += '<div class="dc-chips">';
     list.slice(0,3).forEach(function(t){
-      html += '<span class="dc-chip' + (t.done ? ' done' : '') + '" data-cat="' + esc(t.category) + '"><i></i><span class="dc-chip-text">' + esc(t.title) + '</span></span>';
+      html += '<span class="dc-chip' + (t.done ? ' done' : '') + '" data-cat="' + esc(t.category) + '"><i></i><span class="dc-chip-text">' + (t.recurringId ? '🔁 ' : '') + esc(t.title) + '</span></span>';
     });
     if(total > 3) html += '<span class="dc-more">+' + (total - 3) + '개 더</span>';
     html += '</div>';
@@ -1737,9 +1907,28 @@ function dayCellHTML(d, key, list, curMonth, today){
   return html;
 }
 
+function recurringBarHTML(){
+  var rules = state.recurringTasks || [];
+  var active = rules.filter(function(r){ return r.active !== false; }).length;
+  return '<div class="rec-bar">' +
+    '<button type="button" class="btn ghost sm" data-act="open-recurring">🔁 고정 업무 (' + rules.length + ')</button>' +
+    '<span class="rec-bar-tip">' + (rules.length
+      ? ('매월 자동 추가 ' + active + '개 · 누르면 관리')
+      : '매월 반복되는 업무를 등록해 두면 매달 자동으로 추가돼요') + '</span>' +
+  '</div>';
+}
+
 function notesHTML(mk){
   var notes = notesFor(mk);
-  if(!notes.length) return '';
+  if(!notes.length){
+    return '<section class="memo-card memo-empty">' +
+      '<div class="memo-head">' +
+        '<div class="memo-title"><span class="pin">📌</span><h3>' + monthLabel(mk) + ' 참고 메모</h3></div>' +
+        '<button type="button" class="btn ghost sm" data-act="edit-notes">' + icon('plus') + ' 메모 추가</button>' +
+      '</div>' +
+      '<p class="memo-empty-line">아직 이 달 메모가 없어요. 위 <b>+ 메모 추가</b>를 눌러 이 달에 쓸 메모를 적어 보세요.</p>' +
+    '</section>';
+  }
   return '<section class="memo-card">' +
     '<div class="memo-head">' +
       '<div class="memo-title"><span class="pin">📌</span><h3>' + monthLabel(mk) + ' 참고 메모</h3></div>' +
@@ -1811,7 +2000,7 @@ function weekItemHTML(t){
   return '<div class="wk-item' + (t.done ? ' done' : '') + '" data-cat="' + esc(t.category) + '" data-wk-item="' + esc(t.id) + '">' +
     '<button type="button" class="check' + (t.done ? ' on' : '') + '" data-week-act="toggle" data-week-id="' + esc(t.id) + '" aria-pressed="' + (t.done ? 'true' : 'false') + '" aria-label="' + (t.done ? '완료 취소' : '완료 표시') + '">' + icon('check') + '</button>' +
     '<div class="wk-body">' +
-      '<span class="wk-title">' + esc(t.title) + '</span>' +
+      '<span class="wk-title">' + (t.recurringId ? '🔁 ' : '') + esc(t.title) + '</span>' +
       '<span class="wk-meta">' + catBadge(t.category) +
         (t.remind ? '<span class="wk-remind' + (over ? ' over' : '') + '">🔔 ' + esc(t.remind) + '</span>' : '') +
       '</span>' +
@@ -1941,7 +2130,7 @@ function taskRowHTML(t){
   return '<div class="task' + doneCls + '" data-id="' + esc(t.id) + '" data-cat="' + esc(t.category) + '">' +
     '<button type="button" class="check' + (t.done ? ' on' : '') + '" data-task-act="toggle" aria-pressed="' + (t.done ? 'true' : 'false') + '" aria-label="' + (t.done ? '완료 취소' : '완료 표시') + '">' + icon('check') + '</button>' +
     '<div class="task-main">' +
-      '<div class="task-top"><span class="task-title">' + esc(t.title) + '</span>' + catBadge(t.category) + '</div>' +
+      '<div class="task-top"><span class="task-title">' + esc(t.title) + '</span>' + (t.recurringId ? '<span class="rec-badge" title="매월 고정 업무">🔁</span>' : '') + catBadge(t.category) + '</div>' +
       (t.memo ? '<p class="task-memo">' + esc(t.memo) + '</p>' : '') +
       (t.remind ? '<span class="task-remind' + ((!t.done && t.date === todayKey() && t.remind <= nowHM()) ? ' over' : '') + '">🔔 ' + esc(t.remind) + '</span>' : '') +
     '</div>' +
@@ -2104,6 +2293,10 @@ function openTaskModal(o){
   var isEdit = !!task;
   var date = task ? task.date : (o.date || state.ui.selectedDate);
   var cat = task ? task.category : (o.category || '개인');
+  var recRule = (task && task.recurringId) ? findRecurringRule(task.recurringId) : null;
+  var recOn = !!(recRule && recRule.active !== false);
+  var recMode = recRule ? recRule.mode : 'day';
+  var recDay = recRule ? recRule.day : (fromKey(date).getDate() || 1);
   modalOnClose = null;
 
   showModal({
@@ -2124,6 +2317,19 @@ function openTaskModal(o){
           '<span class="hint" style="font-weight:600;display:block">비워 두면 알림 없이 저장돼요 · 시간을 넣으면 그 시각에 알려 드려요</span>' +
         '</label>' +
         '<label class="field"><span>메모 <em>선택</em></span><textarea class="input" name="memo" rows="3" maxlength="300" placeholder="준비물이나 참고 사항을 적어 두세요">' + esc(task ? task.memo : '') + '</textarea></label>' +
+        '<div class="rec-box">' +
+          '<label class="rec-toggle"><input type="checkbox" name="recurring" id="task-recurring"' + (recOn ? ' checked' : '') + '> <span>🔁 매월 고정 업무로 자동 추가</span></label>' +
+          '<div class="rec-opts" id="task-rec-opts"' + (recOn ? '' : ' style="display:none"') + '>' +
+            '<div class="field-row">' +
+              '<label class="field"><span>반복 방식</span><select class="input" name="recurMode" id="task-rec-mode">' +
+                '<option value="day"' + (recMode === 'day' ? ' selected' : '') + '>매월 같은 날</option>' +
+                '<option value="last"' + (recMode === 'last' ? ' selected' : '') + '>매월 말일</option>' +
+              '</select></label>' +
+              '<label class="field" id="task-rec-day-wrap"' + (recMode === 'last' ? ' style="display:none"' : '') + '><span>매월 며칠</span><input class="input" type="number" name="recurDay" min="1" max="31" value="' + recDay + '"></label>' +
+            '</div>' +
+            '<p class="hint">29~31일은 그 달에 없으면 말일로 맞춰요(예: 2월 28일, 4월 30일). 이 달에 이미 만든 할 일은 그대로 두고 다음 달부터 자동으로 추가돼요.</p>' +
+          '</div>' +
+        '</div>' +
       '</form>',
     footer: '<button type="button" class="btn ghost" data-close>취소</button>' +
       '<button type="submit" class="btn primary" form="task-form">' + (isEdit ? '저장' : '추가') + '</button>'
@@ -2132,6 +2338,23 @@ function openTaskModal(o){
   if(remindClear) remindClear.addEventListener('click', function(){
     var el = document.querySelector('#task-form [name="remind"]');
     if(el) el.value = '';
+  });
+  var recChk = document.getElementById('task-recurring');
+  var recOpts = document.getElementById('task-rec-opts');
+  if(recChk && recOpts) recChk.addEventListener('change', function(){
+    recOpts.style.display = recChk.checked ? '' : 'none';
+    if(recChk.checked){
+      var dEl = document.querySelector('#task-form [name="date"]');
+      var dayEl = document.querySelector('#task-form [name="recurDay"]');
+      if(dEl && dayEl && isDateKey(dEl.value) && (!dayEl.value || Number(dayEl.value) < 1)){
+        dayEl.value = String(fromKey(dEl.value).getDate());
+      }
+    }
+  });
+  var recModeEl = document.getElementById('task-rec-mode');
+  var recDayWrap = document.getElementById('task-rec-day-wrap');
+  if(recModeEl && recDayWrap) recModeEl.addEventListener('change', function(){
+    recDayWrap.style.display = recModeEl.value === 'last' ? 'none' : '';
   });
 }
 
@@ -2148,21 +2371,64 @@ function submitTaskForm(form){
   var memo = String(form.elements.namedItem('memo').value || '').trim();
   var remEl = form.elements.namedItem('remind');
   var remind = (remEl && isHHMM(remEl.value)) ? String(remEl.value) : '';
+  var recEl = form.elements.namedItem('recurring');
+  var recOn = !!(recEl && recEl.checked);
+  var recModeVal = form.elements.namedItem('recurMode');
+  var recMode = (recModeVal && recModeVal.value === 'last') ? 'last' : 'day';
+  var recDayEl = form.elements.namedItem('recurDay');
+  var recDay = recDayEl ? Math.floor(Number(recDayEl.value)) : 0;
+  if(!isFinite(recDay) || recDay < 1) recDay = fromKey(date).getDate();
+  if(recDay > 31) recDay = 31;
+  var recExtra = '';
+  if(!state.recurringLogs || typeof state.recurringLogs !== 'object') state.recurringLogs = {};
 
   if(mode === 'edit'){
     var t = findTask(id);
-    if(t){ t.title = title; t.category = category; t.date = date; t.memo = memo; t.remind = remind; }
+    if(t){
+      t.title = title; t.category = category; t.date = date; t.memo = memo; t.remind = remind;
+      var rule = t.recurringId ? findRecurringRule(t.recurringId) : null;
+      if(recOn){
+        if(rule){
+          rule.title = title; rule.category = category; rule.mode = recMode; rule.day = recDay;
+          rule.time = remind; rule.note = memo; rule.active = true;
+        } else {
+          attachRecurringToTask(t, recMode, recDay);
+        }
+        recExtra = ' · 🔁 ' + (recMode === 'last' ? '매월 말일' : '매월 ' + recDay + '일') + ' 고정';
+      } else if(rule){
+        rule.active = false;
+        delete t.recurringId; delete t.recurringMonth;
+        recExtra = ' · 🔁 매월 고정 꺼짐';
+      } else if(t.recurringId){
+        delete t.recurringId; delete t.recurringMonth;
+      }
+    }
   } else {
-    state.tasks.push({ id:uid(), date:date, title:title, category:category, memo:memo, remind:remind, done:false, createdAt:Date.now() });
+    var nt = { id:uid(), date:date, title:title, category:category, memo:memo, remind:remind, done:false, createdAt:Date.now() };
+    if(recOn){
+      var ruleMonth = monthOf(date);
+      var tmpRule = { mode:recMode, day:recDay };
+      nt.date = recurringTargetDate(tmpRule, ruleMonth);
+      var newRule = {
+        id: uid(), title: title, category: category, mode: recMode, day: recDay,
+        startMonth: ruleMonth, time: remind, note: memo, active: true, skipped: []
+      };
+      state.recurringTasks.push(newRule);
+      nt.recurringId = newRule.id;
+      nt.recurringMonth = ruleMonth;
+      state.recurringLogs[newRule.id + '|' + ruleMonth] = 1;
+      recExtra = ' · 🔁 ' + (recMode === 'last' ? '매월 말일' : '매월 ' + recDay + '일') + ' 고정';
+    }
+    state.tasks.push(nt);
     if(state.ui.view === 'calendar'){
-      var d = fromKey(date);
+      var d = fromKey(nt.date);
       state.ui.cal = { year:d.getFullYear(), month:d.getMonth() };
     }
   }
   saveData();
   closeModal();
   render();
-  showToast((mode === 'edit' ? '할 일을 수정했어요' : '할 일을 추가했어요') + (remind ? ' · 🔔 ' + remind + ' 알림' : ''));
+  showToast((mode === 'edit' ? '할 일을 수정했어요' : '할 일을 추가했어요') + (remind ? ' · 🔔 ' + remind + ' 알림' : '') + recExtra);
 }
 
 /* ---------------- 다음 달 항목 추가·수정 모달 ---------------- */
@@ -2263,14 +2529,17 @@ function submitAssign(form){
 /* ---------------- 참고 메모 편집 ---------------- */
 var notesDraft = null;
 var notesMonth = null;
+var notesCopiedIds = [];
 
 function openNotesModal(mk){
   notesMonth = mk;
+  notesCopiedIds = [];
   notesDraft = notesFor(mk).map(function(n){ return { id:n.id, title:n.title, body:n.body }; });
+  if(!notesDraft.length) notesDraft.push({ id:'', title:'', body:'' });
   modalOnClose = null;
   showModal({
     title: monthLabel(mk) + ' 참고 메모',
-    subtitle: '캘린더 위에 표시되는 메모예요',
+    subtitle: '캘린더 위에 표시되는 메모예요 · 다른 달 메모는 그대로 보존돼요',
     body: '<div id="notes-edit"></div>',
     footer: '<button type="button" class="btn ghost" data-close>취소</button>' +
       '<button type="button" class="btn primary" id="notes-save">저장</button>'
@@ -2284,8 +2553,20 @@ function paintNotesEdit(){
   var box = document.getElementById('notes-edit');
   if(!box) return;
   var html = '';
+  var prevMk = shiftMonth(notesMonth, -1);
+  var prevNotes = notesFor(prevMk);
+  if(prevNotes.length){
+    var copied = notesCopiedIds.length > 0 && notesCopiedIds.every(function(id){
+      return notesDraft.some(function(n){ return n.id === id; });
+    });
+    html += '<div class="notes-copy-bar">' +
+      '<button type="button" class="btn ghost sm" id="notes-copy-prev"' + (copied ? ' disabled' : '') + '>' +
+        (copied ? '지난달 메모 복사됨' : '📋 지난달 메모 복사') + '</button>' +
+      '<span class="ncb-tip">' + monthLabel(prevMk) + ' 메모를 이 달 메모로 복사해요. 지난 달 메모는 그대로 보존돼요.</span>' +
+    '</div>';
+  }
   if(notesDraft.length){
-    html = notesDraft.map(function(n, i){
+    html += notesDraft.map(function(n, i){
       return '<div class="memo-edit" data-idx="' + i + '">' +
         '<div class="me-head">' +
           '<input class="input me-title" data-idx="' + i + '" value="' + esc(n.title) + '" placeholder="메모 제목" maxlength="60">' +
@@ -2312,6 +2593,20 @@ function paintNotesEdit(){
     syncNotesDraft();
     notesDraft.push({ id:'', title:'', body:'' });
     paintNotesEdit();
+  });
+  var copyBtn = document.getElementById('notes-copy-prev');
+  if(copyBtn) copyBtn.addEventListener('click', function(){
+    syncNotesDraft();
+    var pn = notesFor(shiftMonth(notesMonth, -1));
+    if(!pn.length) return;
+    notesCopiedIds = [];
+    each(pn, function(n){
+      var newId = uid();
+      notesCopiedIds.push(newId);
+      notesDraft.push({ id:newId, month:notesMonth, title:n.title, body:n.body });
+    });
+    paintNotesEdit();
+    showToast(monthLabel(shiftMonth(notesMonth, -1)) + ' 메모 ' + pn.length + '개를 복사했어요');
   });
 }
 
@@ -2341,6 +2636,144 @@ function saveNotesEdit(){
   closeModal();
   render();
   showToast('참고 메모를 저장했어요');
+}
+
+/* ---------------- 매월 고정 업무 관리 ---------------- */
+function openRecurringModal(){
+  modalOnClose = null;
+  var rules = state.recurringTasks.slice();
+  var rows = rules.length ? rules.map(function(r){
+    return '<div class="rec-row' + (r.active === false ? ' off' : '') + '" data-rid="' + esc(r.id) + '">' +
+      '<div class="rec-row-main">' +
+        '<div class="rec-row-top"><b>' + esc(r.title) + '</b>' + catBadge(r.category) + (r.active === false ? '<span class="rec-off">꺼짐</span>' : '') + '</div>' +
+        '<div class="rec-row-meta">🔁 ' + recurringScheduleText(r) + ' · ' + monthLabel(r.startMonth) + '부터' + (r.time ? ' · 🔔 ' + esc(r.time) : '') + '</div>' +
+        (r.note ? '<p class="rec-row-note">' + esc(r.note) + '</p>' : '') +
+      '</div>' +
+      '<div class="rec-row-acts">' +
+        '<button type="button" class="btn ghost sm" data-rec-act="toggle" data-rid="' + esc(r.id) + '">' + (r.active === false ? '켜기' : '끄기') + '</button>' +
+        '<button type="button" class="icon-btn sm" data-rec-act="edit" data-rid="' + esc(r.id) + '" aria-label="수정" title="수정">' + icon('pencil') + '</button>' +
+        '<button type="button" class="icon-btn sm" data-rec-act="del" data-rid="' + esc(r.id) + '" aria-label="삭제" title="삭제">' + icon('trash') + '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('') : '<p class="empty-sm">아직 등록된 매월 고정 업무가 없어요.<br>‘고정 업무 추가’로 매월 반복되는 일을 등록해 두면 매달 캘린더에 자동으로 추가돼요.</p>';
+
+  showModal({
+    title: '🔁 매월 고정 업무',
+    subtitle: '매월 정해진 날에 자동으로 추가돼요 · 이미 만든 할 일은 그대로 남고, 규칙을 삭제해도 지금까지 만든 할 일은 지워지지 않아요',
+    body: '<div class="rec-list" id="rec-list">' + rows + '</div>' +
+      '<button type="button" class="btn ghost sm" id="rec-add">' + icon('plus') + ' 고정 업무 추가</button>',
+    footer: '<button type="button" class="btn ghost" data-close>닫기</button>'
+  });
+
+  var addBtn = document.getElementById('rec-add');
+  if(addBtn) addBtn.addEventListener('click', function(){ openRecurringEdit(null); });
+  each(document.querySelectorAll('#rec-list [data-rec-act]'), function(b){
+    b.addEventListener('click', function(){
+      var rid = b.getAttribute('data-rid');
+      var act = b.getAttribute('data-rec-act');
+      var rule = findRecurringRule(rid);
+      if(!rule) return;
+      if(act === 'edit'){ openRecurringEdit(rule); return; }
+      if(act === 'toggle'){
+        rule.active = rule.active === false;
+        saveData();
+        render();
+        showToast(rule.title + ' 고정 업무를 ' + (rule.active ? '켰어요' : '껐어요'));
+        openRecurringModal();
+        return;
+      }
+      if(act === 'del'){
+        confirmDialog({
+          title: '고정 업무를 삭제할까요?',
+          message: '<b>' + esc(rule.title) + '</b><br>지금까지 캘린더에 만들어진 할 일은 그대로 남고, 앞으로 새 달에만 추가되지 않아요.',
+          confirmText: '삭제',
+          danger: true
+        }).then(function(ok){
+          if(!ok) return;
+          var idx = state.recurringTasks.indexOf(rule);
+          if(idx >= 0) state.recurringTasks.splice(idx, 1);
+          saveData();
+          render();
+          showToast('고정 업무를 삭제했어요 · 만든 할 일은 그대로 남아요');
+          openRecurringModal();
+        });
+      }
+    });
+  });
+}
+
+function openRecurringEdit(rule){
+  var isEdit = !!rule;
+  var mkNow = state.ui.view === 'calendar' ? monthKeyOfCal() : monthOf(state.ui.selectedDate);
+  var r = rule || {
+    id: '', title: '', category: '업무', mode: 'day',
+    day: (mkNow === monthOf(todayKey()) ? fromKey(todayKey()).getDate() : 1),
+    startMonth: mkNow, time: '', note: '', active: true
+  };
+  modalOnClose = null;
+  showModal({
+    title: isEdit ? '고정 업무 수정' : '매월 고정 업무 추가',
+    subtitle: '매월 정해진 날짜에 캘린더 할 일로 자동 추가돼요',
+    body:
+      '<form id="recurring-form" data-id="' + esc(r.id) + '" autocomplete="off">' +
+        '<label class="field"><span>고정 업무 이름</span><input class="input" name="title" maxlength="120" required value="' + esc(r.title) + '" placeholder="예: 전기요금 납부 · 용역비 정리"></label>' +
+        '<div class="field-row">' +
+          '<label class="field"><span>구분</span><select class="input" name="category">' + catOptions(r.category) + '</select></label>' +
+          '<label class="field"><span>시작 달</span><input class="input" type="month" name="startMonth" required value="' + esc(r.startMonth) + '"></label>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<label class="field"><span>반복 방식</span><select class="input" name="mode" id="rec-mode">' +
+            '<option value="day"' + (r.mode === 'day' ? ' selected' : '') + '>매월 같은 날</option>' +
+            '<option value="last"' + (r.mode === 'last' ? ' selected' : '') + '>매월 말일</option>' +
+          '</select></label>' +
+          '<label class="field" id="rec-day-wrap"' + (r.mode === 'last' ? ' style="display:none"' : '') + '><span>매월 며칠</span><input class="input" type="number" name="day" min="1" max="31" value="' + r.day + '"></label>' +
+        '</div>' +
+        '<p class="hint">29~31일은 그 달에 없는 날이면 말일로 맞춰요 (예: 2월 28일·29일, 4월 30일)</p>' +
+        '<label class="field"><span>알림 시간 <em>선택</em></span><input class="input" type="time" name="time" step="60" value="' + esc(r.time || '') + '"></label>' +
+        '<label class="field"><span>메모 <em>선택</em></span><textarea class="input" name="note" rows="3" maxlength="300" placeholder="반복해서 챙길 내용을 적어 두세요">' + esc(r.note || '') + '</textarea></label>' +
+      '</form>',
+    footer: '<button type="button" class="btn ghost" data-close>취소</button>' +
+      '<button type="submit" class="btn primary" form="recurring-form">' + (isEdit ? '저장' : '등록') + '</button>'
+  });
+  var modeEl = document.getElementById('rec-mode');
+  var dayWrap = document.getElementById('rec-day-wrap');
+  if(modeEl && dayWrap) modeEl.addEventListener('change', function(){
+    dayWrap.style.display = modeEl.value === 'last' ? 'none' : '';
+  });
+}
+
+function submitRecurringForm(form){
+  var id = form.getAttribute('data-id');
+  var titleEl = form.elements.namedItem('title');
+  var title = String(titleEl.value || '').trim();
+  if(!title){ titleEl.focus(); return; }
+  var catVal = form.elements.namedItem('category').value;
+  var category = CATS.indexOf(catVal) >= 0 ? catVal : '업무';
+  var modeVal = form.elements.namedItem('mode');
+  var mode = (modeVal && modeVal.value === 'last') ? 'last' : 'day';
+  var day = Math.floor(Number(form.elements.namedItem('day').value));
+  if(!isFinite(day) || day < 1) day = 1;
+  if(day > 31) day = 31;
+  var smEl = form.elements.namedItem('startMonth');
+  var startMonth = (smEl && isMonthKey(smEl.value)) ? String(smEl.value) : monthOf(todayKey());
+  var timeEl = form.elements.namedItem('time');
+  var time = (timeEl && isHHMM(timeEl.value)) ? String(timeEl.value) : '';
+  var note = String(form.elements.namedItem('note').value || '').trim();
+  var rule = id ? findRecurringRule(id) : null;
+  if(rule){
+    rule.title = title; rule.category = category; rule.mode = mode; rule.day = day;
+    rule.startMonth = startMonth; rule.time = time; rule.note = note;
+  } else {
+    rule = {
+      id: uid(), title: title, category: category, mode: mode, day: day,
+      startMonth: startMonth, time: time, note: note, active: true, skipped: []
+    };
+    state.recurringTasks.push(rule);
+  }
+  saveData();
+  render();
+  showToast((id ? '고정 업무를 수정했어요' : '매월 고정 업무를 등록했어요') + ' · 🔁 ' + recurringScheduleText(rule));
+  openRecurringModal();
 }
 
 /* =====================================================================
@@ -2544,6 +2977,8 @@ function exportBackup(){
     notes: state.notes,
     routines: state.routines,
     routineLogs: state.routineLogs,
+    recurringTasks: state.recurringTasks,
+    recurringLogs: state.recurringLogs,
     meals: state.meals,
     workouts: state.workouts,
     goals: state.goals,
@@ -2615,6 +3050,8 @@ function normalizeBackup(obj){
     notes: (Array.isArray(obj.notes) ? obj.notes : []).map(normNote).filter(Boolean),
     routines: Array.isArray(obj.routines) ? obj.routines.map(normRoutine).filter(Boolean) : null,
     routineLogs: (obj.routineLogs && typeof obj.routineLogs === 'object') ? normRoutineLogs(obj.routineLogs) : null,
+    recurringTasks: Array.isArray(obj.recurringTasks) ? obj.recurringTasks.map(normRecurringRule).filter(Boolean) : null,
+    recurringLogs: (obj.recurringLogs && typeof obj.recurringLogs === 'object') ? normRecurringLogs(obj.recurringLogs) : null,
     meals: Array.isArray(obj.meals) ? obj.meals : null,
     workouts: Array.isArray(obj.workouts) ? obj.workouts : null,
     goals: (obj.goals && typeof obj.goals === 'object') ? obj.goals : null,
@@ -2659,6 +3096,8 @@ function importFromFile(file){
       state.notes = data.notes;
       if(data.routines) state.routines = data.routines;
       if(data.routineLogs) state.routineLogs = data.routineLogs;
+      if(data.recurringTasks) state.recurringTasks = data.recurringTasks;
+      if(data.recurringLogs) state.recurringLogs = data.recurringLogs;
       if(data.meals) state.meals = data.meals;
       if(data.workouts) state.workouts = data.workouts;
       if(data.goals) state.goals = data.goals;
@@ -3203,6 +3642,7 @@ function syncPayload(){
     savedAt: state.savedAt || new Date().toISOString(),
     tasks: state.tasks, later: state.later, notes: state.notes,
     routines: state.routines, routineLogs: state.routineLogs,
+    recurringTasks: state.recurringTasks, recurringLogs: state.recurringLogs,
     meals: state.meals, workouts: state.workouts, goals: state.goals, prefs: state.prefs,
     profile: state.profile, daily: state.daily, weights: state.weights, photos: state.photos,
     period: state.period, foods: state.foods, favWorkouts: state.favWorkouts
@@ -3220,6 +3660,8 @@ function applyRemote(data, sha){
   state.notes = n.notes;
   if(n.routines) state.routines = n.routines;
   if(n.routineLogs) state.routineLogs = n.routineLogs;
+  if(n.recurringTasks) state.recurringTasks = n.recurringTasks;
+  if(n.recurringLogs) state.recurringLogs = n.recurringLogs;
   if(n.meals) state.meals = n.meals;
   if(n.workouts) state.workouts = n.workouts;
   if(n.goals) state.goals = n.goals;
@@ -4057,6 +4499,10 @@ document.addEventListener('click', function(e){
     openNotesModal(mkNow);
     return;
   }
+  if(closestOf(el, '[data-act="open-recurring"]')){
+    openRecurringModal();
+    return;
+  }
 
   var openNotes = closestOf(el, '[data-open-notes]');
   if(openNotes){
@@ -4290,6 +4736,7 @@ document.addEventListener('submit', function(e){
   if(!form) return;
   if(!form.id) return;
   if(form.id === 'task-form'){ e.preventDefault(); submitTaskForm(form); }
+  else if(form.id === 'recurring-form'){ e.preventDefault(); submitRecurringForm(form); }
   else if(form.id === 'later-form'){ e.preventDefault(); submitLaterForm(form); }
   else if(form.id === 'assign-form'){ e.preventDefault(); submitAssign(form); }
   else if(form.id === 'add-task-form'){ e.preventDefault(); submitAddTask(form); }
@@ -5348,6 +5795,7 @@ function init(){
   aiLoad();
   resetFiredIfNewDay();
   loadLiveCache();
+  ensureRecurringForMonth(monthOf(todayKey()));
   render();
   paintSyncBadge();
   paintNotiBadge();
